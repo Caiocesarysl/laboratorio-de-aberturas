@@ -1,0 +1,39 @@
+# Monta o app Android (APK) a cada mudança no laboratorio.html e publica no release "android".
+# Download: https://github.com/Caiocesarysl/laboratorio-de-aberturas/releases/download/android/laboratorio-de-aberturas.apk
+name: App Android
+on:
+  push:
+    branches: [main]
+    paths: ['laboratorio.html', 'android/**', '.github/workflows/android.yml']
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  apk:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with: { distribution: temurin, java-version: '17' }
+      - uses: gradle/actions/setup-gradle@v4
+        with: { gradle-version: '8.9' }
+      - name: Copia o laboratorio.html para dentro do app
+        run: mkdir -p android/app/src/main/assets && cp laboratorio.html android/app/src/main/assets/
+      - name: Chave de assinatura
+        run: echo "$CHAVE" | base64 -d > android/app/chave.p12
+        env:
+          CHAVE: ${{ secrets.ANDROID_CHAVE_P12 }}
+      - name: Monta o APK
+        working-directory: android
+        run: gradle assembleRelease --no-daemon
+        env:
+          CHAVE_SENHA: ${{ secrets.ANDROID_CHAVE_SENHA }}
+          VERSAO_CODIGO: ${{ github.run_number }}
+      - name: Publica o APK
+        run: |
+          cp android/app/build/outputs/apk/release/app-release.apk laboratorio-de-aberturas.apk
+          gh release delete android --yes --cleanup-tag || true
+          gh release create android laboratorio-de-aberturas.apk --title "App Android" --latest \
+            --notes "Baixe laboratorio-de-aberturas.apk no celular Android e abra para instalar. Versão 1.${{ github.run_number }}."
+        env:
+          GH_TOKEN: ${{ github.token }}

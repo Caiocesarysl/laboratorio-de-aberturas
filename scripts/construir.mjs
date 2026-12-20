@@ -47,6 +47,6 @@ const html = `<!DOCTYPE html>
 <script type="text/plain" id="motor-js">${b64('motor/stockfish-19-lite-single.js')}</script>
 <script type="text/plain" id="motor-wasm">${b64('motor/stockfish-19-lite-single.wasm')}</script>
 <script>${seguro(js)}</script>
-<script>if ('serviceWorker' in navigator && location.protocol === 'https:' && location.hostname !== 'laboratorio.local') navigator.serviceWorker.register('sw.js').catch(() => {});</script></body></html>`;
+<script>if ('serviceWorker' in navigator && location.protocol === 'https:' && location.hostname.endsWith('github.io')) navigator.serviceWorker.register('sw.js').catch(() => {});</script></body></html>`;
 fs.writeFileSync('laboratorio.html', html);
 console.log(`laboratorio.html: ${(html.length / 1e6).toFixed(1)} MB. ${aulas.length} aulas, ${partidas.length} partidas, ${linhas} linhas na base, ${nomes.length} nomes, ${pos.size} posições.`);

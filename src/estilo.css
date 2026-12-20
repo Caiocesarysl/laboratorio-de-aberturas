@@ -249,3 +249,4 @@ progress::-moz-progress-bar{background:var(--lance)}
 .planilha-rv .selo-rv{min-width:1.1rem;height:1.1rem;font-size:.625rem;margin-left:.25rem}
 /* Celular: menu numa linha só, com rolagem lateral */
 @media (max-width:40rem){.topo nav{overflow-x:auto;gap:1rem;max-width:100%;scrollbar-width:none}.topo nav a{white-space:nowrap}}
+.baixar-app{display:block;padding:.6rem 1rem;background:var(--lance);color:var(--tinta);font-weight:700;text-align:center;text-decoration:none}

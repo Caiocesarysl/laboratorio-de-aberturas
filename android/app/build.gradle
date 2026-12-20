@@ -1,0 +1,30 @@
+// App Android do Laboratório de Aberturas: uma WebView com o laboratorio.html embutido (funciona sem internet).
+// O GitHub Actions copia o laboratorio.html para app/src/main/assets e assina com a chave guardada nos segredos do repositório.
+plugins { id 'com.android.application' }
+
+android {
+    namespace 'br.laboratorio.aberturas'
+    compileSdk 34
+    defaultConfig {
+        applicationId 'br.laboratorio.aberturas'
+        minSdk 24
+        targetSdk 34
+        versionCode((System.getenv('VERSAO_CODIGO') ?: '1') as int)
+        versionName "1.${System.getenv('VERSAO_CODIGO') ?: '0'}"
+    }
+    signingConfigs {
+        release {
+            storeFile file(System.getenv('CHAVE_ARQUIVO') ?: 'chave.p12')
+            storePassword System.getenv('CHAVE_SENHA')
+            keyAlias 'laboratorio'
+            keyPassword System.getenv('CHAVE_SENHA')
+            storeType 'pkcs12'
+        }
+    }
+    buildTypes {
+        release { minifyEnabled false; signingConfig signingConfigs.release }
+    }
+    compileOptions { sourceCompatibility JavaVersion.VERSION_17; targetCompatibility JavaVersion.VERSION_17 }
+}
+
+dependencies { implementation 'androidx.webkit:webkit:1.11.0' }

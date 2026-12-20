@@ -57,6 +57,13 @@ O `npm test` confere se os lances são legais, se nenhuma partida aparece duas v
 
 Gera `partidas/criticos.json` e `partidas/revisao.json`, que o `npm run build` junta às partidas. A classificação dos lances fica em `src/revisao.mjs`, usada também no navegador. A análise bruta fica em `.cache/`: rodar de novo só analisa partidas novas ou alteradas, e mudar os critérios no início do script não exige rodar o motor outra vez. As 571 partidas levam cerca de 45 minutos com 10 motores.
 
+## App Android
+
+O GitHub monta o app a cada mudança no `laboratorio.html` (`.github/workflows/android.yml`) e publica o APK em
+https://github.com/Caiocesarysl/laboratorio-de-aberturas/releases/download/android/laboratorio-de-aberturas.apk
+
+O app (pasta `android/`) é uma WebView com o `laboratorio.html` embutido: funciona sem internet, exceto para importar partidas. A assinatura usa a chave guardada nos segredos do repositório (`ANDROID_CHAVE_P12` e `ANDROID_CHAVE_SENHA`); sem ela, as atualizações não instalam por cima da versão anterior.
+
 ## Programa para Windows
 
     powershell -ExecutionPolicy Bypass -File programa/gerar.ps1

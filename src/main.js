@@ -13,6 +13,12 @@ const app = document.getElementById('app');
 app.innerHTML = `<header class="topo"><a class="marca" href="#/"><i class="p-wN"></i>Laboratório de Aberturas</a>
   <nav><a href="#/" data-r="aula">Aulas</a><a href="#/explorar" data-r="explorar">Laboratório</a><a href="#/partidas" data-r="partidas">Estudo de Partidas</a><a href="#/meu-jogo" data-r="meu-jogo">Meu Jogo</a></nav>
   <label>Notação <select id="notacao"><option value="pt">Cf3 (português)</option><option value="en">Nf3 (inglês)</option><option value="fig">♞f3 (figuras)</option></select></label></header><main></main>`;
+// No site, aberto num celular Android: oferece o app instalável.
+if (/Android/i.test(navigator.userAgent) && location.hostname.endsWith('github.io')) {
+  const aviso = document.createElement('a'); aviso.className = 'baixar-app'; aviso.textContent = 'Baixar o app para Android';
+  aviso.href = 'https://github.com/Caiocesarysl/laboratorio-de-aberturas/releases/download/android/laboratorio-de-aberturas.apk';
+  app.prepend(aviso);
+}
 const main = app.querySelector('main'), sel = app.querySelector('#notacao');
 let sair;
 function abrir(topo = true) {
