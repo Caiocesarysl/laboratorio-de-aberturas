@@ -230,3 +230,4 @@ progress::-moz-progress-bar{background:var(--lance)}
 .config{display:grid;gap:.8rem;margin:.5rem 0 1rem}
 .config label{display:grid;gap:.3rem}
 .acoes.coluna{flex-direction:column;align-items:stretch}
+.nota.critico{font-size:1.0625rem;color:var(--marfim);border-left:3px solid var(--lance);padding-left:.75rem}

@@ -11,6 +11,7 @@ Use online em https://caiocesarysl.github.io/laboratorio-de-aberturas/ ou abra `
 - **Meu Jogo**: importa suas partidas públicas do Lichess ou do Chess.com (só o nome de usuário, sem login) e compara com as aulas: em que lance você sai das linhas estudadas, onde os adversários tiram você da teoria, seu resultado em cada abertura e links para rever na aula, treinar a linha ou analisar no laboratório. As partidas ficam guardadas só no aparelho. Esta é a única parte do app que precisa de internet, e só na hora de importar.
 - **Seus erros viram exercícios**: dentro do Meu Jogo, o Stockfish revisa as partidas importadas (cerca de um segundo por partida) e marca os lances em que sua chance de vitória caiu 10 pontos ou mais (15+ é erro grave). Cada suspeito, achado em profundidade 10, é confirmado em profundidade 14. Cada erro vira um exercício: você volta à posição e procura o lance certo; o motor aceita qualquer lance que mantenha a chance de vitória, mostra a refutação dos lances que não servem e a linha correta. Os exercícios entram na mesma revisão espaçada das aulas.
 - **Jogar contra o computador**: de qualquer posição (linha de aula, partida histórica, laboratório ou exercício), com 8 níveis de força (Skill Level do Stockfish com profundidade limitada, de Iniciante a Máximo), escolha de cor, dica, voltar lance e análise da partida no laboratório ao final.
+- **Momentos críticos**: todas as partidas do Estudo de Partidas foram analisadas pelo Stockfish (profundidade 14, dois melhores lances por posição; numa amostra de 79 momentos conferida em profundidade 18, 78 se confirmaram; recapturas e fugas óbvias de peças atacadas não contam como decisivas). No lance a lance, a planilha marca com "!" os lances decisivos (o melhor valia 12+ pontos de chance de vitória a mais que o segundo, ou 6+ logo depois de um erro do adversário, e quem joga ainda tinha 30%+ de chance) e com "?" ou "??" os erros (queda de 15 ou 30+ pontos), cada um com a explicação do motor. No Adivinhe, dá para jogar só os momentos críticos de um lado.
 
 ## Como mudar ou criar aulas
 
@@ -48,6 +49,12 @@ Edite os arquivos em `partidas/`. Formato:
 As partidas do acervo ficam em `partidas/acervo/`, com o mesmo cabeçalho e os lances, sem contexto, ideia, lições nem notas.
 
 O `npm test` confere se os lances são legais, se nenhuma partida aparece duas vezes, se cada nota bate com o lance da partida e se o lado do estudo é o vencedor.
+
+## Momentos críticos
+
+    node scripts/momentos-criticos.mjs [motores] [profundidade]
+
+Gera `partidas/criticos.json`, que o `npm run build` junta às partidas. A análise bruta fica em `.cache/`: rodar de novo só analisa partidas novas ou alteradas, e mudar os critérios no início do script não exige rodar o motor outra vez. As 571 partidas levam cerca de 45 minutos com 10 motores.
 
 ## Programa para Windows
 

@@ -16,6 +16,21 @@ const nomeLink = n => `<a href="#/partidas/${encodeURIComponent(n)}">${esc(n)}</
 const fichaLinks = p => `${nomeLink(p.brancas)} – ${nomeLink(p.negras)}, ${RES[p.resultado]}`;
 const cor = l => l === 'w' ? 'as Brancas' : 'as Negras';
 const achar = id => partidas.find(x => x.id === id);
+// Momentos críticos (Stockfish): sinal na planilha e explicação no lance a lance.
+const SINAL = { u: '!', p: '!', e: '?', g: '??' };
+const sinais = p => p.lances.map((_, k) => SINAL[p.crit.get(k)?.t] || '');
+const jogadorDe = (p, k) => esc(k % 2 ? p.negras : p.brancas);
+export function textoCritico(p, k) {
+  const c = p.crit.get(k); if (!c) return '';
+  const quem = jogadorDe(p, k), alt = c.alt ? lance(c.alt) : 'outro lance';
+  return {
+    u: `<b>Lance decisivo.</b> Segundo o Stockfish, era o único lance bom aqui: o segundo melhor, ${alt}, deixaria a chance de vitória de ${quem} em ${c.c2}%, em vez de ${c.c1}%.`,
+    p: `<b>Aproveitou o erro.</b> ${quem} achou o lance que castiga o erro anterior. O segundo melhor, ${alt}, deixaria a chance em ${c.c2}%, em vez de ${c.c1}%.`,
+    e: `<b>Erro, segundo o Stockfish.</b> Depois deste lance, a chance de vitória de ${quem} caiu de ${c.c1}% para ${c.c2}%. O melhor era ${alt}.`,
+    g: `<b>Erro grave, segundo o Stockfish.</b> Depois deste lance, a chance de vitória de ${quem} caiu de ${c.c1}% para ${c.c2}%. O melhor era ${alt}.`,
+  }[c.t];
+}
+const decisivos = (p, lado) => [...p.crit].filter(([k, c]) => (c.t === 'u' || c.t === 'p') && (k % 2 === 0) === (lado === 'w')).map(([k]) => k).sort((a, b) => a - b);
 // Enxadristas para o filtro: quem tem pelo menos 3 partidas, do maior número para o menor.
 const contagem = new Map();
 for (const p of partidas) for (const n of new Set([p.brancas, p.negras])) contagem.set(n, (contagem.get(n) || 0) + 1);
@@ -81,7 +96,7 @@ function roteiro(p, atual) {
 export function telaPartida(el, id, passo) {
   const p = achar(id); if (!p) { location.hash = '#/partidas'; return; }
   if (passo === undefined) return historia(el, p);
-  const n = p.lances.length, comentados = p.lances.flatMap((l, k) => l.nota ? [k + 1] : []);
+  const n = p.lances.length, comentados = p.lances.flatMap((l, k) => l.nota || p.crit.has(k) ? [k + 1] : []);
   let i = Math.min(Math.max(+passo || 0, 0), n);
   const ir = k => { i = { ini: 0, ant: Math.max(0, i - 1), prox: Math.min(n, i + 1), fim: n }[k] ?? k; desenhar(); };
   // Jogar o lance da partida avança; outro lance pode ser testado no laboratório.
@@ -94,15 +109,15 @@ export function telaPartida(el, id, passo) {
 
   function desenhar() {
     const x = p.pos[i], l = p.lances[i - 1], prox = comentados.find(k => k > i);
-    const txt = i ? l.nota || descrever(x.mov, p.pos[i - 1].san?.includes('+')) : '';
+    const txt = i ? l.nota || (p.crit.has(i - 1) ? '' : descrever(x.mov, p.pos[i - 1].san?.includes('+'))) : '', crit = i ? textoCritico(p, i - 1) : '';
     mesa.mostrar(x.fen, { de: x.de, para: x.para, casas: l?.nota ? casas(txt).filter(c => c !== x.para && c !== x.de) : [] });
     const cabeca = i
-      ? `<p class="lance ${i % 2 ? 'br' : 'ne'}">${numero(i - 1)} ${lance(l.san)}</p><p class="nota${l.nota ? '' : ' auto'}">${texto(txt)}</p>`
-      : `<p class="lance">${esc(p.titulo)}</p><p class="nota">${texto(p.ideia)}</p>${p.abertura ? `<p class="fraco">Abertura: ${esc(p.abertura[1])} (${p.abertura[0]})</p>` : ''}`;
+      ? `<p class="lance ${i % 2 ? 'br' : 'ne'}">${numero(i - 1)} ${lance(l.san)}<i>${SINAL[p.crit.get(i - 1)?.t] || ''}</i></p>${txt ? `<p class="nota${l.nota ? '' : ' auto'}">${texto(txt)}</p>` : ''}${crit ? `<p class="nota critico">${crit}</p>` : ''}`
+      : `<p class="lance">${esc(p.titulo)}</p><p class="nota">${p.ideia ? texto(p.ideia) : `${ficha(p)}. ${p.crit.size ? `O Stockfish marcou ${p.crit.size} momentos críticos: use o botão abaixo para ir de um a outro.` : 'Avance com a seta da direita ou jogue os lances no tabuleiro.'}`}</p>${p.abertura ? `<p class="fraco">Abertura: ${esc(p.abertura[1])} (${p.abertura[0]})</p>` : ''}`;
     const fim = i === n ? `<p class="fim-partida">Fim da partida: ${ficha(p)}.</p>` : '';
     mesa.painel.innerHTML = `<div class="licao" aria-live="polite">${cabeca}${fim}</div><p class="recado" role="status"></p>
-      ${planilha(p.lances.map(x => x.san), i, [], p.lances.map(x => x.nota))}
-      <div class="acoes">${prox ? `<button class="bt forte" data-i="${prox}">Próximo momento comentado</button>` : ''}
+      ${planilha(p.lances.map(x => x.san), i, sinais(p), p.lances.map((x, k) => x.nota || p.crit.has(k)))}
+      <div class="acoes">${prox ? `<button class="bt forte" data-i="${prox}">${p.comentada ? 'Próximo momento comentado' : 'Próximo momento crítico'}</button>` : ''}
         <a class="bt ${prox ? '' : 'forte'}" href="#/adivinhe/${p.id}">Adivinhe o lance</a>
         <a class="bt" href="#/explorar/${p.lances.slice(0, i).map(x => x.uci).join('-')}">Abrir no laboratório</a>
         <a class="bt" href="#/jogar/${p.lances.slice(0, i).map(x => x.uci).join('-') || 'inicio'}/${p.lado}">Assumir daqui contra o computador</a></div>`;
@@ -119,7 +134,8 @@ function historia(el, p) {
   mesa.roteiro.innerHTML = roteiro(p, 'historia'); mesa.mostrar(f.fen, { de: f.de, para: f.para });
   const aula = p.aula ? `<a class="bt" href="${rota('aula', p.aula.l)}/${p.aula.i}">Estudar a abertura: ${texto(p.aula.a.nome)}</a>` : '';
   const ab = `${p.abertura ? `Abertura: ${esc(p.abertura[1])} (${p.abertura[0]}). ` : ''}No tabuleiro, a posição final, depois de ${numero(p.lances.length - 1)} ${lance(u.san)}.`;
-  const lados = ['w', 'b'].map(l => `<a class="bt" href="#/adivinhe/${p.id}/${l}">Adivinhe jogando com ${cor(l)}</a>`).join('');
+  const lados = ['w', 'b'].map(l => { const d = decisivos(p, l).length;
+    return `${d ? `<a class="bt" href="#/adivinhe/${p.id}/${l}/c">${d === 1 ? 'Só o momento crítico' : `Só os ${d} momentos críticos`} ${cor(l).replace('as ', 'das ')}</a>` : ''}<a class="bt" href="#/adivinhe/${p.id}/${l}">Adivinhe a partida inteira com ${cor(l)}</a>`; }).join('');
   mesa.painel.innerHTML = p.comentada
     ? `<div class="fundamentos"><p class="nota">${texto(p.contexto)}</p>
       <section><h3>A ideia central</h3><p class="nota">${texto(p.ideia)}</p></section><p class="fraco">${ab}</p>
@@ -141,14 +157,17 @@ const ROTULO = n => n === 10 ? 'tão bom quanto o do mestre' : n >= 7 ? 'quase t
 const sanDe = (fen, uci) => { try { return new Chess(fen).move({ from: uci.slice(0, 2), to: uci.slice(2, 4), promotion: uci[4] }).san; } catch { return uci; } };
 const fenApos = (fen, uci) => { const j = new Chess(fen); j.move({ from: uci.slice(0, 2), to: uci.slice(2, 4), promotion: uci[4] }); return j.fen(); };
 
-export function telaAdivinhe(el, id, escolhido) {
+export function telaAdivinhe(el, id, escolhido, modo) {
   const p = achar(id); if (!p) { location.hash = '#/partidas'; return; }
   const lado = ['w', 'b'].includes(escolhido) ? escolhido : p.lado, quem = esc(lado === 'w' ? p.brancas : p.negras);
   const n = p.lances.length, meu = k => (k % 2 === 0) === (lado === 'w');
   // Começa no lance "desde" do lado escolhido; em partidas curtas, recua até sobrar lance para jogar.
   let ini = (p.desde - 1) * 2 + (lado === 'w' ? 0 : 1);
   while (ini >= n && ini > 1) ini -= 2;
-  const total = p.lances.filter((_, k) => k >= ini && meu(k)).length;
+  // Modo "c": só os lances decisivos do lado escolhido; entre eles a partida avança sozinha.
+  const alvos = modo === 'c' ? decisivos(p, lado) : null;
+  if (alvos) ini = alvos.length ? alvos[0] : n;
+  const total = alvos ? alvos.length : p.lances.filter((_, k) => k >= ini && meu(k)).length;
   let i = ini, pontos = 0, jogados = 0, exatos = 0, bons = 0, dica = false, conferindo = false, vivo = true, timer;
   const analista = new Analista();
   const mesa = new Mesa(el, { orient: lado, motor: false, aoJogar: jogar });
@@ -162,14 +181,19 @@ export function telaAdivinhe(el, id, escolhido) {
       <p class="placar">${jogados ? `<b>${pontos}</b> de ${jogados * 10} pontos · ${exatos} ${exatos === 1 ? 'lance igual' : 'lances iguais'} ao do mestre` : `${total} lances para jogar, cada um vale até 10 pontos`}</p>
       <div class="fala" aria-live="polite"><p class="lance">${titulo}</p><p class="nota">${corpo}</p></div><div class="acoes">${acoes}</div></div>`;
   }
-  const resposta = k => { const l = p.lances[k - 1]; return `<b>${numero(k - 1)} ${lance(l.san)}</b> ${l.nota ? texto(l.nota) : ''}`; };
+  const resposta = k => { const l = p.lances[k - 1]; return `<b>${numero(k - 1)} ${lance(l.san)}</b>${l.nota ? ` ${texto(l.nota)}` : ''}`; };
 
   function vez() {
     if (!vivo) return;
+    if (alvos && i < n && !alvos.includes(i)) { const prox = alvos.find(k => k > i); i = prox ?? n; }
     if (i >= n) return fim();
     por(); mesa.tab.livre = meu(i);
     if (!meu(i)) { timer = setTimeout(() => { i++; vez(); }, 600); return; }
     dica = false;
+    if (alvos) {
+      const c = p.crit.get(i), aviso = c.t === 'p' ? ' O adversário acabou de errar.' : ' Aqui só um lance resolve.';
+      return quadro(`Momento crítico ${alvos.indexOf(i) + 1} de ${total}: ${numero(i)}`, `A partida chegou até aqui depois de ${resposta(i)}.${aviso} O que ${quem} jogou?`, '', DICA);
+    }
     quadro(`Sua vez: ${numero(i)}`, i > ini ? `O adversário jogou ${resposta(i)}` : `A partida chegou a esta posição. O que ${quem} jogou aqui?`, '', DICA);
   }
   function mostrar() {

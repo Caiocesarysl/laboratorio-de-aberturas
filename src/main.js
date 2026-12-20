@@ -20,7 +20,7 @@ function abrir(topo = true) {
   const secao = ['meu-jogo', 'exercicios'].includes(r) ? 'meu-jogo' : ['explorar', 'jogar'].includes(r) ? 'explorar' : ['partidas', 'partida', 'adivinhe'].includes(r) ? 'partidas' : 'aula';
   app.querySelectorAll('[data-r]').forEach(a => a.toggleAttribute('aria-current', a.dataset.r === secao));
   sair = r === 'aula' ? telaAula(main, ...p) : r === 'treino' ? telaTreino(main, ...p) : r === 'explorar' ? telaExplorar(main, p[0])
-    : r === 'partidas' ? listaPartidas(main, p[0]) : r === 'partida' ? telaPartida(main, ...p) : r === 'adivinhe' ? telaAdivinhe(main, p[0], p[1]) : r === 'meu-jogo' ? telaMeuJogo(main) : r === 'exercicios' ? telaExercicios(main) : r === 'jogar' ? telaJogar(main, p[0], p[1]) : catalogo(main);
+    : r === 'partidas' ? listaPartidas(main, p[0]) : r === 'partida' ? telaPartida(main, ...p) : r === 'adivinhe' ? telaAdivinhe(main, p[0], p[1], p[2]) : r === 'meu-jogo' ? telaMeuJogo(main) : r === 'exercicios' ? telaExercicios(main) : r === 'jogar' ? telaJogar(main, p[0], p[1]) : catalogo(main);
   if (topo) scrollTo(0, 0);
 }
 sel.value = prefs.notacao;
