@@ -183,3 +183,6 @@ progress::-moz-progress-bar{background:var(--lance)}
 .fim-partida{margin-top:.6rem;font-weight:700;color:var(--lance)}
 .placar{color:var(--fraco);font-size:.9375rem}
 .desvios small{margin-left:.3rem}
+.selo{display:inline-block;margin-left:.35rem;padding:.05rem .4rem;border-radius:3px;background:var(--lance);color:var(--tinta);font:700 .75rem/1.4 var(--ui);vertical-align:.2em}
+.contagem{margin-top:1rem}
+.mais{margin-top:2rem;text-align:center}

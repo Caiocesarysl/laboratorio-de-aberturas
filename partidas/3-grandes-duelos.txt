@@ -103,7 +103,7 @@ licoes: Roque grande com o centro aberto pode virar alvo | Numa caçada, peões 
 @ 36.Bf1 Um lance silencioso decisivo: o bispo ataca a dama negra, e as Negras precisam devolver material.
 @ 44.Qa7 Topalov abandona: as Brancas têm material a mais e os peões negros foram contidos.
 
-# aronian-anand | A Imortal de Anand | Levon Aronian | Viswanathan Anand | 0-1 | 2013 | Torneio de Wijk aan Zee | A era dos grandes duelos | b | 12
+# aronian-anand | A Imortal de Anand | Levon Aronian | Viswanathan Anand | 0-1 | 2013 | Torneio de Wijk aan Zee | O xadrez do século XXI | b | 12
 contexto: Wijk aan Zee, 2013. Viswanathan Anand, então campeão mundial, vence Levon Aronian com uma combinação que lembra a Imortal de Rubinstein.
 ideia: Anand entrega peças para abrir as diagonais dos bispos contra o rei branco. O último lance, ...Be3, é calmo e decisivo.
 licoes: Bispos em diagonais paralelas contra o roque continuam sendo arma de mate | Iniciativa vale mais do que defender peões | Um lance calmo que corta a defesa pode ser o golpe final
@@ -116,7 +116,7 @@ licoes: Bispos em diagonais paralelas contra o roque continuam sendo arma de mat
 @ 19...f5 Anand já entregou a torre de f8. O peão de f5 corta a dama branca da defesa da ala do rei.
 @ 23...Be3 O último lance: o bispo corta o bispo de c1 da defesa de f4. Aronian abandona, sem defesa contra as ameaças na ala do rei.
 
-# carlsen-karjakin | O lance que fechou o Mundial | Magnus Carlsen | Sergey Karjakin | 1-0 | 2016 | Campeonato Mundial, Nova York, desempate rápido | A era dos grandes duelos | w | 29
+# carlsen-karjakin | O lance que fechou o Mundial | Magnus Carlsen | Sergey Karjakin | 1-0 | 2016 | Campeonato Mundial, Nova York, desempate rápido | O xadrez do século XXI | w | 29
 contexto: Desempate rápido do Campeonato Mundial de 2016, em Nova York, no dia em que Carlsen fazia 26 anos. Ele precisava só de um empate e, mesmo assim, encerrou o match com um dos lances mais bonitos já vistos num Mundial.
 ideia: Carlsen escolhe uma estrutura pouco comum na Siciliana, abre a coluna g e, quando Karjakin ameaça mate, responde com xeques e um sacrifício de dama.
 licoes: Antes de atacar, confira se o seu rei está seguro | Numa posição com ameaça de mate contra você, procure xeques | Sacrifício de dama que abre a coluna para uma torre é um padrão clássico de mate

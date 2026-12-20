@@ -6,6 +6,7 @@
 //   licoes: lição 1 | lição 2
 //   1. e4 e5 2. Nf3 ...            (lances em inglês; pode quebrar em várias linhas)
 //   @ 12...Bxf2+ Comentário do lance (o lance escrito é conferido com o da partida)
+// Partidas do acervo (partidas/acervo/) trazem só o cabeçalho e os lances, sem contexto, ideia, lições nem notas.
 import fs from 'node:fs';
 import { Chess } from 'chess.js';
 
@@ -14,7 +15,9 @@ const RESULTADOS = ['1-0', '0-1', '1/2-1/2'];
 
 export function lerPartidas(pasta = 'partidas') {
   const erros = [], partidas = [];
-  for (const arq of fs.readdirSync(pasta).filter(f => f.endsWith('.txt')).sort()) {
+  const arquivos = fs.readdirSync(pasta).filter(f => f.endsWith('.txt')).sort();
+  if (fs.existsSync(`${pasta}/acervo`)) arquivos.push(...fs.readdirSync(`${pasta}/acervo`).filter(f => f.endsWith('.txt')).sort().map(f => `acervo/${f}`));
+  for (const arq of arquivos) {
     let p = null, jogo = null;
     fs.readFileSync(`${pasta}/${arq}`, 'utf8').split(/\r?\n/).forEach((txt, i) => {
       const onde = `${arq}:${i + 1}`;
@@ -51,9 +54,15 @@ export function lerPartidas(pasta = 'partidas') {
       }
     });
   }
+  const vistas = new Map();
   for (const p of partidas) {
     if (!p.lances.length) erros.push(`${p.id}: sem lances`);
-    for (const c of CAMPOS) if (!p[c]) erros.push(`${p.id}: falta ${c}`);
+    p.comentada = !!p.contexto;
+    if (p.comentada) { for (const c of CAMPOS) if (!p[c]) erros.push(`${p.id}: falta ${c}`); }
+    else if (CAMPOS.some(c => p[c]) || p.lances.some(l => l.nota)) erros.push(`${p.id}: partida do acervo com comentários incompletos`);
+    // Partidas repetidas (mesmos lances) não entram duas vezes.
+    const k = p.lances.map(l => l.san).join(' ');
+    if (vistas.has(k)) erros.push(`${p.id}: mesma partida que ${vistas.get(k)}`); else vistas.set(k, p.id);
     const ganhou = { '1-0': 'w', '0-1': 'b' }[p.resultado];
     if (ganhou && ganhou !== p.lado) erros.push(`${p.id}: o lado do estudo deveria ser o vencedor (${ganhou})`);
     if (p.desde < 1 || (p.desde - 1) * 2 >= p.lances.length) erros.push(`${p.id}: "desde" fora da partida`);
