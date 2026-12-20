@@ -1,0 +1,16 @@
+{
+  "name": "Laboratório de Aberturas",
+  "short_name": "Aberturas",
+  "description": "Aulas de aberturas, partidas históricas, revisão das suas partidas e treino contra o Stockfish.",
+  "lang": "pt-BR",
+  "start_url": "./laboratorio.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#23291f",
+  "theme_color": "#23291f",
+  "icons": [
+    { "src": "icones/icone-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "icones/icone-256.png", "sizes": "256x256", "type": "image/png", "purpose": "any" }
+  ]
+}

@@ -41,10 +41,12 @@ const html = `<!DOCTYPE html>
 <html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Laboratório de Aberturas</title>
 <link rel="icon" href="data:image/svg+xml;base64,${b64('dados/pecas/wN.svg')}">
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#23291f"><link rel="apple-touch-icon" href="icones/icone-192.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Aberturas">
 <style>${css}</style></head><body><div id="app"></div>
 <script type="application/json" id="dados">${JSON.stringify({ aulas, partidas, nomes, livro, linhas }).replace(/</g, '\\u003c')}</script>
 <script type="text/plain" id="motor-js">${b64('motor/stockfish-19-lite-single.js')}</script>
 <script type="text/plain" id="motor-wasm">${b64('motor/stockfish-19-lite-single.wasm')}</script>
-<script>${seguro(js)}</script></body></html>`;
+<script>${seguro(js)}</script>
+<script>if ('serviceWorker' in navigator && location.protocol === 'https:' && location.hostname !== 'laboratorio.local') navigator.serviceWorker.register('sw.js').catch(() => {});</script></body></html>`;
 fs.writeFileSync('laboratorio.html', html);
 console.log(`laboratorio.html: ${(html.length / 1e6).toFixed(1)} MB. ${aulas.length} aulas, ${partidas.length} partidas, ${linhas} linhas na base, ${nomes.length} nomes, ${pos.size} posições.`);

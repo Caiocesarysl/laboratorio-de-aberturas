@@ -1,6 +1,6 @@
 # Laboratório de Aberturas
 
-Use online em https://caiocesarysl.github.io/laboratorio-de-aberturas/ ou abra `laboratorio.html` com dois cliques. É um arquivo só, funciona sem internet e guarda seu progresso no navegador.
+Use online em https://caiocesarysl.github.io/laboratorio-de-aberturas/ (no celular, dá para instalar como app pelo menu do navegador: "Adicionar à tela inicial" ou "Instalar app"; depois ele abre sem internet) ou abra `laboratorio.html` com dois cliques. É um arquivo só, funciona sem internet e guarda seu progresso no navegador.
 
 ## O que tem dentro
 
