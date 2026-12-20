@@ -1,0 +1,167 @@
+// Meu Jogo: importa as partidas públicas do usuário (Lichess ou Chess.com), guarda neste aparelho
+// e compara cada partida com as linhas das aulas.
+import { Chess } from 'chess.js';
+import { hashPos } from './hash.mjs';
+import { aulas, nomes, nomeAtual, totalLinhas } from './livro.js';
+
+const CHAVE = 'laboratorio-meu-jogo';
+const INICIAL = new Chess().fen();
+// Muda quando as aulas ou a base de nomes mudam: aí a análise guardada é refeita.
+const VERSAO = `2.${aulas.length}.${aulas.reduce((n, a) => n + a.linhas.reduce((m, l) => m + l.lances.length, 0), 0)}.${nomes.length}.${totalLinhas}`;
+
+// Árvore das aulas: posição -> lance -> onde ele aparece numa linha (para abrir a aula naquele ponto).
+const arvore = new Map();
+for (const a of aulas) for (const l of a.linhas) l.lances.forEach((x, i) => {
+  const h = l.pos[i].h; if (!arvore.has(h)) arvore.set(h, new Map());
+  const no = arvore.get(h); if (!no.has(x.san)) no.set(x.san, { l, i });
+});
+
+// ---------- Guardar ----------
+export function carregar() {
+  try { return JSON.parse(localStorage.getItem(CHAVE)); } catch { return null; }
+}
+export function guardar(d) {
+  try { localStorage.setItem(CHAVE, JSON.stringify(d)); return true; } catch { return false; }
+}
+export const apagar = () => localStorage.removeItem(CHAVE);
+
+// ---------- Importar ----------
+const RITMO = { ultraBullet: 'bullet', bullet: 'bullet', blitz: 'blitz', rapid: 'rapida', classical: 'classica', correspondence: 'correspondencia', daily: 'correspondencia' };
+const EMPATE_CC = ['agreed', 'repetition', 'stalemate', 'insufficient', '50move', 'timevsinsufficient'];
+
+function deLichess(g, u) {
+  if (g.variant !== 'standard' || g.initialFen || !g.moves || ['created', 'started', 'aborted', 'noStart', 'unknownFinish'].includes(g.status)) return null;
+  const w = g.players.white, b = g.players.black, cor = w.user?.id === u ? 'w' : b.user?.id === u ? 'b' : null; if (!cor) return null;
+  const eu = cor === 'w' ? w : b, ele = cor === 'w' ? b : w;
+  return { id: `li-${g.id}`, url: `https://lichess.org/${g.id}${cor === 'b' ? '/black' : ''}`, data: g.createdAt, ritmo: RITMO[g.speed] || 'blitz', cor,
+    adv: ele.user?.name || (ele.aiLevel ? `Stockfish nível ${ele.aiLevel}` : 'Anônimo'), elo: eu.rating, eloAdv: ele.rating,
+    res: !g.winner ? 'e' : g.winner === (cor === 'w' ? 'white' : 'black') ? 'v' : 'd', sans: g.moves };
+}
+
+function deChesscom(g, u) {
+  if (g.rules !== 'chess' || (g.initial_setup && g.initial_setup !== INICIAL)) return null;
+  const cor = g.white.username.toLowerCase() === u ? 'w' : g.black.username.toLowerCase() === u ? 'b' : null; if (!cor) return null;
+  const eu = cor === 'w' ? g.white : g.black, ele = cor === 'w' ? g.black : g.white;
+  const corpo = g.pgn.slice(g.pgn.indexOf('\n\n') + 2).replace(/\{[^}]*\}/g, ' ').replace(/\d+\.(\.\.)?/g, ' ').replace(/\$\d+/g, ' ');
+  const sans = corpo.split(/\s+/).filter(t => t && !/^(1-0|0-1|1\/2-1\/2|\*)$/.test(t)).join(' ');
+  if (!sans) return null;
+  return { id: `cc-${g.uuid || g.url}`, url: g.url, data: g.end_time * 1000, ritmo: RITMO[g.time_class] || g.time_class, cor, adv: ele.username, elo: eu.rating, eloAdv: ele.rating,
+    res: eu.result === 'win' ? 'v' : EMPATE_CC.includes(eu.result) ? 'e' : 'd', sans };
+}
+
+async function lichess(usuario, max, aviso) {
+  const u = usuario.toLowerCase();
+  const r = await fetch(`https://lichess.org/api/games/user/${encodeURIComponent(u)}?max=${max}&moves=true&opening=false&clocks=false&evals=false`, { headers: { Accept: 'application/x-ndjson' } });
+  if (r.status === 404) throw new Error(`Não existe usuário "${usuario}" no Lichess.`);
+  if (r.status === 429) throw new Error('O Lichess pediu uma pausa. Espere um minuto e tente de novo.');
+  if (!r.ok) throw new Error(`O Lichess respondeu com um erro (${r.status}). Tente de novo mais tarde.`);
+  const leitor = r.body.getReader(), dec = new TextDecoder(), out = []; let buf = '', lidas = 0;
+  for (;;) {
+    const { done, value } = await leitor.read(); if (done) break;
+    buf += dec.decode(value, { stream: true }); let i;
+    while ((i = buf.indexOf('\n')) >= 0) {
+      const s = buf.slice(0, i).trim(); buf = buf.slice(i + 1); if (!s) continue;
+      const g = deLichess(JSON.parse(s), u); lidas++; if (g) out.push(g); aviso(lidas);
+    }
+  }
+  return out;
+}
+
+async function chesscom(usuario, max, aviso) {
+  const u = usuario.toLowerCase(), base = `https://api.chess.com/pub/player/${encodeURIComponent(u)}`;
+  const r = await fetch(`${base}/games/archives`);
+  if (r.status === 404) throw new Error(`Não existe usuário "${usuario}" no Chess.com.`);
+  if (!r.ok) throw new Error(`O Chess.com respondeu com um erro (${r.status}). Tente de novo mais tarde.`);
+  const meses = (await r.json()).archives.reverse(), out = [];
+  for (const url of meses) {
+    const m = await fetch(url); if (!m.ok) continue;
+    for (const g of (await m.json()).games.reverse()) { const x = deChesscom(g, u); if (x) out.push(x); if (out.length >= max) break; }
+    aviso(out.length); if (out.length >= max) break;
+  }
+  return out;
+}
+
+export async function importar(site, usuario, max, aviso = () => {}) {
+  usuario = usuario.trim();
+  if (!/^[A-Za-z0-9_-]{2,30}$/.test(usuario)) throw new Error('Esse nome de usuário não parece válido. Use só letras, números, - e _.');
+  const partidas = await (site === 'lichess' ? lichess : chesscom)(usuario, max, aviso);
+  if (!partidas.length) throw new Error('Nenhuma partida de xadrez normal encontrada para esse usuário.');
+  partidas.sort((a, b) => b.data - a.data);
+  return { site, usuario, quando: Date.now(), max, versao: VERSAO, partidas: partidas.map(g => ({ ...g, d: analisar(g) })) };
+}
+
+// Refaz a análise guardada se as aulas mudaram desde a importação.
+export function atualizarAnalise(dados) {
+  if (dados.versao === VERSAO) return false;
+  dados.partidas.forEach(g => { g.d = analisar(g); }); dados.versao = VERSAO; return true;
+}
+
+// ---------- Analisar ----------
+// Para cada partida: abertura jogada, até onde seguiu as aulas e quem saiu primeiro.
+function analisar(g) {
+  const j = new Chess(), sans = g.sans.split(' '), fens = [j.fen()], ucis = [];
+  const minha = k => (k % 2 === 0) === (g.cor === 'w');
+  let saida = null, aula = null;
+  for (let k = 0; k < Math.min(sans.length, 40); k++) {
+    let m; try { m = j.move(sans[k]); } catch { break; }
+    if (!saida) {
+      const h = hashPos(fens[k]), no = arvore.get(h);
+      if (!no) saida = { tipo: 'fim', k };
+      else if (!no.has(m.san)) saida = { tipo: minha(k) ? 'meu' : 'adv', k, h, fen: fens[k], san: m.san, esperado: [...no.keys()] };
+      else aula = no.get(m.san);
+    }
+    ucis.push(m.lan); fens.push(j.fen());
+    if (saida && k >= 24) break;
+  }
+  const ab = nomeAtual(fens.slice(0, 25));
+  const ref = x => x && { a: x.l.aula.id, l: x.l.aula.linhas.indexOf(x.l), i: x.i };
+  return {
+    ab: ab ? [ab[0], ab[1]] : null, u: ucis.join(' '),
+    saida: saida ? { ...saida, esperado: saida.esperado?.map(san => ({ san, ref: ref(arvore.get(saida.h).get(san)) })) } : { tipo: 'fim', k: ucis.length },
+    aula: ref(aula),
+  };
+}
+
+// Lances em UCI da partida inteira, para abrir no laboratório.
+export function ucisCompletos(g) {
+  const j = new Chess(), r = [];
+  for (const s of g.sans.split(' ')) { try { r.push(j.move(s).lan); } catch { break; } }
+  return r;
+}
+
+// ---------- Estatísticas ----------
+const pontos = v => v.reduce((n, g) => n + (g.res === 'v' ? 1 : g.res === 'e' ? .5 : 0), 0);
+export const placar = v => ({ n: v.length, v: v.filter(g => g.res === 'v').length, e: v.filter(g => g.res === 'e').length, d: v.filter(g => g.res === 'd').length, pct: v.length ? Math.round(pontos(v) / v.length * 100) : 0 });
+
+export function resumo(lista) {
+  // Desvios meus e do adversário, agrupados pela posição e pelo lance jogado.
+  const agrupar = tipo => {
+    const m = new Map();
+    for (const g of lista) {
+      const s = g.d.saida; if (s.tipo !== tipo) continue;
+      const k = `${s.h}|${s.san}`; if (!m.has(k)) m.set(k, { ...s, cor: g.cor, jogos: [] });
+      m.get(k).jogos.push(g);
+    }
+    return [...m.values()].map(x => ({ ...x, placar: placar(x.jogos) }))
+      .sort((a, b) => b.jogos.length - a.jogos.length || a.placar.pct - b.placar.pct);
+  };
+  // Aberturas por cor: família do nome (antes dos dois-pontos).
+  const aberturas = cor => {
+    const m = new Map();
+    for (const g of lista) {
+      if (g.cor !== cor) continue;
+      const nome = g.d.ab ? g.d.ab[1].split(':')[0] : 'Abertura sem nome';
+      if (!m.has(nome)) m.set(nome, { nome, jogos: [], aulas: new Map() });
+      const x = m.get(nome); x.jogos.push(g);
+      if (g.d.aula) { const k = `${g.d.aula.a}/${g.d.aula.l}`; x.aulas.set(k, (x.aulas.get(k) || 0) + 1); }
+    }
+    return [...m.values()].map(x => ({ ...x, placar: placar(x.jogos), aula: [...x.aulas].sort((a, b) => b[1] - a[1])[0]?.[0] }))
+      .sort((a, b) => b.jogos.length - a.jogos.length);
+  };
+  const teoria = lista.map(g => g.d.saida.k);
+  return {
+    geral: placar(lista), brancas: placar(lista.filter(g => g.cor === 'w')), negras: placar(lista.filter(g => g.cor === 'b')),
+    meus: agrupar('meu'), adv: agrupar('adv'), abB: aberturas('w'), abN: aberturas('b'),
+    teoriaMedia: teoria.length ? teoria.reduce((a, b) => a + b, 0) / teoria.length : 0,
+  };
+}

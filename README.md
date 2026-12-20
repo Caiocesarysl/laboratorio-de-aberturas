@@ -8,6 +8,7 @@ Use online em https://caiocesarysl.github.io/laboratorio-de-aberturas/ ou abra `
 - **Treino**: você joga um lado de memória e o app responde. Linhas sem erro voltam em 1, 3, 7, 16 e 35 dias.
 - **Laboratório**: tabuleiro livre que reconhece 3.865 variantes com nome, com busca, colagem de PGN/FEN e análise do Stockfish.
 - **Estudo de Partidas**: partidas dos grandes enxadristas, com filtro por enxadrista, época e tipo. As partidas comentadas trazem contexto, ideia central, lições e os momentos decisivos explicados; as do acervo trazem só os lances conferidos, para rever com o Stockfish. No modo "Adivinhe o lance", você escolhe um lado e compara cada lance com o da partida; partidas revisadas voltam no mesmo ritmo do treino.
+- **Meu Jogo**: importa suas partidas públicas do Lichess ou do Chess.com (só o nome de usuário, sem login) e compara com as aulas: em que lance você sai das linhas estudadas, onde os adversários tiram você da teoria, seu resultado em cada abertura e links para rever na aula, treinar a linha ou analisar no laboratório. As partidas ficam guardadas só no aparelho. Esta é a única parte do app que precisa de internet, e só na hora de importar.
 
 ## Como mudar ou criar aulas
 
@@ -57,7 +58,7 @@ Gera `Laboratório de Aberturas.exe` na área de trabalho a partir do `laborator
 - `aulas/`: conteúdo didático
 - `partidas/`: partidas históricas comentadas
 - `dados/eco/`: base de variantes; `dados/pecas/`: desenhos das peças
-- `src/`: tabuleiro, livro, motor, progresso e telas
+- `src/`: tabuleiro, livro, motor, progresso, importação das suas partidas (`meujogo.js`) e telas
 - `programa/`: janela do Windows, ícone e gerador do .exe
 - `scripts/`: validação, tradução dos nomes e construção
 

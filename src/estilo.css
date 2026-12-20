@@ -186,3 +186,39 @@ progress::-moz-progress-bar{background:var(--lance)}
 .selo{display:inline-block;margin-left:.35rem;padding:.05rem .4rem;border-radius:3px;background:var(--lance);color:var(--tinta);font:700 .75rem/1.4 var(--ui);vertical-align:.2em}
 .contagem{margin-top:1rem}
 .mais{margin-top:2rem;text-align:center}
+
+/* Meu Jogo */
+.importar{display:grid;gap:1rem;max-width:30rem;margin-top:2rem}
+.importar fieldset{border:1px solid var(--borda);border-radius:4px;display:flex;gap:1.5rem;padding:.6rem 1rem}
+.importar label{display:grid;gap:.3rem}
+.importar fieldset label{display:flex;align-items:center;gap:.4rem}
+.importar button:disabled{opacity:.6;cursor:wait}
+.erro-texto{color:var(--erro)}
+.meujogo .retomar{gap:.6rem}
+.numeros{display:grid;grid-template-columns:repeat(auto-fit,minmax(12rem,1fr));gap:1rem;margin:1.5rem 0}
+.numero{background:var(--mesa);border-radius:4px;padding:1rem;display:grid;gap:.15rem}
+.numero b{font:700 2.25rem/1 var(--texto)}
+.bloco{margin-top:2.5rem}
+.bloco>h2{font-size:1.625rem;margin-bottom:.35rem}
+.bloco>.fraco{margin-bottom:1rem;max-width:70ch}
+.desvio{display:grid;grid-template-columns:9rem 1fr;gap:1.25rem;padding:1.1rem 0;border-top:1px solid var(--borda)}
+.desvio h3{font-size:1.375rem}
+.desvio h3 small{font:500 .9375rem var(--ui);margin-left:.4rem}
+.desvio p{margin:.4rem 0;max-width:70ch}
+.desvio .acoes{margin-top:.6rem}
+.desvio details{margin-top:.6rem}
+.jogos{list-style:none;padding:0;margin:.4rem 0;display:grid;gap:.15rem}
+.jogos li{display:flex;flex-wrap:wrap;gap:.2rem .6rem;align-items:baseline;padding:.35rem 0;border-bottom:1px solid var(--borda)}
+.jogos .links{margin-left:auto;display:flex;gap:.9rem}
+.link{text-decoration:underline;padding:0}
+.res{font-weight:700;min-width:4.6rem}
+.res.v{color:var(--certo)}.res.d{color:var(--erro)}.res.e{color:var(--fraco)}
+.tabela{width:100%;border-collapse:collapse;margin:.4rem 0 1.5rem}
+.tabela th,.tabela td{text-align:left;padding:.45rem .6rem .45rem 0;border-bottom:1px solid var(--borda)}
+.tabela th{color:var(--fraco);font-weight:500}
+.bloco section h3{font-size:1.2rem;margin-top:1rem}
+.barra-pct{display:inline-block;width:4rem;height:.5rem;background:var(--borda);border-radius:2px;margin-right:.5rem;overflow:hidden;vertical-align:middle}
+.barra-pct i{display:block;height:100%;background:var(--verde)}
+@media (max-width:40rem){.desvio{grid-template-columns:1fr}.desvio .mini{max-width:12rem}.tabela th:nth-child(3),.tabela td:nth-child(3){display:none}}
+.selo.alerta{background:var(--erro)}
+.selo.bom{background:var(--certo)}
