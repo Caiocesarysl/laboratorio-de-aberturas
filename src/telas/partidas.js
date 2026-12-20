@@ -1,5 +1,7 @@
 // Estudo de Partidas: lista das partidas históricas, a história de cada uma, o lance a lance comentado e o "adivinhe o lance".
+import { Chess } from 'chess.js';
 import { partidas, descrever } from '../livro.js';
+import { Analista, cp, chance } from '../analista.js';
 import { miniatura } from '../tabuleiro.js';
 import { Mesa, planilha, centrar } from './mesa.js';
 import { rota } from './catalogo.js';
@@ -61,7 +63,7 @@ export function listaPartidas(el, jogador) {
 
 function cartao(p) {
   const r = registro(idPartida(p)), fim = p.pos.at(-1);
-  const estado = r?.melhor !== undefined ? ` Seu melhor: ${r.melhor}%.` : '';
+  const estado = r?.melhor !== undefined ? ` Sua melhor nota: ${r.melhor}.` : '';
   return `<a class="aula partida" href="#/partida/${p.id}">${miniatura(fim.fen, p.lado)}<div><h3>${esc(p.titulo)}${p.comentada ? ' <span class="selo">Comentada</span>' : ''}</h3><p>${ficha(p)}</p>
     <small>${p.evento ? `${esc(p.evento)}, ` : ''}${p.ano}.${p.abertura ? ` ${esc(p.abertura[1])}.` : ''}${estado}</small></div></a>`;
 }
@@ -73,7 +75,7 @@ function roteiro(p, atual) {
     <nav aria-label="Roteiro da partida">
       <a href="#/partida/${p.id}" ${m(atual === 'historia')}><b>A história</b><small>Contexto e lições</small></a>
       <a href="#/partida/${p.id}/0" ${m(atual === 'lances')}><b>Lance a lance</b><small>${p.comentada ? `${p.lances.filter(l => l.nota).length} momentos comentados` : 'Sem comentários, com Stockfish'}</small></a>
-      <a href="#/adivinhe/${p.id}" ${m(atual === 'adivinhe')}><b>Adivinhe o lance</b><small>${r?.melhor !== undefined ? `Seu melhor: ${r.melhor}%` : `Você joga com ${cor(p.lado)}`}</small></a></nav>`;
+      <a href="#/adivinhe/${p.id}" ${m(atual === 'adivinhe')}><b>Adivinhe o lance</b><small>${r?.melhor !== undefined ? `Sua melhor nota: ${r.melhor}` : 'Nota de 0 a 100 pelo Stockfish'}</small></a></nav>`;
 }
 
 export function telaPartida(el, id, passo) {
@@ -129,6 +131,15 @@ function historia(el, p) {
   return () => mesa.fechar();
 }
 
+// Adivinhe o lance com nota: cada lance vale de 0 a 10. O lance do mestre vale 10; outro lance é medido
+// pelo Stockfish contra o do mestre (chance de vitória, mesma profundidade), e a partida segue com o lance da partida.
+const NOTA_PROF = 12;
+// Até 3 pontos de chance de diferença vale 10; depois cai 1 ponto a cada 2,2 (25 pontos perdidos = 0).
+export function notaDoLance(dif) { return dif <= 3 ? 10 : Math.max(0, Math.round(10 - (dif - 3) / 2.2)); }
+const ROTULO = n => n === 10 ? 'tão bom quanto o do mestre' : n >= 7 ? 'quase tão bom' : n >= 4 ? 'pior que o do mestre' : 'um erro';
+const sanDe = (fen, uci) => { try { return new Chess(fen).move({ from: uci.slice(0, 2), to: uci.slice(2, 4), promotion: uci[4] }).san; } catch { return uci; } };
+const fenApos = (fen, uci) => { const j = new Chess(fen); j.move({ from: uci.slice(0, 2), to: uci.slice(2, 4), promotion: uci[4] }); return j.fen(); };
+
 export function telaAdivinhe(el, id, escolhido) {
   const p = achar(id); if (!p) { location.hash = '#/partidas'; return; }
   const lado = ['w', 'b'].includes(escolhido) ? escolhido : p.lado, quem = esc(lado === 'w' ? p.brancas : p.negras);
@@ -137,17 +148,17 @@ export function telaAdivinhe(el, id, escolhido) {
   let ini = (p.desde - 1) * 2 + (lado === 'w' ? 0 : 1);
   while (ini >= n && ini > 1) ini -= 2;
   const total = p.lances.filter((_, k) => k >= ini && meu(k)).length;
-  let i = ini, acertos = 0, tentativas = 0, vivo = true, timer;
+  let i = ini, pontos = 0, jogados = 0, exatos = 0, bons = 0, dica = false, conferindo = false, vivo = true, timer;
+  const analista = new Analista();
   const mesa = new Mesa(el, { orient: lado, motor: false, aoJogar: jogar });
   mesa.roteiro.innerHTML = roteiro(p, 'adivinhe');
 
   const por = () => { const x = p.pos[i]; mesa.mostrar(x.fen, { de: x.de, para: x.para }); };
-  const DICA = '<button class="bt" data-dica>Mostrar o lance</button>';
+  const DICA = '<button class="bt" data-dica>Mostrar o lance (0 pontos)</button>';
   function quadro(titulo, corpo, classe = '', acoes = '') {
-    const feitos = p.lances.slice(ini, i).filter((_, k) => meu(k + ini)).length;
     mesa.painel.innerHTML = `<div class="treino ${classe}"><p class="rotulo">Você joga com ${cor(lado)}, no lugar de ${quem}</p>
-      <progress max="${total}" value="${feitos}" aria-label="Progresso na partida"></progress>
-      <p class="placar">${acertos} de ${feitos} ${feitos === 1 ? 'lance acertado' : 'lances acertados'} de primeira</p>
+      <progress max="${total}" value="${jogados}" aria-label="Progresso na partida"></progress>
+      <p class="placar">${jogados ? `<b>${pontos}</b> de ${jogados * 10} pontos · ${exatos} ${exatos === 1 ? 'lance igual' : 'lances iguais'} ao do mestre` : `${total} lances para jogar, cada um vale até 10 pontos`}</p>
       <div class="fala" aria-live="polite"><p class="lance">${titulo}</p><p class="nota">${corpo}</p></div><div class="acoes">${acoes}</div></div>`;
   }
   const resposta = k => { const l = p.lances[k - 1]; return `<b>${numero(k - 1)} ${lance(l.san)}</b> ${l.nota ? texto(l.nota) : ''}`; };
@@ -157,38 +168,60 @@ export function telaAdivinhe(el, id, escolhido) {
     if (i >= n) return fim();
     por(); mesa.tab.livre = meu(i);
     if (!meu(i)) { timer = setTimeout(() => { i++; vez(); }, 600); return; }
-    tentativas = 0;
+    dica = false;
     quadro(`Sua vez: ${numero(i)}`, i > ini ? `O adversário jogou ${resposta(i)}` : `A partida chegou a esta posição. O que ${quem} jogou aqui?`, '', DICA);
   }
   function mostrar() {
-    const l = p.lances[i]; tentativas = 2;
+    const l = p.lances[i]; dica = true;
     mesa.tab.apontar([[l.uci.slice(0, 2), l.uci.slice(2, 4)]]);
-    quadro(`Na partida: ${lance(l.san)}`, l.nota ? texto(l.nota) : 'Jogue o lance indicado pela seta para continuar.', 'dica');
+    quadro(`Na partida: ${lance(l.san)}`, `${l.nota ? `${texto(l.nota)} ` : ''}Jogue o lance da seta para continuar. Este lance não vale pontos.`, 'dica');
   }
-  function jogar(m) {
-    const l = p.lances[i], uci = m.from + m.to + (m.promotion || ''); if (!l || !meu(i)) return;
-    if (uci !== l.uci) {
-      mesa.tab.errar(m.to);
-      if (tentativas >= 2) return;
-      if (++tentativas >= 2) return mostrar();
-      return quadro('Não foi esse', 'Pense no que a posição pede e tente de novo. No próximo erro eu mostro o lance.', 'erro', DICA);
-    }
-    if (!tentativas) acertos++;
+
+  async function jogar(m) {
+    const l = p.lances[i], uci = m.from + m.to + (m.promotion || ''), fen = p.pos[i].fen;
+    if (!l || !meu(i) || conferindo) return;
+    if (dica && uci !== l.uci) { mesa.tab.errar(m.to); return; }
+    mesa.tab.livre = false;
+    if (uci === l.uci) return pontuar(dica ? 0 : 10, l, null);
+    conferindo = true; quadro('Conferindo com o Stockfish…', `Você jogou ${lance(sanDe(fen, uci))}. O motor está comparando com o lance de ${quem}.`);
+    const aposSeu = fenApos(fen, uci);
+    const a = await analista.avaliar(aposSeu, NOTA_PROF).catch(() => null), b = a && await analista.avaliar(p.pos[i + 1].fen, NOTA_PROF).catch(() => null);
+    conferindo = false;
+    if (!vivo || p.lances[i] !== l) return;
+    if (!a || !b) return pontuar(0, l, { uci, san: sanDe(fen, uci), falhou: true });
+    const seu = chance(-cp(a)), mestre = chance(-cp(b));
+    pontuar(notaDoLance(mestre - seu), l, { uci, san: sanDe(fen, uci), seu: Math.round(seu), mestre: Math.round(mestre), refut: a.melhor && sanDe(aposSeu, a.melhor) });
+  }
+
+  function pontuar(nota, l, outro) {
+    pontos += nota; jogados++;
+    if (!outro && !dica) exatos++; else if (outro && nota === 10) bons++;
     i++; por(); mesa.tab.livre = false;
-    quadro(`${lance(l.san)}, ${tentativas ? 'esse mesmo' : 'acertou de primeira'}`, l.nota ? texto(l.nota) : 'Foi o lance da partida.', 'certo', '<button class="bt forte" data-segue>Continuar</button>');
+    if (outro) mesa.tab.apontar([[outro.uci.slice(0, 2), outro.uci.slice(2, 4)]]);
+    let titulo, corpo;
+    if (!outro) { titulo = `${lance(l.san)}: ${dica ? 'lance da partida' : 'o lance do mestre'} (${nota}/10)`; corpo = l.nota ? texto(l.nota) : 'Foi o lance da partida.'; }
+    else if (outro.falhou) { titulo = `${lance(outro.san)}: sem nota`; corpo = `O motor não conseguiu avaliar agora. Na partida foi jogado ${lance(l.san)}.${l.nota ? ` ${texto(l.nota)}` : ''}`; }
+    else {
+      const melhor = outro.seu >= outro.mestre + 3;
+      titulo = `${lance(outro.san)}: ${melhor ? 'melhor que o do mestre, segundo o motor' : ROTULO(nota)} (${nota}/10)`;
+      corpo = `Na partida, ${quem} jogou <b>${lance(l.san)}</b>, que já está no tabuleiro; a seta mostra o seu lance. O Stockfish dá ${outro.seu}% de chance de vitória depois do seu lance e ${outro.mestre}% depois do lance da partida.${nota < 10 && outro.refut ? ` Contra o seu lance, a melhor resposta seria ${lance(outro.refut)}.` : ''}${l.nota ? `<br><br><b>Sobre ${lance(l.san)}:</b> ${texto(l.nota)}` : ''}`;
+    }
+    quadro(titulo, corpo, nota >= 7 ? 'certo' : nota >= 4 ? '' : 'erro', '<button class="bt forte" data-segue>Continuar</button>');
     mesa.painel.querySelector('[data-segue]').focus({ preventScroll: true });
   }
+
   function fim() {
-    const pct = Math.round(acertos / total * 100), bom = pct >= 70, dias = concluir(idPartida(p), bom), prox = partidas[partidas.indexOf(p) + 1];
-    marcarPartida(idPartida(p), pct); por(); mesa.tab.livre = false; mesa.roteiro.innerHTML = roteiro(p, 'adivinhe');
-    quadro(`${pct}% de acerto`, `Você acertou ${acertos} de ${total} lances de primeira. ${bom ? 'Ótimo trabalho.' : 'Rever os comentários ajuda a fixar as ideias.'} Volte a ela ${dias === 1 ? 'amanhã' : `em ${dias} dias`} para revisar.`, 'certo',
+    const nota = Math.round(pontos / (total * 10) * 100), bom = nota >= 70, dias = concluir(idPartida(p), bom), prox = partidas[partidas.indexOf(p) + 1];
+    marcarPartida(idPartida(p), nota); por(); mesa.tab.livre = false; mesa.roteiro.innerHTML = roteiro(p, 'adivinhe');
+    const faixa = nota >= 90 ? 'Excelente: você pensou como o mestre.' : nota >= 70 ? 'Muito bom.' : nota >= 50 ? 'Bom começo. Rever os momentos em que a nota caiu ajuda a fixar as ideias.' : 'Esta partida pede mais estudo: veja o lance a lance e tente de novo.';
+    quadro(`Nota ${nota} de 100`, `Você fez ${pontos} de ${total * 10} pontos: ${exatos} ${exatos === 1 ? 'lance igual' : 'lances iguais'} ao do mestre${bons ? ` e ${bons} ${bons === 1 ? 'outro tão bom' : 'outros tão bons'} quanto, segundo o Stockfish` : ''}. ${faixa} Volte a ela ${dias === 1 ? 'amanhã' : `em ${dias} dias`} para revisar.`, bom ? 'certo' : '',
       `${prox ? `<a class="bt ${bom ? 'forte' : ''}" href="#/partida/${prox.id}">Próxima: ${esc(prox.titulo)}</a>` : ''}<button class="bt ${bom ? '' : 'forte'}" data-de-novo>Jogar de novo</button><a class="bt" href="#/adivinhe/${p.id}/${lado === 'w' ? 'b' : 'w'}">Jogar com ${cor(lado === 'w' ? 'b' : 'w')}</a><a class="bt" href="#/partida/${p.id}/0">Rever lance a lance</a>`);
   }
   mesa.painel.onclick = e => {
     if (e.target.closest('[data-dica]')) mostrar();
     else if (e.target.closest('[data-segue]')) vez();
-    else if (e.target.closest('[data-de-novo]')) { i = ini; acertos = 0; vez(); }
+    else if (e.target.closest('[data-de-novo]')) { i = ini; pontos = jogados = exatos = bons = 0; vez(); }
   };
   vez();
-  return () => { vivo = false; clearTimeout(timer); mesa.fechar(); };
+  return () => { vivo = false; clearTimeout(timer); analista.fechar(); mesa.fechar(); };
 }
