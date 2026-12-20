@@ -1,0 +1,49 @@
+import { Chess } from 'chess.js';
+import { hashPos } from './hash.mjs';
+const dados = JSON.parse(document.getElementById('dados').textContent);
+export const { aulas, nomes, linhas: totalLinhas } = dados;
+const livro = new Map(dados.livro.split('\n').map(l => { const [h, n, m] = l.split('|'); return [h, [n, m]]; }));
+export function consultar(fen) {
+  const r = livro.get(hashPos(fen)); if (!r) return null;
+  return { nome: r[0] === '' ? null : nomes[r[0]], lances: r[1] ? r[1].split(' ').map(x => { const i = x.lastIndexOf(':'); return { san: x.slice(0, i), n: +x.slice(i + 1) }; }) : [] };
+}
+// Posições de uma sequência de SAN: devolve a lista [{fen, san, de, para}], começando na inicial.
+export function percorrer(sans) {
+  const j = new Chess(), r = [{ fen: j.fen() }];
+  for (const s of sans) { const m = j.move(s); r.push({ fen: j.fen(), san: m.san, de: m.from, para: m.to, mov: m }); }
+  return r;
+}
+export const nomeAtual = fens => { for (let i = fens.length - 1; i >= 0; i--) { const n = consultar(fens[i])?.nome; if (n) return n; } return null; };
+// Junta comentários e linhas que passam pela mesma posição dentro de cada aula.
+const porPosicao = new Map();
+for (const a of aulas) {
+  a.notas = new Map();
+  for (const l of a.linhas) {
+    l.aula = a; l.pos = percorrer(l.lances.map(x => x.san));
+    l.pos.forEach((p, i) => {
+      p.h = hashPos(p.fen); const x = l.lances[i - 1];
+      if (x?.nota && !a.notas.has(p.h)) a.notas.set(p.h, x.nota);
+      if (i >= 2) { if (!porPosicao.has(p.h)) porPosicao.set(p.h, []); const v = porPosicao.get(p.h); if (!v.some(y => y.a === a)) v.push({ a, l, i }); }
+    });
+  }
+}
+export const aulasNaPosicao = fen => porPosicao.get(hashPos(fen)) || [];
+const PECA = { p: 'o peão', n: 'o cavalo', b: 'o bispo', r: 'a torre', q: 'a dama', k: 'o rei' };
+export function nota(linha, i) {
+  const x = linha.lances[i - 1], p = linha.pos[i]; if (!x) return '';
+  const n = x.nota || linha.aula.notas.get(p.h); if (n) return n;
+  const m = p.mov, partes = linha.pos[i - 1].san?.includes('+') ? ['Responde ao xeque.'] : [];
+  if (m.san.startsWith('O-O')) partes.push('Roque: o rei fica protegido e a torre entra no jogo.');
+  else if (m.captured) partes.push(`Captura ${PECA[m.captured]} em ${m.to}.`);
+  else if (m.piece === 'p') partes.push(/[de]/.test(m.to[0]) ? `O peão avança para ${m.to} e disputa o centro.` : `O peão avança para ${m.to}.`);
+  else if (/[nb]/.test(m.piece) && /[18]/.test(m.from[1])) partes.push(`Desenvolve ${PECA[m.piece]} para ${m.to}.`);
+  else partes.push(`Leva ${PECA[m.piece]} de ${m.from} para ${m.to}.`);
+  if (m.san.includes('#')) partes.push('Xeque-mate.'); else if (m.san.includes('+')) partes.push('É xeque: a resposta é obrigatória.');
+  return partes.join(' ');
+}
+// Outros caminhos da mesma aula que saem desta posição.
+export function desvios(linha, i) {
+  const h = linha.pos[i].h, prox = linha.lances[i]?.san, r = new Map();
+  for (const l of linha.aula.linhas) if (l !== linha) { const k = l.pos.findIndex(p => p.h === h), s = l.lances[k]?.san; if (k >= 0 && s && s !== prox && !r.has(s)) r.set(s, { linha: l, i: k + 1, san: s }); }
+  return [...r.values()];
+}

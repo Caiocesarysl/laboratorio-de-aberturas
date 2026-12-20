@@ -1,0 +1,143 @@
+# italiana | Abertura Italiana | C50 | w | Jogos abertos | Iniciante
+resumo: O bispo em c4 mira f7, o ponto mais fraco das Negras. É a melhor porta de entrada para aprender a abrir uma partida.
+ideia: As Brancas ocupam o centro, desenvolvem cavalo e bispo em três lances e ficam prontas para rocar. A partir daí há dois caminhos: preparar d4 com c3 (jogo lento, posicional) ou abrir o centro à força com b4 ou Cg5 (jogo tático).
+brancas: Preparar d4 com c3, para ter um centro de peões móvel | Levar o cavalo de b1 para g3 ou e3 pela rota d2-f1 | Manter o bispo na diagonal a2-g8, recuando para b3 quando atacado
+negras: Conter d4 mantendo o peão de e5 firme | Lançar ...d5 assim que for taticamente possível | Trocar o bispo forte de c4 com ...Be6 ou ...Ca5
+cuidado: Não ataque f7 com duas peças antes de rocar se as Negras puderem responder com ...d5 ganhando tempo | Com as Negras, depois de 4.Cg5 d5 5.exd5, evite recapturar de cavalo em d5
+== principal | Giuoco Pianissimo
+1. e4 {Ocupa o centro e abre caminho para a dama e o bispo de f1.} e5 {As Negras respondem na mesma moeda e impedem um centro branco com d4 de graça.} 2. Nf3 {Desenvolve atacando e5. Um lance, duas funções.} Nc6 {Defende e5 desenvolvendo uma peça.} 3. Bc4 {A marca da Italiana: o bispo mira f7, casa defendida só pelo rei.} Bc5 {Espelha a ideia: agora f2 também está na mira.} 4. c3 {Prepara d4. Se as Negras trocarem em d4, as Brancas retomam com peão e ficam com o centro.} Nf6 {O melhor contra-ataque: pressiona e4 antes que d4 aconteça.} 5. d3 {A versão lenta. Protege e4 e deixa d4 para a hora certa.} d6 6. O-O O-O 7. Re1 {Reforça e4 e libera f1 para a manobra do cavalo.} a6 {Dá ao bispo a casa a7, longe de b4 e d4.} 8. Bb3 {Recua antes de ser incomodado por ...Ca5 ou ...b5.} Ba7 9. h3 {Tira a casa g4 do bispo e do cavalo negros.} h6 {Pelo mesmo motivo, evita Bg5.} 10. Nbd2 {Começa a viagem típica: b1-d2-f1-g3.} Re8 11. Nf1 {O cavalo vai a g3, de onde olha para f5. O plano é d4 quando tudo estiver pronto.}
+== variante | Ataque do centro (5.d4)
+1. e4 e5 2. Nf3 Nc6 3. Bc4 Bc5 4. c3 Nf6 5. d4 {Sem preparação: o centro abre já.} exd4 6. cxd4 {Dois peões lado a lado em d4 e e4. Bonito, mas precisa de defesa.} Bb4+ {Essencial. Recuar o bispo deixaria o centro branco avançar com ganho de tempo.} 7. Bd2 Bxd2+ 8. Nbxd2 d5! {O golpe que iguala: desfaz o centro antes que ele role.} 9. exd5 Nxd5 {As Brancas ficam com um peão isolado em d4: atividade em troca de uma fraqueza.} 10. Qb3 {Pressiona d5 e f7 ao mesmo tempo.} Nce7 {Defende d5 com solidez.} 11. O-O O-O 12. Rfe1 c6 {d5 vira um posto permanente para o cavalo. Jogo equilibrado.}
+== gambito | Gambito Evans
+1. e4 e5 2. Nf3 Nc6 3. Bc4 Bc5 4. b4!? {Entrega um peão para ganhar tempos: o bispo será perseguido por c3 e d4.} Bxb4 5. c3 {Ataca o bispo e prepara d4 com ganho de tempo.} Ba5 {A melhor casa: mantém a cravada potencial em c3.} 6. d4 {Centro imediato. É isso que o peão comprou.} d6 {A resposta mais sólida: segura e5 em vez de abrir linhas.} 7. Qb3 {Dama e bispo alinhados contra f7.} Qd7 {Feio, mas defende f7 sem enfraquecer o rei.} 8. dxe5 Bb6! {Devolve o peão para se desenvolver com calma. Quando aceitar um gambito, lembre que devolver costuma ser a melhor defesa.}
+== variante | Dois Cavalos: 4.Cg5 Ca5
+1. e4 e5 2. Nf3 Nc6 3. Bc4 Nf6 {A Defesa dos Dois Cavalos: contra-ataca e4 e aceita as complicações em f7.} 4. Ng5 {Ataca f7 pela segunda vez. Quebra a regra de não mover a mesma peça duas vezes, mas cria uma ameaça real.} d5 {Única boa forma de bloquear a diagonal do bispo.} 5. exd5 Na5! {O lance correto. As Negras dão um peão e ganham tempos sobre o bispo.} 6. Bb5+ c6 7. dxc6 bxc6 8. Be2 h6 {Mais um tempo, agora sobre o cavalo.} 9. Nf3 e4 {E outro. As Negras têm desenvolvimento e espaço pelo peão.} 10. Ne5 Bd6 11. d4 exd3 12. Nxd3 Qc7 {Peão a menos, mas bispos apontados para o roque branco. Compensação clara.}
+== armadilha | Ataque Fígado Frito | w
+1. e4 e5 2. Nf3 Nc6 3. Bc4 Nf6 4. Ng5 d5 5. exd5 Nxd5? {Natural, mas perigoso. Aqui começa o ataque.} 6. Nxf7! {Sacrifica o cavalo para arrastar o rei ao centro.} Kxf7 7. Qf3+ {Xeque e ataque duplo em d5.} Ke6 {Única forma de manter o cavalo. O rei vira peça de defesa.} 8. Nc3 {Terceiro atacante sobre d5. As Brancas desenvolvem com ameaça.} Nb4 9. O-O {Coloca a torre em jogo: o próximo passo é abrir a coluna e.} c6 10. d4! {Abre tudo enquanto o rei está no meio. O motor ainda encontra defesa para as Negras, mas na prática é muito difícil.}
+== armadilha | Armadilha de Blackburne | b
+1. e4 e5 2. Nf3 Nc6 3. Bc4 Nd4?! {Objetivamente fraco: as Brancas ficam melhor com [Nxd4] ou com o roque. Mas há veneno.} 4. Nxe5?? {Cai na isca. O peão parecia de graça.} Qg5! {Ataca o cavalo em e5 e o peão em g2.} 5. Nxf7?? {Segue a ganância. [Bxf7+] limitava o prejuízo.} Qxg2 6. Rf1 Qxe4+ 7. Be2?? {[Qe2] evitava o mate, mas perdia a dama.} Nf3# {Mate sufocado: o bispo está cravado e o rei não tem casas.}
+
+# ruy-lopez | Ruy López (Espanhola) | C60 | w | Jogos abertos | Intermediário
+resumo: O bispo em b5 pressiona o cavalo que defende e5. É a abertura mais rica do 1.e4 e5, com mais de um século de teoria no mais alto nível.
+ideia: As Brancas não ameaçam ganhar e5 de imediato, mas criam uma pressão duradoura. Quase todos os planos giram em torno de c3 e d4: construir o centro devagar e só depois atacar.
+brancas: Construir o centro com c3 e d4 | Preservar o bispo espanhol em c2, apontado para h7 | Manobrar o cavalo b1-d2-f1-g3 rumo a f5
+negras: Ganhar espaço na ala da dama com ...a6, ...b5 e ...c5 | Manter e5 a todo custo na Fechada | Buscar ...d5, inclusive como sacrifício no Marshall
+cuidado: Após ...a6 e [Ba4], não jogue d4 sem calcular a Arca de Noé | O peão de e5 não está realmente ameaçado logo de início
+== principal | Fechada, sistema Chigorin
+1. e4 e5 2. Nf3 Nc6 3. Bb5 {Pressiona o defensor de e5. A ameaça é de longo prazo.} a6 {Pergunta ao bispo o que ele quer: trocar ou recuar.} 4. Ba4 {Mantém a tensão.} Nf6 {Contra-ataca e4.} 5. O-O {Ignora o ataque: se as Negras tomarem e4, a coluna e se abre para a torre.} Be7 6. Re1 {Agora sim e4 está protegido, e [Bxc6] seguido de [Nxe5] vira ameaça real.} b5 {Expulsa o bispo e elimina a ameaça.} 7. Bb3 d6 8. c3 {Prepara d4 e abre c2 para o bispo.} O-O 9. h3 {Evita ...Bg4, que atrapalharia d4. Posição-chave da Espanhola.} Na5 {Ataca o bispo e libera o peão c.} 10. Bc2 c5 {Espaço na ala da dama e controle de d4.} 11. d4 {O objetivo estratégico foi cumprido.} Qc7 {Segura e5.} 12. Nbd2 cxd4 13. cxd4 {A coluna c abre para as Negras, o centro fica com as Brancas. Batalha completa pela frente.}
+== variante | Defesa Berlinense
+1. e4 e5 2. Nf3 Nc6 3. Bb5 Nf6 {O Muro de Berlim: Kramnik o usou para destronar Kasparov em 2000.} 4. O-O Nxe4 5. d4 {Abre o centro em vez de correr atrás do cavalo.} Nd6 {Ataca o bispo.} 6. Bxc6 dxc6 7. dxe5 Nf5 8. Qxd8+ Kxd8 {Sem damas, perder o roque pesa pouco.} 9. Nc3 {As Brancas têm maioria na ala do rei; as Negras, o par de bispos e uma estrutura muito sólida.}
+== variante | Variante das Trocas
+1. e4 e5 2. Nf3 Nc6 3. Bb5 a6 4. Bxc6 {Entrega o par de bispos para estragar a estrutura negra.} dxc6 {Retomar com o peão d abre linhas para bispo e dama.} 5. O-O {Melhor que [Nxe5], que permite ...Qd4 recuperando o peão.} f6 {Defende e5 com solidez.} 6. d4 exd4 7. Nxd4 c5 8. Nb3 Qxd1 9. Rxd1 {O plano branco é simples: trocar peças e usar a maioria de peões na ala do rei no final.}
+== gambito | Ataque Marshall | b
+1. e4 e5 2. Nf3 Nc6 3. Bb5 a6 4. Ba4 Nf6 5. O-O Be7 6. Re1 b5 7. Bb3 O-O {Em vez de ...d6, deixa aberta a possibilidade de ...d5 em um só lance.} 8. c3 d5! {O Ataque Marshall: um peão por iniciativa duradoura contra o rei.} 9. exd5 Nxd5 10. Nxe5 Nxe5 11. Rxe5 c6 {Protege o cavalo e libera d6 para o bispo.} 12. d4 Bd6 {Ganha tempo sobre a torre.} 13. Re1 Qh4 {O ataque chega.} 14. g3 {Forçado: havia ameaça de mate em h2.} Qh3 {As casas claras ao redor do rei estão fracas. As Brancas precisam defender com precisão.}
+== armadilha | Arca de Noé | b
+1. e4 e5 2. Nf3 Nc6 3. Bb5 a6 4. Ba4 d6 5. d4 b5 6. Bb3 Nxd4 7. Nxd4 exd4 8. Qxd4? {Parece natural recuperar o peão. Era preciso jogar [c3] ou [Bd5].} c5 {Ganha tempo sobre a dama.} 9. Qd5 Be6 10. Qc6+ Bd7 11. Qd5 c4 {O bispo de b3 está preso pelos peões. É uma das armadilhas mais antigas do xadrez.}
+
+# escocesa | Abertura Escocesa | C44 | w | Jogos abertos | Iniciante
+resumo: As Brancas abrem o centro no terceiro lance. Menos teoria que a Espanhola e posições claras, com peças ativas.
+ideia: Com 3.d4 a tensão central se resolve já. As Brancas ganham espaço e linhas abertas; as Negras ganham tempos atacando o cavalo de d4 e o peão de e4.
+brancas: Usar a vantagem de espaço dada pelo peão em e4 ou e5 | Desenvolver rápido e ocupar as colunas abertas | Explorar os peões dobrados em c6 na Mieses
+negras: Atacar d4 e e4 com ...Cf6 e ...Bc5 | Abrir o jogo com ...d5 | Na Mieses, atacar o peão avançado de e5
+cuidado: Não traga a dama a d4 sem necessidade: ...Cc6 ganha tempo | No Gambito Escocês, o peão de e5 precisa de apoio
+== principal | Variante Mieses
+1. e4 e5 2. Nf3 Nc6 3. d4 {Abre o centro de imediato.} exd4 4. Nxd4 Nf6 {Ataca e4 e obriga uma decisão.} 5. Nxc6 {A linha mais ambiciosa.} bxc6 {Toma em direção ao centro.} 6. e5 {Expulsa o cavalo e ganha espaço.} Qe7 {Crava e ataca e5.} 7. Qe2 {A dama bloqueia o próprio bispo, mas as Negras sofrem do mesmo problema.} Nd5 8. c4 Ba6 {Crava o peão c4 contra a dama.} 9. b3 {Sustenta c4. Posição desequilibrada: espaço branco contra atividade negra.}
+== variante | Variante Clássica (4...Bc5)
+1. e4 e5 2. Nf3 Nc6 3. d4 exd4 4. Nxd4 Bc5 {Ataca o cavalo de d4 desenvolvendo.} 5. Be3 {Defende d4 e monta uma descoberta contra c5.} Qf6 {Terceiro ataque a d4.} 6. c3 Nge7 {O cavalo vai por e7 porque a dama ocupa f6.} 7. Bc4 {Desenvolve e olha para f7.} Ne5 {Ganha tempo sobre o bispo.} 8. Be2 {Recua com calma. A ameaça agora é f4, expulsando o cavalo.}
+== gambito | Gambito Escocês
+1. e4 e5 2. Nf3 Nc6 3. d4 exd4 4. Bc4 {Em vez de retomar, desenvolve com pressão em f7.} Nf6 5. e5 {Ganha espaço atacando o cavalo.} d5! {Contragolpe no centro: a regra de ouro contra ataques prematuros.} 6. Bb5 Ne4 7. Nxd4 {Recupera o peão e ataca c6 duas vezes.} Bd7 8. Bxc6 bxc6 9. O-O {As Brancas tentarão f3 e f4. As Negras têm os dois bispos.}
+
+# quatro-cavalos | Quatro Cavalos | C47 | w | Jogos abertos | Iniciante
+resumo: Desenvolvimento simétrico e natural. Serve de base sólida e esconde um dos gambitos mais malucos que existem.
+ideia: Os dois lados desenvolvem os cavalos antes de definir o centro. As Brancas escolhem o tom: Espanhola tranquila, Escocesa aberta ou o sacrifício Halloween.
+brancas: Cravar em g5 depois de rocar | Abrir o centro com d4 no momento certo | Aproveitar o lance a mais em posição simétrica
+negras: Manter a simetria só enquanto não houver ameaça concreta | Eliminar o cavalo de c3 com ...Bxc3 | Jogar ...d5 para igualar
+cuidado: Copiar lances indefinidamente perde a partida: quem joga primeiro ameaça primeiro
+== principal | Espanhola dos Quatro Cavalos
+1. e4 e5 2. Nf3 Nc6 3. Nc3 Nf6 {Todos os cavalos em jogo.} 4. Bb5 {Pressiona o defensor de e5, como na Ruy López.} Bb4 5. O-O O-O 6. d3 d6 7. Bg5 {Cravada incômoda. Manter a simetria com 7...Bg4 já seria arriscado.} Bxc3 {Elimina o cavalo que iria a d5.} 8. bxc3 {Peões dobrados, mas d4 fica mais forte e a coluna b abre.}
+== variante | Escocesa dos Quatro Cavalos
+1. e4 e5 2. Nf3 Nc6 3. Nc3 Nf6 4. d4 {Abre o jogo.} exd4 5. Nxd4 Bb4 {Crava c3 e ameaça e4.} 6. Nxc6 bxc6 7. Bd3 d5 {Igualam no centro.} 8. exd5 cxd5 9. O-O O-O {Peças ativas para os dois lados. O plano branco é [Bg5] e [Qf3].}
+== gambito | Gambito Halloween
+1. e4 e5 2. Nf3 Nc6 3. Nc3 Nf6 4. Nxe5?! {Um cavalo por um peão! Objetivamente ruim, mas assustador em partidas rápidas.} Nxe5 5. d4 {O centro avança ganhando tempos sobre os cavalos.} Ng6 6. e5 Ng8 {O cavalo volta para casa. As Negras têm uma peça a mais e nenhuma desenvolvida bem.} 7. Bc4 d5! {O antídoto: devolve um peão para abrir o bispo de c8 e quebrar o ataque.} 8. Bxd5 c6 {As Negras consolidam com vantagem. Bom saber dos dois lados.}
+
+# viena | Abertura Vienense | C25 | w | Jogos abertos | Intermediário
+resumo: Um Gambito do Rei mais seguro: primeiro o cavalo em c3, depois f4.
+ideia: O cavalo em c3 protege e4 e mantém o peão f livre. Isso permite f4 sem se expor tanto quanto no Gambito do Rei.
+brancas: Jogar f4 e abrir a coluna f | Usar [e5] para expulsar o cavalo de f6 | Atacar f7 com dama e bispo
+negras: Responder f4 com ...d5 | Atacar o centro antes que o ataque branco comece | Trocar peças se estiver sob pressão
+cuidado: Com as Negras, 3...exf4 é um erro: o cavalo terá de voltar para g8
+== principal | Gambito Vienense
+1. e4 e5 2. Nc3 {Protege e4 antes de tudo.} Nf6 3. f4 {Agora o gambito é mais forte, pois e4 está defendido.} d5! {A única resposta realmente boa: contragolpe central.} 4. fxe5 Nxe4 5. Nf3 {Desenvolve e impede ...Qh4+.} Be7 6. d4 O-O 7. Bd3 f5 {Sustenta o cavalo em e4.} 8. exf6 Bxf6 9. O-O {Jogo aberto, com chances iguais e muita vida.}
+== armadilha | Aceitar o gambito é perigoso
+1. e4 e5 2. Nc3 Nf6 3. f4 exf4? {Como no Gambito do Rei, mas aqui falha.} 4. e5! {O cavalo não tem boa casa.} Ng8 {Todo o desenvolvimento negro foi desfeito.} 5. Nf3 {Impede ...Qh4+ antes de recuperar o peão.} d6 6. d4 {Centro enorme e grande avanço no desenvolvimento.}
+== variante | Frankenstein-Drácula
+1. e4 e5 2. Nc3 Nf6 3. Bc4 Nxe4!? {Recuperaria a peça com ...d5. Começa o caos.} 4. Qh5! {Ameaça mate em f7 e o cavalo em e4.} Nd6 {Defende f7 e ataca o bispo.} 5. Bb3 Nc6 {Entra nas complicações. Quem prefere calma joga ...Be7.} 6. Nb5 {Elimina o defensor de f7.} g6 7. Qf3 f5 8. Qd5 {Nova ameaça de mate.} Qe7 9. Nxc7+ Kd8 10. Nxa8 b6 {As Negras deram uma torre por um ataque com bispos em g7 e b7. Só entre aqui preparado.}
+
+# gambito-do-rei | Gambito do Rei | C30 | w | Gambitos | Intermediário
+resumo: O gambito romântico por excelência: um peão para dominar o centro e abrir a coluna f.
+ideia: As Brancas desviam o peão de e5 para dominar o centro com d4 e atacar f7 pela coluna f. O preço é o rei exposto na diagonal e1-h4. Com jogo perfeito as Negras ficam um pouco melhor, mas na prática a iniciativa branca pesa muito.
+brancas: Jogar d4 e recuperar f4 com o bispo | Rocar rápido e usar a coluna f | Minar a cadeia negra com h4
+negras: Segurar o peão com ...g5 | Ou devolvê-lo com ...d5 e desenvolver | Usar o xeque em h4 quando as Brancas esquecerem Cf3
+cuidado: Contra 2...Bc5, nunca tome em e5: ...Qh4+ ganha a torre | Aceite que o rei às vezes vai para f1
+== principal | Aceito, Gambito Kieseritzky
+1. e4 e5 2. f4 {Oferece um peão de flanco por domínio central.} exf4 3. Nf3 {Impede ...Qh4+.} g5 {Segura o peão extra e ameaça expulsar o cavalo.} 4. h4! {Ataca a cadeia antes que ...h6 a consolide.} g4 5. Ne5 {O cavalo se instala no centro e olha para f7 e g4.} Nf6 {Contra-ataca e4 em vez de defender g4.} 6. d4 d6 7. Nd3 Nxe4 8. Bxf4 {As Brancas têm um peão a menos e uma posição ativa contra um rei enfraquecido.}
+== variante | Defesa Moderna (3...d5)
+1. e4 e5 2. f4 exf4 3. Nf3 d5 {Devolve o peão para se desenvolver com liberdade. A escolha mais prática.} 4. exd5 Nf6 {Não tenha pressa de retomar com a dama.} 5. Bc4 Nxd5 6. O-O Be7 7. Bxd5 Qxd5 8. Nc3 {Ganha tempo sobre a dama. Posição equilibrada.}
+== gambito | Gambito Muzio
+1. e4 e5 2. f4 exf4 3. Nf3 g5 4. Bc4 g4 5. O-O!? {Deixa o cavalo ser capturado! Desenvolvimento acima de material.} gxf3 6. Qxf3 {Toda a coluna f aponta para f7.} Qf6 {Bloqueia e defende f4.} 7. e5 Qxe5 {Aceitar um segundo peão abre a coluna e para as Brancas.} 8. d3 Bh6 9. Nc3 Ne7 10. Bd2 {As Brancas têm um cavalo a menos e todas as peças no ataque. Xadrez de 1850.}
+== variante | Contragambito Falkbeer
+1. e4 e5 2. f4 d5 {Responde a um gambito com outro.} 3. exd5 e4 {O peão avançado atrapalha Cf3.} 4. d3 {Desfaz o peão incômodo já.} Nf6 5. dxe4 Nxe4 6. Nf3 Bc5 {Ameaça f2.} 7. Qe2 {Crava o cavalo e defende. As Brancas ficam um pouco melhor.}
+== armadilha | Recusado: o erro em e5 | b
+1. e4 e5 2. f4 Bc5 {Recusa e monta uma armadilha. O bispo impede o roque branco.} 3. fxe5?? {O peão estava envenenado.} Qh4+ 4. g3 {[Ke2] perde para ...Qxe4#.} Qxe4+ 5. Qe2 Qxh1 {Garfo de rei e torre. Vantagem decisiva.}
+
+# gambito-dinamarques | Gambito Dinamarquês | C21 | w | Gambitos | Intermediário
+resumo: Um ou dois peões por dois bispos apontados para o rei negro.
+ideia: As Brancas abrem todas as linhas antes do quinto lance. Quem não conhece a defesa certa sofre muito; quem conhece iguala com ...d5.
+brancas: Bispos em c4 e b2 mirando o roque | Dama em b3 e torres no centro | Atacar antes que as Negras terminem o desenvolvimento
+negras: Jogar ...d5, devolvendo um peão | Ou recusar com 3...d5 desde o início | Trocar damas quando possível
+cuidado: Se as Negras devolverem o material com ...d5, jogue um final igual sem forçar ataque
+== principal | Aceito com a defesa Schlechter
+1. e4 e5 2. d4 exd4 3. c3 {Oferece um segundo peão para abrir linhas.} dxc3 4. Bc4 {Não retoma: desenvolve.} cxb2 5. Bxb2 {Os bispos cortam o tabuleiro inteiro.} d5 {A defesa mais prática: devolve material e abre saída para as peças.} 6. Bxd5 Nf6! {Ataca o bispo e parece perder a dama.} 7. Bxf7+ {O truque: desvia o rei da defesa da dama.} Kxf7 8. Qxd8 Bb4+ {A resposta: xeque descoberto recupera a dama.} 9. Qd2 Bxd2+ 10. Nxd2 {Material igual e final equilibrado.}
+== variante | Recusado com 3...d5
+1. e4 e5 2. d4 exd4 3. c3 d5 {A recusa mais sólida.} 4. exd5 Qxd5 5. cxd4 Nc6 {Pressiona o peão isolado.} 6. Nf3 Bg4 7. Be2 Bb4+ 8. Nc3 Bxf3 9. Bxf3 Qc4! {Ideia de Capablanca: a dama impede o roque e força trocas. As Negras estão bem.}
+== gambito | Gambito Göring
+1. e4 e5 2. Nf3 Nc6 3. d4 exd4 4. c3 {O primo do Dinamarquês, com os cavalos já em jogo.} dxc3 5. Nxc3 {Só um peão a menos e desenvolvimento rápido.} Bb4 6. Bc4 d6 7. O-O {Seguro e pronto para abrir linhas.} Bxc3 8. bxc3 {Par de bispos e coluna b aberta pelo peão.}
+
+# petroff | Defesa Petroff (Russa) | C42 | b | Jogos abertos | Intermediário
+resumo: Em vez de defender e5, as Negras atacam e4. Sólida e muito respeitada entre grandes mestres.
+ideia: A simetria leva a posições abertas e equilibradas. O detalhe que precisa ser decorado: jogue ...d6 antes de tomar em e4.
+brancas: Usar o tempo a mais para pressionar o cavalo em e4 | Atacar d5 com c4 | Na linha 5.Cc3, rocar grande e atacar
+negras: Manter o cavalo em e4 com ...d5 | Desenvolver com ...Cc6 e ...Be7 | Trocar peças e igualar
+cuidado: Nunca tome em e4 imediatamente depois de [Nxe5]: [Qe2] ganha material
+== principal | Variante Clássica
+1. e4 e5 2. Nf3 Nf6 {Contra-ataque em vez de defesa.} 3. Nxe5 d6! {Primeiro expulsa o cavalo.} 4. Nf3 Nxe4 {Agora sim.} 5. d4 d5 {Firma o cavalo em e4.} 6. Bd3 Nc6 7. O-O Be7 8. c4 {O plano branco: minar o apoio do cavalo.} Nb4 {Ataca o bispo de d3 e defende d5.}
+== variante | Linha moderna (5.Cc3)
+1. e4 e5 2. Nf3 Nf6 3. Nxe5 d6 4. Nf3 Nxe4 5. Nc3 {A favorita atual: aceita peões dobrados por desenvolvimento.} Nxc3 6. dxc3 Be7 7. Be3 O-O 8. Qd2 {Roque grande e h4 vêm a seguir. As Negras respondem no centro e com ...c5.}
+== armadilha | Tomar em e4 cedo demais | w
+1. e4 e5 2. Nf3 Nf6 3. Nxe5 Nxe4? {O erro clássico.} 4. Qe2! {Ataca o cavalo pela coluna e.} Nf6?? {Recuar perde a dama. Melhor era [Qe7], com um peão a menos.} 5. Nc6+ {Xeque descoberto da dama, e o cavalo ataca d8.}
+== gambito | Gambito Stafford
+1. e4 e5 2. Nf3 Nf6 3. Nxe5 Nc6?! {Duvidoso, porém cheio de armadilhas. Popular em blitz.} 4. Nxc6 dxc6 {Linhas abertas para os dois bispos e a dama.} 5. d3 Bc5 {Mira f2.} 6. Bg5? {Cravada natural e perdedora. Correto era [Be2].} Nxe4! {Ignora a cravada.} 7. Bxd8?? {Aceitar a dama leva mate. Era preciso [Qe2], já em posição ruim.} Bxf2+ 8. Ke2 Bg4# {Mate com três peças leves.}
+
+# philidor | Defesa Philidor | C41 | b | Jogos abertos | Iniciante
+resumo: Compacta e resistente. As Negras seguram e5 com o peão d6, aceitando menos espaço.
+ideia: O peão em d6 é firme, mas tranca o bispo de f8. O plano negro é completar o desenvolvimento sem ceder o centro e depois expandir com ...c6 e ...b5.
+brancas: Ocupar espaço com d4 | Desenvolver rápido e pressionar f7 | Conter ...b5 com a4
+negras: Manter e5 com ...Cbd7 | Jogar ...c6, ...Qc7 e depois ...b5 | Trocar em d4 para liberar peças
+cuidado: ...Bg4 cedo é arriscado: veja o mate de Légal e a Partida da Ópera
+== principal | Variante Hanham
+1. e4 e5 2. Nf3 d6 {Defende e5 com um peão.} 3. d4 {Desafia o centro.} Nf6 4. Nc3 Nbd7 {Sustenta e5 sem trocar.} 5. Bc4 Be7 6. O-O O-O 7. a4 {Freia ...b5.} c6 8. Re1 {As Negras estão apertadas, mas sem fraquezas.}
+== variante | Troca em d4
+1. e4 e5 2. Nf3 d6 3. d4 exd4 4. Nxd4 Nf6 5. Nc3 Be7 6. Bf4 {Prepara roque grande.} O-O 7. Qd2 {Espaço branco. As Negras buscam ...d5 ou ...c6 e ...b5.}
+== armadilha | Mate de Légal | w
+1. e4 e5 2. Nf3 d6 3. Bc4 Bg4 {Crava o cavalo. Mas a cravada é ilusória.} 4. Nc3 g6? 5. Nxe5! {Entrega a dama!} Bxd1?? {Melhor seria tomar o cavalo e ficar com um peão a menos.} 6. Bxf7+ Ke7 7. Nd5# {Três peças leves dão mate no centro.}
+== modelo | A Partida da Ópera (Morphy, 1858) | w
+1. e4 e5 2. Nf3 d6 3. d4 Bg4?! 4. dxe5 Bxf3 {Forçado para não perder um peão.} 5. Qxf3 dxe5 6. Bc4 {Ameaça mate em f7.} Nf6? {Defende f7, mas não b7.} 7. Qb3 {Ataque duplo: f7 e b7.} Qe7 8. Nc3 {Morphy recusa o peão de b7 e prefere desenvolver.} c6 9. Bg5 b5? 10. Nxb5! {Sacrifica porque tem mais peças em jogo.} cxb5 11. Bxb5+ Nbd7 12. O-O-O {Roca atacando d7.} Rd8 13. Rxd7! Rxd7 14. Rd1 {Cada peça branca participa. As negras na ala do rei ainda dormem.} Qe6 15. Bxd7+ Nxd7 16. Qb8+! {O golpe final.} Nxb8 17. Rd8# {A maior aula de desenvolvimento já jogada.}
+
+# letao | Gambito Letão | C40 | b | Gambitos | Avançado
+resumo: Um Gambito do Rei com cores invertidas. Arriscado, mas cheio de surpresas.
+ideia: As Negras atacam e4 no segundo lance, aceitando enfraquecer o próprio rei. Contra jogo preciso ficam pior, então use em partidas rápidas.
+brancas: Tomar em e5 e devolver com calma | Ocupar e3 com o cavalo | Desenvolver com ameaças sobre a dama
+negras: Atacar com a coluna f aberta | Dama em g6 pressionando g2 | Rocar grande rapidamente
+cuidado: A diagonal h5-e8 fica aberta: confira sempre o xeque em h5
+== principal | Aceito com 3.Cxe5
+1. e4 e5 2. Nf3 f5?! {Ataca e4 com o peão f.} 3. Nxe5 {A resposta crítica.} Qf6 {Ataca o cavalo.} 4. d4 d6 5. Nc4 fxe4 6. Nc3 {Pressiona e4 com ganho de tempo.} Qg6 {Defende e4 e mira g2.} 7. f3 {Desfaz o peão avançado. As Brancas têm vantagem de desenvolvimento.}

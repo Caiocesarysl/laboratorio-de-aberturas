@@ -1,0 +1,110 @@
+# siciliana | Defesa Siciliana | B20 | b | Jogos semiabertos | Intermediário
+resumo: A resposta mais jogada e mais combativa contra 1.e4. As Negras trocam um peão de flanco por um peão central.
+ideia: Depois de ...cxd4 as Negras ficam com a coluna c semiaberta e maioria de peões no centro. As Brancas têm desenvolvimento e espaço para atacar o rei. Os dois lados jogam para vencer.
+brancas: Roque grande e avanço g4-h4 contra o rei | Ocupar d5 com um cavalo | Abrir linhas antes que as Negras completem o desenvolvimento
+negras: Pressionar pela coluna c | Avançar ...b5-b4 na ala da dama | Realizar ...d5, que costuma resolver todos os problemas
+cuidado: Nos roques opostos, cada tempo conta: não faça lances de espera | Cuidado com sacrifícios brancos em e6, d5 e b5
+== principal | Najdorf, Ataque Inglês
+1. e4 c5 {Luta por d4 sem simetria.} 2. Nf3 d6 {Controla e5 e prepara ...Cf6.} 3. d4 {A Siciliana Aberta.} cxd4 {Um peão lateral por um central: a essência da defesa.} 4. Nxd4 Nf6 {Ataca e4 antes que as Brancas joguem c4.} 5. Nc3 a6 {A Najdorf, arma de Fischer e Kasparov. Controla b5 e prepara ...e5 e ...b5.} 6. Be3 {O Ataque Inglês: f3, dama em d2, roque grande.} e5 {Ganha espaço. Enfraquece d5, mas com peças suficientes para vigiá-lo.} 7. Nb3 Be6 {Controla d5.} 8. f3 Be7 9. Qd2 O-O 10. O-O-O Nbd7 11. g4 {A corrida começou.} b5 {Cada lado ataca o rei adversário. Quem chegar primeiro vence.}
+== variante | Najdorf com 6.Bg5
+1. e4 c5 2. Nf3 d6 3. d4 cxd4 4. Nxd4 Nf6 5. Nc3 a6 6. Bg5 {A linha mais agressiva.} e6 {Evita peões dobrados.} 7. f4 {Ameaça [e5].} Be7 {Desfaz a cravada.} 8. Qf3 Qc7 {Controla e5 e a coluna c.} 9. O-O-O Nbd7 10. g4 b5 {Posição crítica da Najdorf, estudada há mais de 60 anos.}
+== variante | Dragão, Ataque Iugoslavo
+1. e4 c5 2. Nf3 d6 3. d4 cxd4 4. Nxd4 Nf6 5. Nc3 g6 {O Dragão: o bispo em g7 domina a grande diagonal.} 6. Be3 Bg7 7. f3 {Impede ...Cg4 e prepara g4.} O-O 8. Qd2 {Planeja [Bh6] para trocar o bispo-dragão.} Nc6 9. Bc4 {Impede ...d5 e mira f7.} Bd7 10. O-O-O Rc8 {A coluna c é a autoestrada negra.} 11. Bb3 Ne5 {Vai a c4. Nesta variante, o sacrifício ...Rxc3 é tema constante.}
+== variante | Sveshnikov
+1. e4 c5 2. Nf3 Nc6 3. d4 cxd4 4. Nxd4 Nf6 5. Nc3 e5 {Aceita um buraco em d5 por jogo ativo. A escolha de Carlsen no mundial de 2018.} 6. Ndb5 {Ameaça d6.} d6 7. Bg5 {Elimina o defensor de d5.} a6 8. Na3 b5 {Ameaça o garfo ...b4.} 9. Nd5 Be7 10. Bxf6 Bxf6 11. c3 {Dá ao cavalo de a3 o caminho c2-e3.} O-O {Cavalo em d5 contra par de bispos e ...f5.}
+== variante | Taimanov
+1. e4 c5 2. Nf3 e6 {Flexível: abre o bispo de f8 e controla d5.} 3. d4 cxd4 4. Nxd4 Nc6 5. Nc3 Qc7 {Controla e5 e a coluna c.} 6. Be3 a6 {Impede saltos em b5.} 7. Qd2 Nf6 8. O-O-O Bb4 {Pressiona e4 indiretamente, atacando seu defensor.}
+== armadilha | Dragão Acelerado: cuidado com ...Ca5 | w
+1. e4 c5 2. Nf3 Nc6 3. d4 cxd4 4. Nxd4 g6 5. Nc3 Bg7 6. Be3 Nf6 7. Bc4 O-O 8. Bb3 Na5?! {Quer trocar o bispo, mas exige precisão no próximo lance.} 9. e5! Ne8?? {O erro decisivo. Era obrigatório tomar antes em b3 com [Nxb3].} 10. Bxf7+! Kxf7 {[Rxf7] também perde, por [Ne6].} 11. Ne6! {A dama negra fica sem casas. Um golpe usado por Fischer aos 15 anos.} dxe6 12. Qxd8 {Dama por duas peças: vantagem decisiva.}
+
+# anti-siciliana | Anti-Sicilianas | B22 | w | Jogos semiabertos | Intermediário
+resumo: Como enfrentar a Siciliana sem decorar a Najdorf: Alapin, Smith-Morra, Fechada e Rossolimo.
+ideia: Cada sistema evita a Siciliana Aberta de um jeito. A Alapin busca o centro ideal, a Smith-Morra sacrifica por iniciativa, a Fechada ataca devagar e a Rossolimo estraga a estrutura.
+brancas: Escolher um sistema e conhecê-lo bem | Tirar as Negras da teoria preparada | Jogar por planos, não por memória
+negras: Responder no centro, normalmente com ...d5 ou ...Cf6 | Não confundir linha secundária com linha inofensiva
+cuidado: Na Smith-Morra, sem iniciativa o peão faz falta: mantenha as ameaças
+== principal | Alapin com 2...Cf6
+1. e4 c5 2. c3 {Prepara d4 para retomar com peão.} Nf6 {Ataca e4 enquanto c3 está ocupado e o cavalo não pode defendê-lo.} 3. e5 Nd5 4. d4 cxd4 5. Nf3 {Desenvolve antes de retomar.} Nc6 6. cxd4 d6 {Mina o peão de e5.} 7. Bc4 {Pressiona o cavalo em d5.} Nb6 8. Bb5 {Crava c6 e mantém a pressão em e5.} dxe5 9. Nxe5 Bd7 {Posição equilibrada e aberta.}
+== variante | Alapin com 2...d5
+1. e4 c5 2. c3 d5 {Possível porque Cc3 não ganha tempo sobre a dama.} 3. exd5 Qxd5 4. d4 Nf6 5. Nf3 Bg4 {Pressiona o defensor de d4.} 6. Be2 e6 7. O-O Nc6 {As Brancas costumam ficar com peão isolado em d4: ataque para uns, alvo para outros.}
+== gambito | Gambito Smith-Morra
+1. e4 c5 2. d4 cxd4 3. c3 {Um peão por desenvolvimento e colunas c e d.} dxc3 4. Nxc3 Nc6 5. Nf3 d6 6. Bc4 e6 {Encurta a diagonal do bispo.} 7. O-O Nf6 8. Qe2 {Libera d1 para a torre.} Be7 9. Rd1 {Pressiona d6 e prepara [e5].} e5 {Impede o avanço branco.} 10. Be3 O-O {As Brancas têm atividade permanente pelo peão.}
+== armadilha | Smith-Morra: o golpe em e5
+1. e4 c5 2. d4 cxd4 3. c3 dxc3 4. Nxc3 Nc6 5. Nf3 d6 6. Bc4 Nf6?! {Natural, mas permite o rompimento.} 7. e5! dxe5? 8. Qxd8+ Nxd8 {[Kxd8] perde para [Ng5] com ataque em f7.} 9. Nb5 {Ameaça o garfo em c7.} Rb8 10. Nxe5 {Nova ameaça: [Nc7#]. As Brancas recuperaram o peão e têm posição muito superior; o melhor para as Negras é ...e6, devolvendo casas ao rei.}
+== variante | Siciliana Fechada
+1. e4 c5 2. Nc3 {Sem d4: a luta será por manobras.} Nc6 3. g3 g6 4. Bg2 Bg7 5. d3 d6 6. f4 {Prepara o ataque na ala do rei.} e6 7. Nf3 Nge7 {De e7 o cavalo contém f5.} 8. O-O O-O {As Brancas atacam com f5 e g4. As Negras avançam com ...Rb8 e ...b5.}
+== variante | Rossolimo
+1. e4 c5 2. Nf3 Nc6 3. Bb5 {Pronto para trocar em c6 e dobrar peões.} g6 4. Bxc6 dxc6 {Abre o bispo de c8.} 5. d3 Bg7 6. h3 {Restringe o bispo de casas claras.} Nf6 7. Nc3 {Plano: [Be3], [Qd2] e jogar contra c5. Bispos negros contra estrutura branca.}
+
+# francesa | Defesa Francesa | C00 | b | Jogos semiabertos | Intermediário
+resumo: As Negras cedem espaço e contra-atacam a base do centro branco com ...c5.
+ideia: Surge uma cadeia de peões: Brancas em d4-e5, Negras em d5-e6. A regra de Nimzowitsch: ataque a cadeia pela base. Para as Negras, d4. O problema crônico é o bispo de c8, preso atrás de e6.
+brancas: Usar o espaço na ala do rei para atacar | Sustentar d4 com c3 | Jogar contra o bispo ruim de c8
+negras: Golpear com ...c5 e depois ...f6 | Pressionar d4 com ...Cc6 e ...Qb6 | Ativar o bispo de c8 por d7 ou a6
+cuidado: Se não jogar ...c5 cedo, você será sufocado | Atenção ao sacrifício do bispo em h7 quando o rei roca
+== principal | Variante do Avanço
+1. e4 e6 {Prepara ...d5 com apoio.} 2. d4 d5 3. e5 {Fecha o centro e ganha espaço.} c5! {Ataca a base da cadeia de imediato.} 4. c3 Nc6 5. Nf3 Qb6 {Mais pressão sobre d4 e também b2.} 6. a3 {Planeja b4.} c4 {Fixa a fraqueza de b3 e impede b4.} 7. Nbd2 Na5 {Controla b3. As Negras jogam na ala da dama, as Brancas na do rei.}
+== variante | Winawer
+1. e4 e6 2. d4 d5 3. Nc3 Bb4 {Crava o cavalo e volta a ameaçar e4.} 4. e5 c5 5. a3 Bxc3+ {Abre mão do bispo bom para estragar a estrutura.} 6. bxc3 Ne7 7. Qg4 {Aproveita a falta do bispo de casas pretas, atacando g7.} O-O 8. Bd3 {Ameaça h7.} Nbc6 {Desequilíbrio máximo: ataque branco contra jogo negro na coluna c.}
+== variante | Clássica, sistema Steinitz
+1. e4 e6 2. d4 d5 3. Nc3 Nf6 {Ataca e4 e provoca o avanço.} 4. e5 Nfd7 5. f4 {Reforça e5.} c5 6. Nf3 Nc6 7. Be3 cxd4 8. Nxd4 Bc5 9. Qd2 O-O {As Brancas rocam grande. As Negras respondem com ...a6 e ...b5.}
+== variante | Tarrasch
+1. e4 e6 2. d4 d5 3. Nd2 {Evita a cravada da Winawer.} Nf6 4. e5 Nfd7 5. Bd3 c5 6. c3 Nc6 7. Ne2 {Deixa f3 para o outro cavalo.} cxd4 8. cxd4 f6! {Ataca a cabeça da cadeia.} 9. exf6 Nxf6 {As Negras têm peças ativas e um peão atrasado em e6.}
+== variante | Variante das Trocas
+1. e4 e6 2. d4 d5 3. exd5 exd5 {O bispo de c8 está livre: boa notícia para as Negras.} 4. Nf3 Nf6 5. Bd3 Bd6 6. O-O O-O 7. Bg5 {Simétrica, mas ainda com peças para jogar.}
+== armadilha | O peão envenenado de d4 | w
+1. e4 e6 2. d4 d5 3. e5 c5 4. c3 Nc6 5. Nf3 Qb6 6. Bd3 {Parece deixar d4 sem defesa.} cxd4 7. cxd4 Nxd4?? {Cai na armadilha. Primeiro era preciso [Bd7].} 8. Nxd4 Qxd4 9. Bb5+ {Xeque descoberto: a dama de d1 captura a de d4.}
+
+# caro-kann | Defesa Caro-Kann | B10 | b | Jogos semiabertos | Iniciante
+resumo: Tão sólida quanto a Francesa, mas com o bispo de c8 livre. Excelente primeira defesa contra 1.e4.
+ideia: O peão em c6 apoia ...d5 sem trancar o bispo. As Negras aceitam um pouco menos de espaço em troca de uma estrutura sem fraquezas e finais confortáveis.
+brancas: Ganhar espaço com e5 ou h4-h5 | Usar o avanço no desenvolvimento | No Panov, jogar com peão isolado e iniciativa
+negras: Tirar o bispo para f5 antes de ...e6 | Romper com ...c5 | Trocar peças rumo a um final sólido
+cuidado: No Clássico, responda h4 com ...h6 para não perder o bispo | Com ...Cd7, cuidado com o mate em d6
+== principal | Variante Clássica
+1. e4 c6 {Prepara ...d5 sem bloquear o bispo.} 2. d4 d5 3. Nc3 dxe4 4. Nxe4 Bf5 {O bispo sai antes de ...e6. É a razão de ser da Caro-Kann.} 5. Ng3 Bg6 6. h4 {Ameaça prender o bispo com h5.} h6 {Cria a casa h7.} 7. Nf3 Nd7 {Impede [Ne5].} 8. h5 Bh7 9. Bd3 Bxd3 10. Qxd3 e6 {Estrutura perfeita, sem fraquezas.} 11. Bf4 Qa5+ 12. Bd2 {Os dois lados costumam rocar grande. Jogo sólido.}
+== variante | Variante do Avanço
+1. e4 c6 2. d4 d5 3. e5 Bf5 {Como na Francesa, só que com o bispo do lado de fora.} 4. Nf3 {Sistema Short: desenvolvimento calmo.} e6 5. Be2 c5 {Ataca a base d4. Custa um tempo, mas o bispo já está bem.} 6. Be3 cxd4 7. Nxd4 Ne7 {Planeja ...Cbc6 e pressão no centro.}
+== variante | Ataque Panov
+1. e4 c6 2. d4 d5 3. exd5 cxd5 4. c4 {Transforma o jogo numa posição de Gambito da Dama.} Nf6 5. Nc3 e6 6. Nf3 Bb4 7. cxd5 Nxd5 8. Bd2 Nc6 {As Brancas terão o peão d isolado: espaço e ataque contra bloqueio em d5.}
+== variante | Variante Karpov (4...Cd7)
+1. e4 c6 2. d4 d5 3. Nc3 dxe4 4. Nxe4 Nd7 {Prepara ...Cgf6 sem aceitar peões dobrados.} 5. Ng5 {Estranho e forte: mira f7 e e6.} Ngf6 6. Bd3 e6 7. N1f3 Bd6 8. Qe2 h6 {Agora sim. Um lance antes, 7...h6? permitia o sacrifício [Nxe6], como na partida Deep Blue contra Kasparov de 1997.} 9. Ne4 Nxe4 10. Qxe4 {As Brancas têm iniciativa; as Negras, solidez.}
+== armadilha | Mate sufocado em seis lances | w
+1. e4 c6 2. d4 d5 3. Nc3 dxe4 4. Nxe4 Nd7 5. Qe2 {Um lance estranho com uma ideia venenosa.} Ngf6?? {Automático e fatal.} 6. Nd6# {O peão de e7 está cravado pela dama. Mate.}
+
+# escandinava | Defesa Escandinava | B01 | b | Jogos semiabertos | Iniciante
+resumo: Contesta o centro no primeiro lance. Pouca teoria e planos fáceis de lembrar.
+ideia: As Negras eliminam o peão de e4 já. O custo é um tempo com a dama, compensado por uma estrutura parecida com a Caro-Kann.
+brancas: Ganhar tempos sobre a dama | Ocupar o centro com d4 | Usar a vantagem de desenvolvimento
+negras: Montar ...c6, ...Bf5 e ...e6 | Dar à dama um refúgio em c7 ou d8 | Trocar peças leves
+cuidado: Jogue ...c6 cedo, ou a dama em a5 ficará sem saída
+== principal | Clássica com 3...Qa5
+1. e4 d5 {Desafio imediato.} 2. exd5 Qxd5 3. Nc3 {Desenvolve atacando a dama.} Qa5 {Crava c3 potencialmente e fica fora do alcance das peças.} 4. d4 Nf6 5. Nf3 c6 {Fundamental: abre a rota de fuga da dama para c7 ou d8.} 6. Bc4 Bf5 7. Bd2 {Ameaça descobertas contra a dama.} e6 {Estrutura de Caro-Kann. Sólida.}
+== variante | Moderna (2...Cf6)
+1. e4 d5 2. exd5 Nf6 {Não perde tempo com a dama.} 3. d4 Nxd5 4. c4 Nb6 5. Nf3 g6 {O bispo em g7 pressionará o centro branco.} 6. Nc3 Bg7 {Estilo Grünfeld: as Brancas têm espaço, as Negras têm alvos.}
+== gambito | Gambito Islandês
+1. e4 d5 2. exd5 Nf6 3. c4 {Tenta manter o peão.} e6!? {Sacrifica por linhas abertas.} 4. dxe6 Bxe6 5. d4 {[Nf3] é mais preciso.} Bb4+ {As Negras desenvolvem rápido e atacam c4. Ótimo para blitz.}
+
+# pirc | Defesa Pirc | B07 | b | Jogos semiabertos | Avançado
+resumo: As Negras deixam o centro para as Brancas e o atacam depois, à distância.
+ideia: Estratégia hipermoderna: o centro branco é visto como alvo. O bispo em g7 e os golpes ...c5 ou ...e5 são as ferramentas.
+brancas: Ocupar o centro e atacar com f4 ou com [Be3] e [Qd2] | Trocar o bispo de g7 com [Bh6] | Avançar e5 no momento certo
+negras: Golpear com ...c5 ou ...e5 | Expandir com ...c6 e ...b5 | Manter o bispo de g7 vivo
+cuidado: Passividade perde: escolha um golpe central e execute
+== principal | Ataque Austríaco
+1. e4 d6 2. d4 Nf6 3. Nc3 g6 4. f4 {O mais agressivo: três peões no centro.} Bg7 5. Nf3 O-O 6. Bd3 Na6 {Vai apoiar ...c5.} 7. O-O c5 {O golpe temático.} 8. d5 {Espaço branco. As Negras jogam ...Rb8 e ...b5.}
+== variante | Clássica
+1. e4 d6 2. d4 Nf6 3. Nc3 g6 4. Nf3 Bg7 5. Be2 O-O 6. O-O c6 {Prepara ...b5 e controla d5. Flexível.}
+== variante | Ataque 150
+1. e4 d6 2. d4 Nf6 3. Nc3 g6 4. Be3 Bg7 5. Qd2 {Plano direto: [Bh6], troca e ataque por h4.} c6 {Adia o roque até saber de onde vem o ataque.} 6. f3 b5 {Contrajogo primeiro, rei depois.}
+
+# alekhine | Defesa Alekhine | B02 | b | Jogos semiabertos | Avançado
+resumo: O cavalo provoca os peões brancos a avançar para depois atacá-los.
+ideia: As Brancas ganham muito espaço. As Negras apostam que esse centro avançado é uma fraqueza.
+brancas: Manter o centro com apoio de peças | Evitar avançar demais sem desenvolver
+negras: Atacar e5 com ...d6 | Cravar com ...Bg4 | Trocar peças para aliviar o espaço
+cuidado: Não deixe as Brancas consolidarem d4-e5 sem pressão
+== principal | Variante Moderna
+1. e4 Nf6 {Convida o peão a avançar.} 2. e5 Nd5 3. d4 d6 {Começa a minar.} 4. Nf3 Bg4 {Pressiona o defensor de d4 e e5.} 5. Be2 e6 6. O-O Be7 7. c4 Nb6 {As Brancas têm espaço, as Negras não têm fraquezas.}
+== variante | Ataque dos Quatro Peões
+1. e4 Nf6 2. e5 Nd5 3. d4 d6 4. c4 Nb6 5. f4 {Máxima ambição.} dxe5 6. fxe5 Nc6 {Ataca d4.} 7. Be3 Bf5 8. Nc3 e6 9. Nf3 Be7 {O centro branco é enorme e precisa de cuidado constante. As Negras preparam ...O-O e ...f6.}
