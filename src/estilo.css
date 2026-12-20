@@ -222,3 +222,6 @@ progress::-moz-progress-bar{background:var(--lance)}
 @media (max-width:40rem){.desvio{grid-template-columns:1fr}.desvio .mini{max-width:12rem}.tabela th:nth-child(3),.tabela td:nth-child(3){display:none}}
 .selo.alerta{background:var(--erro)}
 .selo.bom{background:var(--certo)}
+.progresso-analise:empty{display:none}
+.progresso-analise{color:var(--lance);margin-bottom:.6rem}
+.roteiro progress{width:100%;margin-top:.6rem}

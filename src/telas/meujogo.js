@@ -2,11 +2,15 @@
 import { aulas } from '../livro.js';
 import { miniatura } from '../tabuleiro.js';
 import { lance, numero, esc } from '../notacao.js';
-import { carregar, guardar, apagar, importar, atualizarAnalise, resumo, ucisCompletos } from '../meujogo.js';
+import { carregar, guardar, apagar, importar, atualizarAnalise, resumo, ucisCompletos, procurarErros, exercicios, fase, ANALISE } from '../meujogo.js';
+import { Analista } from '../analista.js';
+import { registro, vencida, dominada } from '../progresso.js';
 
 const SITE = { lichess: 'Lichess', chesscom: 'Chess.com' };
 const RITMOS = { bullet: 'Bullet', blitz: 'Blitz', rapida: 'Rápida', classica: 'Clássica', correspondencia: 'Por correspondência' };
 const filtro = { ritmo: '', cor: '' };
+// Análise com o Stockfish em andamento (sobrevive a redesenhos da tela).
+const lote = { rodando: false, parar: false, texto: '' };
 const pct = p => `${p.pct}%`;
 const vED = p => `${p.v}V ${p.e}E ${p.d}D`;
 const sequencia = (sans, k) => sans.slice(0, k).map((s, i) => `${i % 2 ? '' : `${numero(i)} `}${lance(s)}`).join(' ');
@@ -17,6 +21,7 @@ export function telaMeuJogo(el) {
   let dados = carregar();
   if (dados && atualizarAnalise(dados)) guardar(dados);
   dados ? painel() : formulario();
+  return () => { lote.parar = true; };
 
   function formulario(erro = '', anterior = {}) {
     el.innerHTML = `<div class="catalogo meujogo"><header class="abre"><div><h1>Compare o que você estudou com o que você joga</h1>
@@ -54,7 +59,7 @@ export function telaMeuJogo(el) {
       <div class="retomar"><button class="bt" data-atualizar>Atualizar</button><button class="bt" data-trocar>Trocar de conta</button><button class="bt" data-apagar>Apagar dados</button></div></header>
       <form class="filtros"><select name="ritmo" aria-label="Ritmo"><option value="">Todos os ritmos</option>${ritmos.map(x => `<option value="${x}">${RITMOS[x]}</option>`).join('')}</select>
         <select name="cor" aria-label="Cor"><option value="">Brancas e Negras</option><option value="w">Só de Brancas</option><option value="b">Só de Negras</option></select></form>
-      <p class="recado" role="status"></p>
+      <p class="recado" role="status"></p><div class="secao-erros"></div>
       ${lista.length ? conteudo(lista, r) : '<p class="vazio">Nenhuma partida com esses filtros.</p>'}</div>`;
     const f = el.querySelector('form'); f.ritmo.value = filtro.ritmo; f.cor.value = filtro.cor;
     f.oninput = () => { filtro.ritmo = f.ritmo.value; filtro.cor = f.cor.value; painel(); };
@@ -62,13 +67,56 @@ export function telaMeuJogo(el) {
     el.querySelector('[data-apagar]').onclick = () => { if (confirm('Apagar as partidas importadas deste aparelho? Você pode importar de novo depois.')) { apagar(); dados = null; formulario(); } };
     el.querySelector('[data-atualizar]').onclick = async e => {
       const bt = e.target, aviso = el.querySelector('.recado'); bt.disabled = true; aviso.textContent = 'Buscando partidas novas…';
-      try { dados = await importar(dados.site, dados.usuario, dados.max || 200, n => { aviso.textContent = `Buscando partidas novas… ${n} lidas`; }); guardar(dados); painel(); }
+      lote.parar = true;
+      const velhas = new Map(dados.partidas.map(g => [g.id, g.e]));
+      try { dados = await importar(dados.site, dados.usuario, dados.max || 200, n => { aviso.textContent = `Buscando partidas novas… ${n} lidas`; }); dados.partidas.forEach(g => { if (velhas.get(g.id)) g.e = velhas.get(g.id); }); guardar(dados); painel(); }
       catch (x) { aviso.textContent = x.name === 'TypeError' ? 'Sem conexão com o site agora. Os dados antigos continuam aqui.' : x.message; bt.disabled = false; }
     };
     el.onclick = e => {
+      const a = e.target.closest('[data-analisar]'); if (a) return analisarLote(+a.dataset.analisar);
+      if (e.target.closest('[data-parar]')) { lote.parar = true; lote.texto = 'Parando depois desta posição…'; return pintarErros(); }
       const b = e.target.closest('[data-jogo]'); if (!b) return;
       const g = dados.partidas.find(x => x.id === b.dataset.jogo); if (g) location.hash = `#/explorar/${ucisCompletos(g).join('-')}`;
     };
+    pintarErros();
+  }
+
+  function pintarErros() {
+    const alvo = el.querySelector('.secao-erros'); if (!alvo || !dados) return;
+    const total = dados.partidas.length, feitas = dados.partidas.filter(g => g.e?.v === ANALISE).length, resta = total - feitas;
+    const ex = exercicios(dados), hoje = ex.filter(x => vencida(x.id) || !registro(x.id)).length, graves = ex.filter(x => x.grave).length;
+    const fases = {}; ex.forEach(x => { fases[fase(x.k)] = (fases[fase(x.k)] || 0) + 1; });
+    const pior = Object.entries(fases).sort((a, b) => b[1] - a[1])[0];
+    const botoes = lote.rodando ? '<button class="bt" data-parar>Parar a análise</button>'
+      : resta ? `<button class="bt ${hoje ? '' : 'forte'}" data-analisar="20">Analisar mais ${Math.min(20, resta)} ${Math.min(20, resta) === 1 ? 'partida' : 'partidas'}</button>${resta > 20 ? `<button class="bt" data-analisar="${resta}">Analisar todas (${resta})</button>` : ''}`
+        : '<span class="fraco">Todas as partidas importadas já foram analisadas.</span>';
+    alvo.innerHTML = `<section class="bloco"><h2>Seus erros viram exercícios</h2>
+      <p class="fraco">O Stockfish revisa suas partidas, das mais recentes para as mais antigas, e marca os lances em que sua chance de vitória caiu 10 pontos ou mais. Cada um vira um exercício: você volta à posição e procura o lance certo. Ele retorna para revisão em 1, 3, 7, 16 e 35 dias.</p>
+      <div class="numeros"><div class="numero"><b>${feitas}</b><span>de ${total} partidas analisadas</span><small>Cerca de um segundo por partida</small></div>
+        <div class="numero"><b>${ex.length}</b><span>${ex.length === 1 ? 'exercício' : 'exercícios'}</span><small>${graves} de erros graves</small></div>
+        <div class="numero"><b>${hoje}</b><span>para fazer hoje</span><small>${ex.filter(x => dominada(x.id)).length} já dominados</small></div>
+        ${pior ? `<div class="numero"><b>${pior[0]}</b><span>é onde você mais erra</span><small>${pior[1]} de ${ex.length} erros</small></div>` : ''}</div>
+      <p class="progresso-analise" role="status">${esc(lote.texto)}</p>
+      <div class="acoes">${hoje ? `<a class="bt forte" href="#/exercicios">Resolver ${hoje} ${hoje === 1 ? 'exercício' : 'exercícios'}</a>` : ''}${botoes}</div></section>`;
+  }
+
+  async function analisarLote(qtd) {
+    if (lote.rodando) return;
+    const d = dados, alvo = d.partidas.filter(g => g.e?.v !== ANALISE).slice(0, qtd);
+    lote.rodando = true; lote.parar = false; lote.texto = 'Ligando o Stockfish…'; pintarErros();
+    const an = new Analista(); let feitas = 0, novos = 0;
+    try {
+      for (const g of alvo) {
+        const r = await procurarErros(g, an, (i, n) => {
+          lote.texto = `Analisando a partida ${feitas + 1} de ${alvo.length}, contra ${g.adv}: posição ${i} de ${n}`;
+          const p = el.querySelector('.progresso-analise'); if (p) p.textContent = lote.texto;
+        }, () => lote.parar || dados !== d);
+        if (!r) break;
+        g.e = r; feitas++; novos += r.erros.length; guardar(d); pintarErros();
+      }
+    } finally { an.fechar(); lote.rodando = false; }
+    lote.texto = `${feitas < alvo.length ? 'Análise interrompida' : 'Pronto'}: ${feitas} ${feitas === 1 ? 'partida analisada' : 'partidas analisadas'}, ${novos} ${novos === 1 ? 'erro encontrado' : 'erros encontrados'}.`;
+    pintarErros();
   }
 }
 

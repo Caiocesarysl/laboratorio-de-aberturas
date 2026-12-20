@@ -2,10 +2,17 @@ import { Chess } from 'chess.js';
 // Stockfish roda num Worker criado a partir do próprio HTML, então funciona sem internet e sem servidor.
 let w, pronto = false, ocupado = false, atual = null, fila = null, linhas = [], aviso = () => {};
 const txt = id => document.getElementById(id).textContent;
+// O código do motor vira um endereço local uma vez só; cada Worker é um motor independente.
+let url;
+export function criarWorker() {
+  if (!url) {
+    const prel = `const _b=Uint8Array.from(atob("${txt('motor-wasm')}"),c=>c.charCodeAt(0));self.fetch=async()=>new Response(_b,{headers:{"Content-Type":"application/wasm"}});\n`;
+    url = URL.createObjectURL(new Blob([prel, Uint8Array.from(atob(txt('motor-js')), c => c.charCodeAt(0))], { type: 'text/javascript' }));
+  }
+  return new Worker(`${url}#motor.wasm`);
+}
 function ligar() {
-  const prel = `const _b=Uint8Array.from(atob("${txt('motor-wasm')}"),c=>c.charCodeAt(0));self.fetch=async()=>new Response(_b,{headers:{"Content-Type":"application/wasm"}});\n`;
-  const url = URL.createObjectURL(new Blob([prel, Uint8Array.from(atob(txt('motor-js')), c => c.charCodeAt(0))], { type: 'text/javascript' }));
-  w = new Worker(`${url}#motor.wasm`);
+  w = criarWorker();
   w.onerror = e => aviso({ erro: 'O motor de análise não conseguiu iniciar neste navegador.', detalhe: e.message });
   w.onmessage = e => ler(String(e.data));
   w.postMessage('uci'); w.postMessage('setoption name MultiPV value 3'); w.postMessage('isready');

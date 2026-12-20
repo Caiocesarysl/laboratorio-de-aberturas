@@ -1,0 +1,36 @@
+// Um Stockfish só para avaliar posições em lote (análise das partidas e correção dos exercícios),
+// separado do motor do painel de análise. As avaliações entram numa fila e saem uma por vez.
+import { Chess } from 'chess.js';
+import { criarWorker } from './motor.js';
+
+// Pontuação do ponto de vista de quem joga; mate vira um número grande.
+export const cp = r => r.tipo === 'mate' ? (r.v > 0 ? 10000 - r.v : -10000 - r.v) : r.v;
+// Chance de vitória (0 a 100), na mesma escala que o Lichess usa para classificar erros.
+export const chance = c => 50 + 50 * (2 / (1 + Math.exp(-0.00368208 * c)) - 1);
+
+export class Analista {
+  constructor() {
+    this.w = criarWorker(); this.fila = Promise.resolve(); this.vivo = true;
+    this.w.postMessage('uci'); this.w.postMessage('setoption name Hash value 16'); this.w.postMessage('isready');
+  }
+  avaliar(fen, prof = 10) {
+    const p = this.fila.then(() => new Promise((ok, erro) => {
+      if (!this.vivo) return erro(new Error('motor fechado'));
+      const j = new Chess(fen);
+      if (j.isCheckmate()) return ok({ tipo: 'mate', v: 0, pv: [], melhor: null });
+      if (j.isGameOver()) return ok({ tipo: 'cp', v: 0, pv: [], melhor: null });
+      let ult = null;
+      this.w.onmessage = e => {
+        const s = String(e.data);
+        if (s.startsWith('info') && s.includes(' pv ') && !/bound/.test(s)) {
+          const m = s.match(/score (cp|mate) (-?\d+)/); if (m) ult = { tipo: m[1], v: +m[2], pv: s.split(' pv ')[1].trim().split(' ') };
+        } else if (s.startsWith('bestmove')) ok({ ...(ult || { tipo: 'cp', v: 0, pv: [] }), melhor: s.split(' ')[1] });
+      };
+      this.w.onerror = e => erro(e);
+      this.w.postMessage(`position fen ${fen}`); this.w.postMessage(`go depth ${prof}`);
+    }));
+    this.fila = p.catch(() => {});
+    return p;
+  }
+  fechar() { this.vivo = false; this.w.terminate(); }
+}

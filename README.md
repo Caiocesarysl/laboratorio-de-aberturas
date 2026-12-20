@@ -9,6 +9,7 @@ Use online em https://caiocesarysl.github.io/laboratorio-de-aberturas/ ou abra `
 - **Laboratório**: tabuleiro livre que reconhece 3.865 variantes com nome, com busca, colagem de PGN/FEN e análise do Stockfish.
 - **Estudo de Partidas**: partidas dos grandes enxadristas, com filtro por enxadrista, época e tipo. As partidas comentadas trazem contexto, ideia central, lições e os momentos decisivos explicados; as do acervo trazem só os lances conferidos, para rever com o Stockfish. No modo "Adivinhe o lance", você escolhe um lado e compara cada lance com o da partida; partidas revisadas voltam no mesmo ritmo do treino.
 - **Meu Jogo**: importa suas partidas públicas do Lichess ou do Chess.com (só o nome de usuário, sem login) e compara com as aulas: em que lance você sai das linhas estudadas, onde os adversários tiram você da teoria, seu resultado em cada abertura e links para rever na aula, treinar a linha ou analisar no laboratório. As partidas ficam guardadas só no aparelho. Esta é a única parte do app que precisa de internet, e só na hora de importar.
+- **Seus erros viram exercícios**: dentro do Meu Jogo, o Stockfish revisa as partidas importadas (cerca de um segundo por partida) e marca os lances em que sua chance de vitória caiu 10 pontos ou mais (15+ é erro grave). Cada suspeito, achado em profundidade 10, é confirmado em profundidade 14. Cada erro vira um exercício: você volta à posição e procura o lance certo; o motor aceita qualquer lance que mantenha a chance de vitória, mostra a refutação dos lances que não servem e a linha correta. Os exercícios entram na mesma revisão espaçada das aulas.
 
 ## Como mudar ou criar aulas
 
@@ -58,7 +59,7 @@ Gera `Laboratório de Aberturas.exe` na área de trabalho a partir do `laborator
 - `aulas/`: conteúdo didático
 - `partidas/`: partidas históricas comentadas
 - `dados/eco/`: base de variantes; `dados/pecas/`: desenhos das peças
-- `src/`: tabuleiro, livro, motor, progresso, importação das suas partidas (`meujogo.js`) e telas
+- `src/`: tabuleiro, livro, motor, análise em lote (`analista.js`), progresso, importação e análise das suas partidas (`meujogo.js`) e telas
 - `programa/`: janela do Windows, ícone e gerador do .exe
 - `scripts/`: validação, tradução dos nomes e construção
 

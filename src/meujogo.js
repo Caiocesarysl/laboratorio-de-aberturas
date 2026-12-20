@@ -3,6 +3,7 @@
 import { Chess } from 'chess.js';
 import { hashPos } from './hash.mjs';
 import { aulas, nomes, nomeAtual, totalLinhas } from './livro.js';
+import { cp, chance } from './analista.js';
 
 const CHAVE = 'laboratorio-meu-jogo';
 const INICIAL = new Chess().fen();
@@ -165,3 +166,36 @@ export function resumo(lista) {
     teoriaMedia: teoria.length ? teoria.reduce((a, b) => a + b, 0) / teoria.length : 0,
   };
 }
+
+// ---------- Erros com o Stockfish ----------
+// Um lance do usuário vira exercício quando a chance de vitória cai 10 pontos ou mais (15+ é erro grave),
+// a partir do 4º lance e desde que a posição antes do lance ainda não estivesse perdida.
+export const ANALISE = 2;
+const PROF = 10, CONFIRMA = 14, INICIO = 6, LIMITE = 120;
+export async function procurarErros(g, analista, aviso = () => {}, cancelado = () => false) {
+  const j = new Chess(), fens = [j.fen()], lances = [];
+  for (const s of g.sans.split(' ')) { try { lances.push(j.move(s)); fens.push(j.fen()); } catch { break; } }
+  const fim = Math.min(lances.length, LIMITE), av = [];
+  for (let k = INICIO; k <= fim; k++) {
+    if (cancelado()) return null;
+    av[k] = await analista.avaliar(fens[k], PROF); aviso(k - INICIO + 1, fim - INICIO + 1);
+  }
+  const minha = k => (k % 2 === 0) === (g.cor === 'w'), erros = [];
+  // Triagem rápida em profundidade 10; cada suspeito é confirmado em profundidade 14
+  // (conferido contra profundidade 18: tira os falsos positivos perto do limite).
+  const perda = (a, b) => { const antes = chance(cp(a)), depois = chance(-cp(b)); return { antes, depois, perda: antes - depois }; };
+  for (let k = INICIO; k < fim; k++) {
+    if (!minha(k) || !av[k].melhor || lances[k].lan === av[k].melhor) continue;
+    const r = perda(av[k], av[k + 1]); if (r.perda < 10 || r.antes < 10) continue;
+    if (cancelado()) return null;
+    const a = await analista.avaliar(fens[k], CONFIRMA), b = await analista.avaliar(fens[k + 1], CONFIRMA), c = perda(a, b);
+    if (c.perda < 10 || c.antes < 10 || !a.melhor || lances[k].lan === a.melhor) continue;
+    erros.push({ k, fen: fens[k], jogado: lances[k].san, uci: lances[k].lan, melhor: a.melhor, linha: a.pv.slice(0, 6),
+      refut: b.melhor, antes: Math.round(c.antes), depois: Math.round(c.depois), grave: c.perda >= 15 });
+  }
+  return { v: ANALISE, erros };
+}
+
+// Exercícios: um por erro, com a partida de origem.
+export const exercicios = dados => dados.partidas.flatMap(g => (g.e?.erros || []).map(e => ({ ...e, g, id: `erro/${g.id}/${e.k}` })));
+export const fase = k => k < 24 ? 'abertura' : k < 60 ? 'meio-jogo' : 'final';
