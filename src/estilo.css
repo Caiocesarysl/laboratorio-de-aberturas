@@ -250,3 +250,5 @@ progress::-moz-progress-bar{background:var(--lance)}
 /* Celular: menu numa linha só, com rolagem lateral */
 @media (max-width:40rem){.topo nav{overflow-x:auto;gap:1rem;max-width:100%;scrollbar-width:none}.topo nav a{white-space:nowrap}}
 .baixar-app{display:block;padding:.6rem 1rem;background:var(--lance);color:var(--tinta);font-weight:700;text-align:center;text-decoration:none}
+.som{padding:.3rem .6rem;border:1px solid var(--borda);border-radius:4px;color:var(--fraco);font-size:.9375rem}
+.som[aria-pressed=true]{color:var(--marfim)}

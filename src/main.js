@@ -8,11 +8,12 @@ import { telaExercicios } from './telas/exercicios.js';
 import { telaJogar } from './telas/jogar.js';
 import { telaRevisao } from './telas/revisao.js';
 import { prefs, salvarPref } from './progresso.js';
+import { tocar } from './som.js';
 
 const app = document.getElementById('app');
 app.innerHTML = `<header class="topo"><a class="marca" href="#/"><i class="p-wN"></i>Laboratório de Aberturas</a>
   <nav><a href="#/" data-r="aula">Aulas</a><a href="#/explorar" data-r="explorar">Laboratório</a><a href="#/partidas" data-r="partidas">Estudo de Partidas</a><a href="#/meu-jogo" data-r="meu-jogo">Meu Jogo</a></nav>
-  <label>Notação <select id="notacao"><option value="pt">Cf3 (português)</option><option value="en">Nf3 (inglês)</option><option value="fig">♞f3 (figuras)</option></select></label></header><main></main>`;
+  <button id="som" class="som" aria-pressed="true" title="Ligar ou desligar o som das jogadas"></button><label>Notação <select id="notacao"><option value="pt">Cf3 (português)</option><option value="en">Nf3 (inglês)</option><option value="fig">♞f3 (figuras)</option></select></label></header><main></main>`;
 // No site, aberto num celular Android: oferece o app instalável.
 if (/Android/i.test(navigator.userAgent) && location.hostname.endsWith('github.io')) {
   const aviso = document.createElement('a'); aviso.className = 'baixar-app'; aviso.textContent = 'Baixar o app para Android';
@@ -30,6 +31,10 @@ function abrir(topo = true) {
     : r === 'partidas' ? listaPartidas(main, p[0]) : r === 'partida' ? telaPartida(main, ...p) : r === 'adivinhe' ? telaAdivinhe(main, p[0], p[1], p[2]) : r === 'meu-jogo' ? telaMeuJogo(main) : r === 'exercicios' ? telaExercicios(main) : r === 'jogar' ? telaJogar(main, p[0], p[1]) : r === 'revisao' ? telaRevisao(main, p[0], p[1], p[2]) : catalogo(main);
   if (topo) scrollTo(0, 0);
 }
+const botaoSom = app.querySelector('#som');
+const pintarSom = () => { const on = prefs.som !== false; botaoSom.setAttribute('aria-pressed', on); botaoSom.textContent = on ? 'Som ligado' : 'Som desligado'; };
+botaoSom.onclick = () => { salvarPref('som', prefs.som === false); pintarSom(); if (prefs.som) tocar('lance'); };
+pintarSom();
 sel.value = prefs.notacao;
 sel.onchange = () => { salvarPref('notacao', sel.value); abrir(false); };
 addEventListener('hashchange', () => abrir());

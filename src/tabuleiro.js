@@ -1,4 +1,16 @@
 import { Chess } from 'chess.js';
+import { tocar } from './som.js';
+// Qual som combina com o lance que levou a esta posição (comparando com as peças que estavam no tabuleiro).
+function somDoLance(pecas, fen, de, para) {
+  const j = new Chess(fen), nova = j.get(para), velha = pecas.get(de)?.dataset.p, alvo = pecas.get(para)?.dataset.p;
+  if (j.isGameOver()) return 'fim';
+  if (j.inCheck()) return 'xeque';
+  if (velha?.[1] === 'P' && nova && nova.type !== 'p') return 'promocao';
+  if (alvo && nova && alvo[0] !== nova.color) return 'captura';
+  if (nova?.type === 'p' && de[0] !== para[0]) return 'captura'; // en passant
+  if (nova?.type === 'k' && Math.abs(de.charCodeAt(0) - para.charCodeAt(0)) === 2) return 'roque';
+  return 'lance';
+}
 const COL = 'abcdefgh';
 const NOMES = { p: 'peão', n: 'cavalo', b: 'bispo', r: 'torre', q: 'dama', k: 'rei' };
 export function miniatura(fen, orient = 'w') {
@@ -22,6 +34,7 @@ export class Tabuleiro {
   virar(o) { this.orient = o || (this.orient === 'w' ? 'b' : 'w'); this.coordenadas(); for (const [c, e] of this.pecas) this.por(e, c); this.marcar(); }
   por(e, c) { const [x, y] = this.xy(c); e.style.transform = `translate(${x * 100}%,${y * 100}%)`; }
   mostrar(fen, { de, para, setas = [], casas = [] } = {}) {
+    if (this.fen && this.fen !== fen && de && para) tocar(somDoLance(this.pecas, fen, de, para));
     this.fen = fen; this.ult = de ? [de, para] : []; this.setas = setas; this.destaque = casas; this.sel = null;
     const alvo = new Map(); fen.split(' ')[0].split('/').forEach((f, y) => { let x = 0; for (const c of f) { if (+c) x += +c; else { alvo.set(COL[x] + (8 - y), (c < 'a' ? 'w' : 'b') + c.toUpperCase()); x++; } } });
     const novo = new Map(), sobra = [];
@@ -44,7 +57,7 @@ export class Tabuleiro {
   }
   apontar(setas) { this.setas = setas; this.marcar(); }
   legais(c) { return new Chess(this.fen).moves({ square: c, verbose: true }); }
-  errar(c) { this.marcar([[c, 'erro']]); setTimeout(() => this.marcar(), 700); }
+  errar(c) { tocar('erro'); this.marcar([[c, 'erro']]); setTimeout(() => this.marcar(), 700); }
   pegar(e) {
     if (!this.livre || !this.aoJogar || e.button || this.el.querySelector('.promo')) return;
     const c = this.casaEm(e); if (!c) return;
