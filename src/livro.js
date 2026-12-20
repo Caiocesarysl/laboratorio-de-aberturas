@@ -28,11 +28,30 @@ for (const a of aulas) {
   }
 }
 export const aulasNaPosicao = fen => porPosicao.get(hashPos(fen)) || [];
+
+// Partidas históricas: posições, nome da abertura jogada e a aula mais próxima dela.
+export const partidas = dados.partidas;
+const partidasPorPosicao = new Map();
+for (const p of partidas) {
+  p.pos = percorrer(p.lances.map(x => x.san));
+  p.pos.forEach((x, i) => {
+    x.h = hashPos(x.fen);
+    if (i >= 4 && i <= 40) { if (!partidasPorPosicao.has(x.h)) partidasPorPosicao.set(x.h, []); partidasPorPosicao.get(x.h).push({ p, i }); }
+  });
+  p.abertura = nomeAtual(p.pos.slice(0, 41).map(x => x.fen));
+  for (let i = Math.min(p.pos.length - 1, 40); i >= 2 && !p.aula; i--) { const a = aulasNaPosicao(p.pos[i].fen)[0]; if (a) p.aula = { ...a, ate: i }; }
+}
+export const partidasNaPosicao = fen => partidasPorPosicao.get(hashPos(fen)) || [];
+
 const PECA = { p: 'o peão', n: 'o cavalo', b: 'o bispo', r: 'a torre', q: 'a dama', k: 'o rei' };
 export function nota(linha, i) {
   const x = linha.lances[i - 1], p = linha.pos[i]; if (!x) return '';
   const n = x.nota || linha.aula.notas.get(p.h); if (n) return n;
-  const m = p.mov, partes = linha.pos[i - 1].san?.includes('+') ? ['Responde ao xeque.'] : [];
+  return descrever(p.mov, linha.pos[i - 1].san?.includes('+'));
+}
+// Descrição automática de um lance sem comentário escrito.
+export function descrever(m, respondeXeque) {
+  const partes = respondeXeque ? ['Responde ao xeque.'] : [];
   if (m.san.startsWith('O-O')) partes.push('Roque: o rei fica protegido e a torre entra no jogo.');
   else if (m.captured) partes.push(`Captura ${PECA[m.captured]} em ${m.to}.`);
   else if (m.piece === 'p') partes.push(/[de]/.test(m.to[0]) ? `O peão avança para ${m.to} e disputa o centro.` : `O peão avança para ${m.to}.`);

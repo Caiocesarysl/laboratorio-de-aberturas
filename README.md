@@ -7,6 +7,7 @@ Use online em https://caiocesarysl.github.io/laboratorio-de-aberturas/ ou abra `
 - **Aulas**: 34 aberturas e gambitos, 115 linhas, com plano dos dois lados e explicação lance a lance.
 - **Treino**: você joga um lado de memória e o app responde. Linhas sem erro voltam em 1, 3, 7, 16 e 35 dias.
 - **Laboratório**: tabuleiro livre que reconhece 3.865 variantes com nome, com busca, colagem de PGN/FEN e análise do Stockfish.
+- **Estudo de Partidas**: 30 partidas históricas de campeões mundiais e grandes mestres (1851 a 2016), com contexto, ideia central, lições e 237 momentos comentados. No modo "Adivinhe o lance", você joga do lado do vencedor e compara cada lance com o da partida; partidas revisadas voltam no mesmo ritmo do treino.
 
 ## Como mudar ou criar aulas
 
@@ -30,6 +31,19 @@ Os lances são escritos em inglês (N, B, R, Q, K); o app converte para portugu�
 
 `node scripts/conferir-com-stockfish.mjs motor/stockfish-19-lite-single.js` aponta lances ruins sem marcação (leva uns 10 minutos).
 
+## Como mudar ou criar partidas
+
+Edite os arquivos em `partidas/`. Formato:
+
+    # id | Título | Brancas | Negras | 1-0, 0-1 ou 1/2-1/2 | Ano | Evento | Época | w ou b (lado do estudo) | lance onde começa o "adivinhe"
+    contexto: ...
+    ideia: ...
+    licoes: lição 1 | lição 2 | lição 3
+    1. e4 e5 2. Nf3 ...
+    @ 17...Be6 Comentário do lance. Lances citados no texto vão em inglês: [Qxb6].
+
+O `npm test` confere se os lances são legais, se cada nota bate com o lance da partida e se o lado do estudo é o vencedor.
+
 ## Programa para Windows
 
     powershell -ExecutionPolicy Bypass -File programa/gerar.ps1
@@ -39,6 +53,7 @@ Gera `Laboratório de Aberturas.exe` na área de trabalho a partir do `laborator
 ## Estrutura
 
 - `aulas/`: conteúdo didático
+- `partidas/`: partidas históricas comentadas
 - `dados/eco/`: base de variantes; `dados/pecas/`: desenhos das peças
 - `src/`: tabuleiro, livro, motor, progresso e telas
 - `programa/`: janela do Windows, ícone e gerador do .exe
@@ -47,6 +62,7 @@ Gera `Laboratório de Aberturas.exe` na área de trabalho a partir do `laborator
 ## Créditos e licenças
 
 - Base de aberturas: lichess-org/chess-openings (CC0)
+- Lances das partidas históricas: conferidos na Wikipédia (em inglês e em alemão) e na base de partidas de mestres do Lichess. Os comentários foram escritos para este projeto e não foram revisados por um enxadrista titulado.
 - Peças: cburnett, de Colin M.L. Burnett, via Lichess (GPLv2+)
 - Stockfish.js 19 (GPLv3, texto em `motor/LICENCA-GPL3.txt`) e chess.js (BSD-2)
 - Fontes Alegreya e Alegreya Sans (OFL)

@@ -176,3 +176,10 @@ progress::-moz-progress-bar{background:var(--lance)}
   .aula{grid-template-columns:7rem 1fr}
 }
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
+
+/* Estudo de Partidas */
+.ficha{margin:-.25rem 0 .9rem;line-height:1.35}
+.nota.auto{color:var(--fraco)}
+.fim-partida{margin-top:.6rem;font-weight:700;color:var(--lance)}
+.placar{color:var(--fraco);font-size:.9375rem}
+.desvios small{margin-left:.3rem}

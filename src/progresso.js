@@ -17,3 +17,8 @@ export function concluir(id, limpa) {
 }
 export const vencida = id => d.linhas[id] && d.linhas[id].prox < hoje() + DIA;
 export const dominada = id => (d.linhas[id]?.etapa || 0) >= 3;
+// Partidas históricas: guarda o melhor aproveitamento no "adivinhe o lance" (0 a 100).
+export const idPartida = p => `partida/${p.id}`;
+export function marcarPartida(id, pct) {
+  const r = d.linhas[id] || { etapa: 0 }; r.melhor = Math.max(r.melhor || 0, pct); d.linhas[id] = r; gravar();
+}

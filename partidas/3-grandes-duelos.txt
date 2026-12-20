@@ -1,0 +1,129 @@
+# larsen-spassky | Spassky castiga o 1.b3 | Bent Larsen | Boris Spassky | 0-1 | 1970 | URSS contra o Resto do Mundo, Belgrado | A era dos grandes duelos | b | 9
+contexto: Belgrado, 1970, no "Match do Século" entre a União Soviética e o Resto do Mundo. Bent Larsen jogou no primeiro tabuleiro, à frente até de Fischer, e abriu com 1.b3.
+ideia: Spassky pune a abertura lenta com um ataque direto: entrega um cavalo e uma torre para levar o peão h até a coroação. A partida dura só 17 lances.
+licoes: Contra uma abertura lenta, desenvolva rápido e ataque | Peões avançando contra o roque abrem colunas para as torres | Um peão perto da coroação vale mais que um cavalo
+1. b3 e5 2. Bb2 Nc6 3. c4 Nf6 4. Nf3 e4 5. Nd4 Bc5 6. Nxc6 dxc6 7. e3 Bf5 8. Qc2 Qe7 9. Be2 O-O-O 10. f4 Ng4 11. g3 h5 12. h3 h4 13. hxg4 hxg3 14. Rg1 Rh1 15. Rxh1 g2 16. Rf1 Qh4+ 17. Kd1 gxf1=Q+
+@ 1.b3 A Abertura Larsen: o bispo vai para b2 e mira a grande diagonal.
+@ 5...Bc5 Spassky desenvolve rápido e mira f2.
+@ 10...Ng4 O cavalo vai para g4 e prepara o avanço do peão h.
+@ 12...h4 O peão h avança: Spassky já conta em entregar o cavalo.
+@ 13.hxg4 Larsen toma o cavalo, e a coluna h se abre.
+@ 14...Rh1 A torre se entrega para desviar a torre branca de g1.
+@ 15...g2 O peão ataca a torre e ameaça coroar.
+@ 17...gxf1=Q+ Larsen abandona. Depois de [Bxf1], vem [Bxg4+]: se o bispo bloquear com [Be2], [Qh1#]; se o rei fugir para c1, as Negras ficam com material de sobra e o ataque continua.
+
+# fischer-spassky | Fischer surpreende com 1.c4 | Bobby Fischer | Boris Spassky | 1-0 | 1972 | Campeonato Mundial, Reykjavík, 6ª partida | A era dos grandes duelos | w | 15
+contexto: Campeonato Mundial de 1972, Reykjavík, sexta partida. Fischer, que quase sempre abria com 1.e4, surpreendeu com o Gambito da Dama. No fim, o próprio Spassky aplaudiu junto com a plateia.
+ideia: Fischer pressiona os peões pendurados negros em c5 e d5, faz o peão de d5 avançar e ficar bloqueado e depois abre a coluna f contra o rei.
+licoes: Peões pendurados são alvos quando as peças adversárias os pressionam | Depois que um peão central avança e fica bloqueado, as casas atrás dele ficam fracas | Ruptura com f5 abre a coluna f para as torres
+1. c4 e6 2. Nf3 d5 3. d4 Nf6 4. Nc3 Be7 5. Bg5 O-O 6. e3 h6 7. Bh4 b6 8. cxd5 Nxd5 9. Bxe7 Qxe7 10. Nxd5 exd5 11. Rc1 Be6 12. Qa4 c5 13. Qa3 Rc8 14. Bb5 a6 15. dxc5 bxc5 16. O-O Ra7 17. Be2 Nd7 18. Nd4 Qf8 19. Nxe6 fxe6 20. e4 d4 21. f4 Qe7 22. e5 Rb8 23. Bc4 Kh8 24. Qh3 Nf8 25. b3 a5 26. f5 exf5 27. Rxf5 Nh7 28. Rcf1 Qd8 29. Qg3 Re7 30. h4 Rbb7 31. e6 Rbc7 32. Qe5 Qe8 33. a4 Qd8 34. R1f2 Qe8 35. R2f3 Qd8 36. Bd3 Qe8 37. Qe4 Nf6 38. Rxf6 gxf6 39. Rxf6 Kg8 40. Bc4 Kh8 41. Qf4
+@ 1.c4 Surpresa: Fischer jogava quase sempre 1.e4.
+@ 7...b6 A Variante Tartakower do Gambito da Dama Recusado, uma das armas favoritas de Spassky.
+@ 15.dxc5 Fischer troca e deixa as Negras com peões pendurados em c5 e d5, alvos para as peças brancas.
+@ 20.e4 Fischer ataca os peões centrais. Depois de [d4], o peão negro fica bloqueado e o bispo branco ganha a diagonal a2-g8.
+@ 22.e5 O peão de e5 trava as peças negras e dá espaço para o ataque na ala do rei.
+@ 26.f5 Ruptura na ala do rei: as torres brancas ganham a coluna f.
+@ 38.Rxf6 Sacrifício de qualidade que abre o rei negro. Spassky abandona três lances depois.
+
+# karpov-spassky | A técnica de Karpov | Anatoly Karpov | Boris Spassky | 1-0 | 1974 | Torneio de Candidatos, semifinal, 9ª partida | A era dos grandes duelos | w | 14
+contexto: Semifinal do Torneio de Candidatos de 1974. Anatoly Karpov, 23 anos, vence o ex-campeão Spassky e segue rumo ao título mundial, que conquistou no ano seguinte quando Fischer não defendeu a coroa.
+ideia: Uma vitória posicional típica de Karpov: ele fixa os peões fracos das Negras, troca a peça que poderia defendê-los e invade com a dama e o bispo.
+licoes: Fixe as fraquezas antes de atacá-las | Troque a peça que defende as casas fracas do adversário | Cavalos precisam de rotas: às vezes vale recuar para chegar melhor
+1. e4 c5 2. Nf3 e6 3. d4 cxd4 4. Nxd4 Nf6 5. Nc3 d6 6. Be2 Be7 7. O-O O-O 8. f4 Nc6 9. Be3 Bd7 10. Nb3 a5 11. a4 Nb4 12. Bf3 Bc6 13. Nd4 g6 14. Rf2 e5 15. Nxc6 bxc6 16. fxe5 dxe5 17. Qf1 Qc8 18. h3 Nd7 19. Bg4 h5 20. Bxd7 Qxd7 21. Qc4 Bh4 22. Rd2 Qe7 23. Rf1 Rfd8 24. Nb1 Qb7 25. Kh2 Kg7 26. c3 Na6 27. Re2 Rf8 28. Nd2 Bd8 29. Nf3 f6 30. Rd2 Be7 31. Qe6 Rad8 32. Rxd8 Bxd8 33. Rd1 Nb8 34. Bc5 Rh8 35. Rxd8
+@ 15.Nxc6 Karpov troca o cavalo e deixa as Negras com o peão de c6 fraco.
+@ 20.Bxd7 Karpov entrega o par de bispos para eliminar o cavalo, que defenderia as casas fracas.
+@ 21.Qc4 A dama ataca c6 e controla a casa c5.
+@ 24.Nb1 O cavalo muda de rota: b1, d2 e f3, sempre em direção às casas fracas negras.
+@ 31.Qe6 A dama invade e6. As Negras ficam presas.
+@ 34.Bc5 O bispo domina as casas escuras.
+@ 35.Rxd8 Spassky abandona: a posição negra desmorona.
+
+# karpov-kasparov | O cavalo-polvo de Kasparov | Anatoly Karpov | Garry Kasparov | 0-1 | 1985 | Campeonato Mundial, Moscou, 16ª partida | A era dos grandes duelos | b | 13
+contexto: Campeonato Mundial de 1985, Moscou, 16ª partida. Garry Kasparov tinha 22 anos e venceria o match, tornando-se o campeão mais jovem da história até então.
+ideia: Kasparov joga um gambito na Siciliana e instala um cavalo em d3 que paralisa as peças brancas por quase vinte lances. O cavalo ficou conhecido como "polvo".
+licoes: Um cavalo protegido no campo adversário pode valer mais que um peão | Peões que prendem uma peça na borda tiram ela do jogo | Quando as peças do rival estão amarradas, abra uma segunda frente
+1. e4 c5 2. Nf3 e6 3. d4 cxd4 4. Nxd4 Nc6 5. Nb5 d6 6. c4 Nf6 7. N1c3 a6 8. Na3 d5 9. cxd5 exd5 10. exd5 Nb4 11. Be2 Bc5 12. O-O O-O 13. Bf3 Bf5 14. Bg5 Re8 15. Qd2 b5 16. Rad1 Nd3 17. Nab1 h6 18. Bh4 b4 19. Na4 Bd6 20. Bg3 Rc8 21. b3 g5 22. Bxd6 Qxd6 23. g3 Nd7 24. Bg2 Qf6 25. a3 a5 26. axb4 axb4 27. Qa2 Bg6 28. d6 g4 29. Qd2 Kg7 30. f3 Qxd6 31. fxg4 Qd4+ 32. Kh1 Nf6 33. Rf4 Ne4 34. Qxd3 Nf2+ 35. Rxf2 Bxd3 36. Rfd2 Qe3 37. Rxd3 Rc1 38. Nb2 Qf2 39. Nd2 Rxd1+ 40. Nxd1 Re1+
+@ 8...d5 O Gambito Kasparov: as Negras entregam um peão em troca de desenvolvimento rápido.
+@ 16...Nd3 O cavalo chega a d3, protegido e impossível de expulsar. Ele trava as torres e o bispo brancos.
+@ 18...b4 Os peões negros prendem o cavalo branco na borda do tabuleiro.
+@ 28...g4 Kasparov abre a segunda frente, contra o rei branco.
+@ 33...Ne4 O outro cavalo também entra no ataque.
+@ 34...Nf2+ O cavalo dá xeque e ataca ao mesmo tempo a dama de d3 e a torre de d1.
+@ 40...Re1+ Karpov abandona: o mate é inevitável.
+
+# short-timman | A marcha do rei de Short | Nigel Short | Jan Timman | 1-0 | 1991 | Torneio de Tilburg | A era dos grandes duelos | w | 20
+contexto: Tilburg, 1991. Nigel Short, que dois anos depois disputaria o título mundial contra Kasparov, enfrentou Jan Timman.
+ideia: Com as peças negras presas na defesa, o rei branco atravessa o tabuleiro até g5 para apoiar o mate em g7.
+licoes: Com o adversário sem contra-jogo, até o rei pode atacar | Dama em f6 e bispo trocado: as casas escuras do roque ficam fracas | Antes de mexer o rei, confira se as peças do rival conseguem dar xeque
+1. e4 Nf6 2. e5 Nd5 3. d4 d6 4. Nf3 g6 5. Bc4 Nb6 6. Bb3 Bg7 7. Qe2 Nc6 8. O-O O-O 9. h3 a5 10. a4 dxe5 11. dxe5 Nd4 12. Nxd4 Qxd4 13. Re1 e6 14. Nd2 Nd5 15. Nf3 Qc5 16. Qe4 Qb4 17. Bc4 Nb6 18. b3 Nxc4 19. bxc4 Re8 20. Rd1 Qc5 21. Qh4 b6 22. Be3 Qc6 23. Bh6 Bh8 24. Rd8 Bb7 25. Rad1 Bg7 26. R8d7 Rf8 27. Bxg7 Kxg7 28. R1d4 Rae8 29. Qf6+ Kg8 30. h4 h5 31. Kh2 Rc8 32. Kg3 Rce8 33. Kf4 Bc8 34. Kg5
+@ 1...Nf6 A Defesa Alekhine: as Negras convidam os peões brancos a avançar para atacá-los depois.
+@ 23.Bh6 O bispo branco expulsa o bispo negro de g7 e mira o rei.
+@ 24.Rd8 A torre entra na oitava fileira.
+@ 29.Qf6+ A dama chega a f6. O rei negro fica preso entre g8 e h7.
+@ 31.Kh2 A marcha do rei começa: h2, g3, f4 e g5. As Negras não conseguem incomodá-lo.
+@ 34.Kg5 Timman abandona: a ameaça é [Kh6] seguido de [Qg7#], e não há defesa.
+
+# ivanchuk-yusupov | O ataque de Yusupov em Bruxelas | Vassily Ivanchuk | Artur Yusupov | 0-1 | 1991 | Torneio de Candidatos, Bruxelas, 9ª partida | A era dos grandes duelos | b | 17
+contexto: Quartas de final do Torneio de Candidatos de 1991, em Bruxelas, numa partida de desempate. Artur Yusupov precisava vencer.
+ideia: Os dois lados atacam ao mesmo tempo. Yusupov entrega peças para abrir o rei branco e chega primeiro.
+licoes: Num ataque mútuo, conta quem chega primeiro ao rei | Sacrifícios para abrir colunas valem mais com várias peças por perto | Às vezes vale deixar o adversário ganhar material com xeque, se o ataque continua
+1. c4 e5 2. g3 d6 3. Bg2 g6 4. d4 Nd7 5. Nc3 Bg7 6. Nf3 Ngf6 7. O-O O-O 8. Qc2 Re8 9. Rd1 c6 10. b3 Qe7 11. Ba3 e4 12. Ng5 e3 13. f4 Nf8 14. b4 Bf5 15. Qb3 h6 16. Nf3 Ng4 17. b5 g5 18. bxc6 bxc6 19. Ne5 gxf4 20. Nxc6 Qg5 21. Bxd6 Ng6 22. Nd5 Qh5 23. h4 Nxh4 24. gxh4 Qxh4 25. Nde7+ Kh8 26. Nxf5 Qh2+ 27. Kf1 Re6 28. Qb7 Rg6 29. Qxa8+ Kh7 30. Qg8+ Kxg8 31. Nce7+ Kh7 32. Nxg6 fxg6 33. Nxg7 Nf2 34. Bxf4 Qxf4 35. Ne6 Qh2 36. Rdb1 Nh3 37. Rb7+ Kg8 38. Rb8+ Qxb8 39. Bxh3 Qg3
+@ 12...e3 O peão chega a e3 e corta as peças brancas.
+@ 19...gxf4 Yusupov abre a coluna g contra o rei branco.
+@ 23...Nxh4 Sacrifício de cavalo para abrir o rei.
+@ 28...Rg6 Yusupov deixa a torre de a8 ser capturada com xeque: o ataque vale mais.
+@ 30.Qg8+ Ivanchuk devolve material para tentar quebrar o ataque.
+@ 33...Nf2 O cavalo se junta à dama perto do rei branco.
+@ 39...Qg3 Ivanchuk abandona: as ameaças de mate não têm defesa.
+
+# shirov-polgar | A Siciliana de Judit Polgar | Alexei Shirov | Judit Polgar | 0-1 | 1994 | Buenos Aires | A era dos grandes duelos | b | 10
+contexto: Buenos Aires, 1994, num torneio temático de Siciliana. Judit Polgar, a jogadora mais forte da história, contra Alexei Shirov, famoso pelo estilo de ataque.
+ideia: Polgar responde ao ataque de peões com gambitos de peão e leva os cavalos para dentro do campo branco. Um garfo em c2 decide.
+licoes: Contra um ataque de peões, contra-ataque com peças | Cavalos centralizados geram garfos | Entregar peões para ganhar casas para as peças é uma troca comum na Siciliana
+1. e4 c5 2. Nf3 e6 3. d4 cxd4 4. Nxd4 Nc6 5. Nc3 d6 6. g4 a6 7. Be3 Nge7 8. Nb3 b5 9. f4 Bb7 10. Qf3 g5 11. fxg5 Ne5 12. Qg2 b4 13. Ne2 h5 14. gxh5 Nf5 15. Bf2 Qxg5 16. Na5 Ne3 17. Qg3 Qxg3 18. Nxg3 Nxc2+ 19. Kd1 Nxa1 20. Nxb7 b3 21. axb3 Nxb3 22. Kc2 Nc5 23. Nxc5 dxc5 24. Be1 Nf3 25. Bc3 Nd4+ 26. Kd3 Bd6 27. Bg2 Be5 28. Kc4 Ke7 29. Ra1 Nc6
+@ 6.g4 O Ataque Keres: as Brancas avançam o peão g contra a Siciliana.
+@ 10...g5 Polgar responde com outro gambito: entrega o peão de g5 para ganhar a casa e5 para o cavalo.
+@ 13...h5 Mais um peão entregue para abrir linhas.
+@ 16...Ne3 O cavalo entra em e3, atacando a dama e o peão de c2.
+@ 18...Nxc2+ Garfo: o cavalo dá xeque e ataca a torre de a1.
+@ 20...b3 O peão avança para abrir caminho ao cavalo preso em a1.
+@ 29...Nc6 Shirov abandona: as peças negras dominam o tabuleiro.
+
+# kasparov-topalov | A Imortal de Kasparov | Garry Kasparov | Veselin Topalov | 1-0 | 1999 | Torneio de Wijk aan Zee | A era dos grandes duelos | w | 18
+contexto: Wijk aan Zee, 1999. Kasparov, número 1 do mundo, contra Veselin Topalov. A partida ficou conhecida como a Imortal de Kasparov.
+ideia: Com o rei negro na ala da dama e o centro aberto, Kasparov sacrifica uma torre em d4 e caça o rei negro até a primeira fileira das Brancas.
+licoes: Roque grande com o centro aberto pode virar alvo | Numa caçada, peões que dão xeque são tão importantes quanto as peças | Depois da caçada, recolha o material com calma
+1. e4 d6 2. d4 Nf6 3. Nc3 g6 4. Be3 Bg7 5. Qd2 c6 6. f3 b5 7. Nge2 Nbd7 8. Bh6 Bxh6 9. Qxh6 Bb7 10. a3 e5 11. O-O-O Qe7 12. Kb1 a6 13. Nc1 O-O-O 14. Nb3 exd4 15. Rxd4 c5 16. Rd1 Nb6 17. g3 Kb8 18. Na5 Ba8 19. Bh3 d5 20. Qf4+ Ka7 21. Rhe1 d4 22. Nd5 Nbxd5 23. exd5 Qd6 24. Rxd4 cxd4 25. Re7+ Kb6 26. Qxd4+ Kxa5 27. b4+ Ka4 28. Qc3 Qxd5 29. Ra7 Bb7 30. Rxb7 Qc4 31. Qxf6 Kxa3 32. Qxa6+ Kxb4 33. c3+ Kxc3 34. Qa1+ Kd2 35. Qb2+ Kd1 36. Bf1 Rd2 37. Rd7 Rxd7 38. Bxc4 bxc4 39. Qxh8 Rd3 40. Qa8 c3 41. Qa4+ Ke1 42. f4 f5 43. Kc1 Rd2 44. Qa7
+@ 6...b5 Topalov prepara o roque na ala da dama.
+@ 13...O-O-O Os dois reis estão na ala da dama.
+@ 24.Rxd4 O lance famoso: a torre se entrega em d4. Kasparov precisou enxergar uma caçada de mais de dez lances.
+@ 25.Re7+ Começa a caçada: a outra torre dá xeque, e o rei negro deixa a sétima fileira.
+@ 27.b4+ Os peões entram na caçada.
+@ 31.Qxf6 Kasparov recolhe material sem pressa enquanto o rei negro continua exposto.
+@ 36.Bf1 Um lance silencioso decisivo: o bispo ataca a dama negra, e as Negras precisam devolver material.
+@ 44.Qa7 Topalov abandona: as Brancas têm material a mais e os peões negros foram contidos.
+
+# aronian-anand | A Imortal de Anand | Levon Aronian | Viswanathan Anand | 0-1 | 2013 | Torneio de Wijk aan Zee | A era dos grandes duelos | b | 12
+contexto: Wijk aan Zee, 2013. Viswanathan Anand, então campeão mundial, vence Levon Aronian com uma combinação que lembra a Imortal de Rubinstein.
+ideia: Anand entrega peças para abrir as diagonais dos bispos contra o rei branco. O último lance, ...Be3, é calmo e decisivo.
+licoes: Bispos em diagonais paralelas contra o roque continuam sendo arma de mate | Iniciativa vale mais do que defender peões | Um lance calmo que corta a defesa pode ser o golpe final
+1. d4 d5 2. c4 c6 3. Nf3 Nf6 4. Nc3 e6 5. e3 Nbd7 6. Bd3 dxc4 7. Bxc4 b5 8. Bd3 Bd6 9. O-O O-O 10. Qc2 Bb7 11. a3 Rc8 12. Ng5 c5 13. Nxh7 Ng4 14. f4 cxd4 15. exd4 Bc5 16. Be2 Nde5 17. Bxg4 Bxd4+ 18. Kh1 Nxg4 19. Nxf8 f5 20. Ng6 Qf6 21. h3 Qxg6 22. Qe2 Qh5 23. Qd3 Be3
+@ 12...c5 Anand não defende h7: abre o centro e deixa o cavalo branco tomar o peão.
+@ 13...Ng4 Em vez de recuperar o material, o cavalo salta para g4. Os bispos negros miram o roque branco.
+@ 15...Bc5 O bispo muda de diagonal e passa a mirar g1.
+@ 16...Nde5 Mais uma peça oferecida para manter a iniciativa.
+@ 17...Bxd4+ Xeque pela diagonal: o rei branco vai para h1.
+@ 19...f5 Anand já entregou a torre de f8. O peão de f5 corta a dama branca da defesa da ala do rei.
+@ 23...Be3 O último lance: o bispo corta o bispo de c1 da defesa de f4. Aronian abandona, sem defesa contra as ameaças na ala do rei.
+
+# carlsen-karjakin | O lance que fechou o Mundial | Magnus Carlsen | Sergey Karjakin | 1-0 | 2016 | Campeonato Mundial, Nova York, desempate rápido | A era dos grandes duelos | w | 29
+contexto: Desempate rápido do Campeonato Mundial de 2016, em Nova York, no dia em que Carlsen fazia 26 anos. Ele precisava só de um empate e, mesmo assim, encerrou o match com um dos lances mais bonitos já vistos num Mundial.
+ideia: Carlsen escolhe uma estrutura pouco comum na Siciliana, abre a coluna g e, quando Karjakin ameaça mate, responde com xeques e um sacrifício de dama.
+licoes: Antes de atacar, confira se o seu rei está seguro | Numa posição com ameaça de mate contra você, procure xeques | Sacrifício de dama que abre a coluna para uma torre é um padrão clássico de mate
+1. e4 c5 2. Nf3 d6 3. d4 cxd4 4. Nxd4 Nf6 5. f3 e5 6. Nb3 Be7 7. c4 a5 8. Be3 a4 9. Nc1 O-O 10. Nc3 Qa5 11. Qd2 Na6 12. Be2 Nc5 13. O-O Bd7 14. Rb1 Rfc8 15. b4 axb3 16. axb3 Qd8 17. Nd3 Ne6 18. Nb4 Bc6 19. Rfd1 h5 20. Bf1 h4 21. Qf2 Nd7 22. g3 Ra3 23. Bh3 Rca8 24. Nc2 R3a6 25. Nb4 Ra5 26. Nc2 b6 27. Rd2 Qc7 28. Rbd1 Bf8 29. gxh4 Nf4 30. Bxf4 exf4 31. Bxd7 Qxd7 32. Nb4 Ra3 33. Nxc6 Qxc6 34. Nb5 Rxb3 35. Nd4 Qxc4 36. Nxb3 Qxb3 37. Qe2 Be7 38. Kg2 Qe6 39. h5 Ra3 40. Rd3 Ra2 41. R3d2 Ra3 42. Rd3 Ra7 43. Rd5 Rc7 44. Qd2 Qf6 45. Rf5 Qh4 46. Rc1 Ra7 47. Qxf4 Ra2+ 48. Kh1 Qf2 49. Rc8+ Kh7 50. Qh6+
+@ 5.f3 Carlsen escolhe um sistema pouco comum contra a Siciliana, com f3 e c4.
+@ 29.gxh4 As Brancas abrem a coluna g contra o rei negro.
+@ 47.Qxf4 Carlsen captura um peão. Parece arriscado, mas tudo está calculado.
+@ 48...Qf2 Karjakin ameaça mate em g2.
+@ 49.Rc8+ Carlsen responde com xeque em vez de defender g2.
+@ 50.Qh6+ O lance que encerrou o Mundial: a dama se entrega em h6. Se [Kxh6], [Rh8#]; se [gxh6], [Rxf7#].

@@ -3,11 +3,12 @@ import fs from 'node:fs';
 import { build } from 'esbuild';
 import { Chess } from 'chess.js';
 import { lerAulas } from './ler-aulas.mjs';
+import { lerPartidas } from './ler-partidas.mjs';
 import { traduzir } from './traduzir.mjs';
 import { hashPos } from '../src/hash.mjs';
 
-const { aulas, erros } = lerAulas();
-if (erros.length) { console.error(erros.join('\n')); process.exit(1); }
+const { aulas, erros } = lerAulas(), { partidas, erros: errosP } = lerPartidas();
+if (erros.length || errosP.length) { console.error([...erros, ...errosP].join('\n')); process.exit(1); }
 
 // Livro: cada posição conhecida guarda nome (se tiver) e continuações com a contagem de linhas.
 const pos = new Map(), nomes = [], vistos = new Map();
@@ -37,9 +38,9 @@ const html = `<!DOCTYPE html>
 <title>Laboratório de Aberturas</title>
 <link rel="icon" href="data:image/svg+xml;base64,${b64('dados/pecas/wN.svg')}">
 <style>${css}</style></head><body><div id="app"></div>
-<script type="application/json" id="dados">${JSON.stringify({ aulas, nomes, livro, linhas }).replace(/</g, '\\u003c')}</script>
+<script type="application/json" id="dados">${JSON.stringify({ aulas, partidas, nomes, livro, linhas }).replace(/</g, '\\u003c')}</script>
 <script type="text/plain" id="motor-js">${b64('motor/stockfish-19-lite-single.js')}</script>
 <script type="text/plain" id="motor-wasm">${b64('motor/stockfish-19-lite-single.wasm')}</script>
 <script>${seguro(js)}</script></body></html>`;
 fs.writeFileSync('laboratorio.html', html);
-console.log(`laboratorio.html: ${(html.length / 1e6).toFixed(1)} MB. ${aulas.length} aulas, ${linhas} linhas na base, ${nomes.length} nomes, ${pos.size} posições.`);
+console.log(`laboratorio.html: ${(html.length / 1e6).toFixed(1)} MB. ${aulas.length} aulas, ${partidas.length} partidas, ${linhas} linhas na base, ${nomes.length} nomes, ${pos.size} posições.`);

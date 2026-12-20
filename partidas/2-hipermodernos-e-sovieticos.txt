@@ -1,0 +1,126 @@
+# bogoljubov-alekhine | A obra-prima de Alekhine em Hastings | Efim Bogoljubov | Alexander Alekhine | 0-1 | 1922 | Torneio de Hastings | Hipermodernos e a escola soviética | b | 17
+contexto: Hastings, 1922. Alexander Alekhine, futuro campeão mundial, contra Efim Bogoljubov. O escritor Irving Chernev a chamou de a maior partida de xadrez já jogada.
+ideia: Com a Defesa Holandesa, Alekhine ganha espaço na ala do rei e depois abre a ala da dama. Ele entrega torre e dama para que um peão chegue à coroação, e termina num final de peões ganho.
+licoes: Um peão passado avançado pode valer mais que uma dama | Prepare o jogo num flanco e decida no outro | Antes de trocar tudo, confira se o final de peões é ganho
+1. d4 f5 2. c4 Nf6 3. g3 e6 4. Bg2 Bb4+ 5. Bd2 Bxd2+ 6. Nxd2 Nc6 7. Ngf3 O-O 8. O-O d6 9. Qb3 Kh8 10. Qc3 e5 11. e3 a5 12. b3 Qe8 13. a3 Qh5 14. h4 Ng4 15. Ng5 Bd7 16. f3 Nf6 17. f4 e4 18. Rfd1 h6 19. Nh3 d5 20. Nf1 Ne7 21. a4 Nc6 22. Rd2 Nb4 23. Bh1 Qe8 24. Rg2 dxc4 25. bxc4 Bxa4 26. Nf2 Bd7 27. Nd2 b5 28. Nd1 Nd3 29. Rxa5 b4 30. Rxa8 bxc3 31. Rxe8 c2 32. Rxf8+ Kh7 33. Nf2 c1=Q+ 34. Nf1 Ne1 35. Rh2 Qxc4 36. Rb8 Bb5 37. Rxb5 Qxb5 38. g4 Nf3+ 39. Bxf3 exf3 40. gxf5 Qe2 41. d5 Kg8 42. h5 Kh7 43. e4 Nxe4 44. Nxe4 Qxe4 45. d6 cxd6 46. f6 gxf6 47. Rd2 Qe2 48. Rxe2 fxe2 49. Kf2 exf1=Q+ 50. Kxf1 Kg7 51. Kf2 Kf7 52. Ke3 Ke6 53. Ke4 d5+
+@ 1...f5 A Defesa Holandesa: as Negras controlam e4 e preparam jogo na ala do rei.
+@ 13...Qh5 A dama negra se instala na ala do rei e prende as peças brancas à defesa.
+@ 17...e4 Fecha o centro: o peão de e4 trava o bispo de g2 e tira espaço das Brancas.
+@ 24...dxc4 Alekhine abre a ala da dama, onde está a verdadeira batalha.
+@ 28...Nd3 O cavalo chega a d3, uma casa profunda no campo branco, de onde participa do ataque.
+@ 29...b4 Alekhine deixa a torre de a8 e a dama serem capturadas: o que importa é o peão, que vai avançar até a coroação.
+@ 31...c2 O peão está a um passo de virar dama, e nenhuma peça branca consegue pará-lo a tempo.
+@ 33...c1=Q+ Nova dama. O material ficou parecido, mas as peças negras estão muito mais ativas.
+@ 34...Ne1 O cavalo cerca a torre de g2, que fica sem boas casas.
+@ 48...fxe2 Depois das trocas, sobra um final de peões ganho para as Negras.
+@ 53...d5+ Bogoljubov abandona: o rei negro e os peões vencem a corrida.
+
+# samisch-nimzowitsch | O zugzwang imortal | Friedrich Sämisch | Aron Nimzowitsch | 0-1 | 1923 | Copenhague | Hipermodernos e a escola soviética | b | 13
+contexto: Copenhague, 1923. Aron Nimzowitsch, teórico da escola hipermoderna e autor do livro Meu Sistema, vence com um caso raro de zugzwang no meio-jogo.
+ideia: As Negras entregam um cavalo para entrar com as torres pela coluna f. No fim, as Brancas ainda têm material, mas qualquer lance piora a posição. Isso é zugzwang.
+licoes: Zugzwang não acontece só nos finais | Torres na segunda fileira do adversário paralisam a defesa | Às vezes o lance mais forte é um lance de espera
+1. d4 Nf6 2. c4 e6 3. Nf3 b6 4. g3 Bb7 5. Bg2 Be7 6. Nc3 O-O 7. O-O d5 8. Ne5 c6 9. cxd5 cxd5 10. Bf4 a6 11. Rc1 b5 12. Qb3 Nc6 13. Nxc6 Bxc6 14. h3 Qd7 15. Kh2 Nh5 16. Bd2 f5 17. Qd1 b4 18. Nb1 Bb5 19. Rg1 Bd6 20. e4 fxe4 21. Qxh5 Rxf2 22. Qg5 Raf8 23. Kh1 R8f5 24. Qe3 Bd3 25. Rce1 h6
+@ 4.g3 O fianchetto: o bispo de g2 vai disputar a grande diagonal com o bispo negro de b7.
+@ 16...f5 Ganha espaço e prepara a entrada das torres pela coluna f.
+@ 18...Bb5 O bispo de casas claras se instala na diagonal f1-a6 e mira e2.
+@ 20...fxe4 Nimzowitsch entrega o cavalo de h5: em troca, a coluna f se abre e a torre entra em f2.
+@ 21...Rxf2 A torre chega à segunda fileira, onde ataca e amarra as peças brancas.
+@ 24...Bd3 O bispo trava as peças brancas da ala da dama.
+@ 25...h6 O lance final é uma espera. As Brancas não têm nenhum lance útil: qualquer peça que se mexer perde material. Sämisch abandona.
+
+# reti-alekhine | A combinação longa de Alekhine | Richard Réti | Alexander Alekhine | 0-1 | 1925 | Torneio de Baden-Baden | Hipermodernos e a escola soviética | b | 20
+contexto: Baden-Baden, 1925. Richard Réti, um dos pais do hipermodernismo, contra Alekhine. A combinação do final se estende por mais de dez lances.
+ideia: Depois de uma longa manobra, Alekhine instala a torre em e3 e transforma uma sequência de golpes táticos em ganho de uma peça.
+licoes: Prepare a posição antes de combinar: peças ativas criam táticas | Uma torre na terceira fileira do adversário costuma ser venenosa | No fim de uma combinação, confira o garfo que ganha material
+1. g3 e5 2. Nf3 e4 3. Nd4 d5 4. d3 exd3 5. Qxd3 Nf6 6. Bg2 Bb4+ 7. Bd2 Bxd2+ 8. Nxd2 O-O 9. c4 Na6 10. cxd5 Nb4 11. Qc4 Nbxd5 12. N2b3 c6 13. O-O Re8 14. Rfd1 Bg4 15. Rd2 Qc8 16. Nc5 Bh3 17. Bf3 Bg4 18. Bg2 Bh3 19. Bf3 Bg4 20. Bh1 h5 21. b4 a6 22. Rc1 h4 23. a4 hxg3 24. hxg3 Qc7 25. b5 axb5 26. axb5 Re3 27. Nf3 cxb5 28. Qxb5 Nc3 29. Qxb7 Qxb7 30. Nxb7 Nxe2+ 31. Kh2 Ne4 32. Rc4 Nxf2 33. Bg2 Be6 34. Rcc2 Ng4+ 35. Kh3 Ne5+ 36. Kh2 Rxf3 37. Rxe2 Ng4+ 38. Kh3 Ne3+ 39. Kh2 Nxc2 40. Bxf3 Nd4
+@ 1.g3 Réti abre com fianchetto, bem ao estilo hipermoderno.
+@ 2...e4 Alekhine ganha espaço e obriga o cavalo branco a se mexer.
+@ 20.Bh1 Réti recusa a repetição de lances, que daria empate, e recua o bispo para h1.
+@ 20...h5 Alekhine responde abrindo a ala do rei com o peão h.
+@ 26...Re3 A torre entra em e3, desafiando o peão de f2. Daqui sai a combinação.
+@ 28...Nc3 O cavalo ataca a dama branca e se aproxima de e2.
+@ 30...Nxe2+ O começo da parte final da combinação, calculada por Alekhine com antecedência.
+@ 36...Rxf3 A torre recolhe o cavalo de f3.
+@ 40...Nd4 Garfo: o cavalo ataca a torre de e2 e o bispo de f3. As Negras ganham uma peça, e Réti abandona.
+
+# botvinnik-capablanca | Botvinnik vence o ex-campeão | Mikhail Botvinnik | José Raúl Capablanca | 1-0 | 1938 | Torneio AVRO, Holanda | Hipermodernos e a escola soviética | w | 18
+contexto: Torneio AVRO, Holanda, 1938, que reuniu os oito melhores jogadores do mundo. Mikhail Botvinnik, futuro campeão mundial e patriarca da escola soviética, vence o ex-campeão Capablanca.
+ideia: Botvinnik entrega a ala da dama, avança os peões do centro e transforma o peão passado em e6 numa combinação com sacrifícios de bispo e cavalo.
+licoes: Um peão passado no centro arrasta toda a defesa | Abrir mão de um flanco pode valer a pena se o outro decide | Sacrifícios servem para desviar defensores do caminho do peão
+1. d4 Nf6 2. c4 e6 3. Nc3 Bb4 4. e3 d5 5. a3 Bxc3+ 6. bxc3 c5 7. cxd5 exd5 8. Bd3 O-O 9. Ne2 b6 10. O-O Ba6 11. Bxa6 Nxa6 12. Bb2 Qd7 13. a4 Rfe8 14. Qd3 c4 15. Qc2 Nb8 16. Rae1 Nc6 17. Ng3 Na5 18. f3 Nb3 19. e4 Qxa4 20. e5 Nd7 21. Qf2 g6 22. f4 f5 23. exf6 Nxf6 24. f5 Rxe1 25. Rxe1 Re8 26. Re6 Rxe6 27. fxe6 Kg7 28. Qf4 Qe8 29. Qe5 Qe7 30. Ba3 Qxa3 31. Nh5+ gxh5 32. Qg5+ Kf8 33. Qxf6+ Kg8 34. e7 Qc1+ 35. Kf2 Qc2+ 36. Kg3 Qd3+ 37. Kh4 Qe4+ 38. Kxh5 Qe2+ 39. Kh4 Qe4+ 40. g4 Qe1+ 41. Kh5
+@ 5.a3 A Variante Sämisch da Nimzo-Índia: as Brancas aceitam peões dobrados para ficar com o par de bispos e o centro.
+@ 14...c4 Capablanca fecha a ala da dama e prepara o ataque ali.
+@ 19.e4 Botvinnik deixa a ala da dama de lado: o importante é avançar os peões do centro.
+@ 27.fxe6 O peão passado chega a e6.
+@ 30.Ba3 O sacrifício famoso: o bispo desvia a dama negra da defesa.
+@ 31.Nh5+ Outro sacrifício: o cavalo abre caminho para a dama chegar a f6.
+@ 34.e7 O peão vai coroar. As Negras só podem dar xeques.
+@ 41.Kh5 Os xeques acabaram, e Capablanca abandona.
+
+# reshevsky-petrosian | O sacrifício de qualidade de Petrosian | Samuel Reshevsky | Tigran Petrosian | 1/2-1/2 | 1953 | Torneio de Candidatos de Zurique | Hipermodernos e a escola soviética | b | 21
+contexto: Torneio de Candidatos de Zurique, 1953. Tigran Petrosian, futuro campeão mundial, era mestre da defesa e da profilaxia. A partida terminou empatada, mas virou exemplo clássico do sacrifício de qualidade posicional.
+ideia: Sem nenhuma ameaça imediata, Petrosian entrega uma torre por um bispo para levar o cavalo a d5, de onde ele trava os peões brancos.
+licoes: Um cavalo bem instalado pode valer tanto quanto uma torre | Profilaxia: impeça o plano do adversário antes de executar o seu | Material não é tudo: estrutura de peões e casas fortes também contam
+1. d4 Nf6 2. c4 e6 3. Nc3 Bb4 4. e3 O-O 5. Bd3 d5 6. Nf3 c5 7. O-O Nc6 8. a3 Bxc3 9. bxc3 b6 10. cxd5 exd5 11. Bb2 c4 12. Bc2 Bg4 13. Qe1 Ne4 14. Nd2 Nxd2 15. Qxd2 Bh5 16. f3 Bg6 17. e4 Qd7 18. Rae1 dxe4 19. fxe4 Rfe8 20. Qf4 b5 21. Bd1 Re7 22. Bg4 Qe8 23. e5 a5 24. Re3 Rd8 25. Rfe1 Re6 26. a4 Ne7 27. Bxe6 fxe6 28. Qf1 Nd5 29. Rf3 Bd3 30. Rxd3 cxd3 31. Qxd3 b4 32. cxb4 axb4 33. a5 Ra8 34. Ra1 Qc6 35. Bc1 Qc7 36. a6 Qb6 37. Bd2 b3 38. Qc4 h6 39. h3 b2 40. Rb1 Kh8 41. Be1
+@ 11...c4 Petrosian fecha a ala da dama e congela os peões brancos.
+@ 17.e4 Reshevsky avança no centro: os peões brancos ameaçam rolar.
+@ 23.e5 Mais um avanço. Se o peão chegar a d5 ou f5, as Brancas terão um ataque perigoso.
+@ 25...Re6 O lance da partida. Petrosian põe a torre onde o bispo de g4 pode capturá-la. Ele quer levar o cavalo até d5 por e7 e bloquear os peões brancos.
+@ 27.Bxe6 Reshevsky aceita a qualidade.
+@ 28...Nd5 O cavalo chega a d5, protegido pelo peão de e6. As Brancas têm uma torre a mais pelo bispo, mas nenhum plano para usá-la.
+@ 30.Rxd3 Reshevsky devolve a qualidade para eliminar o bispo forte.
+@ 41.Be1 Empate. Petrosian nunca ficou pior depois do sacrifício.
+
+# byrne-fischer | A Partida do Século | Donald Byrne | Bobby Fischer | 0-1 | 1956 | Torneio Rosenwald, Nova York | Hipermodernos e a escola soviética | b | 11
+contexto: Torneio Rosenwald, Nova York, 1956. Bobby Fischer tinha 13 anos. O jornalista Hans Kmoch a chamou de "a partida do século".
+ideia: Fischer pune um tempo perdido pelas Brancas, entrega a dama no 17º lance e coordena torre, bispos e cavalo contra o rei branco, que não consegue rocar.
+licoes: Cada tempo conta quando o rei ainda está no centro | Entregar a dama pode valer a pena se as peças menores dominam | Xeques descobertos repetidos recolhem material
+1. Nf3 Nf6 2. c4 g6 3. Nc3 Bg7 4. d4 O-O 5. Bf4 d5 6. Qb3 dxc4 7. Qxc4 c6 8. e4 Nbd7 9. Rd1 Nb6 10. Qc5 Bg4 11. Bg5 Na4 12. Qa3 Nxc3 13. bxc3 Nxe4 14. Bxe7 Qb6 15. Bc4 Nxc3 16. Bc5 Rfe8+ 17. Kf1 Be6 18. Bxb6 Bxc4+ 19. Kg1 Ne2+ 20. Kf1 Nxd4+ 21. Kg1 Ne2+ 22. Kf1 Nc3+ 23. Kg1 axb6 24. Qb4 Ra4 25. Qxb6 Nxd1 26. h3 Rxa2 27. Kh2 Nxf2 28. Re1 Rxe1 29. Qd8+ Bf8 30. Nxe1 Bd5 31. Nf3 Ne4 32. Qb8 b5 33. h4 h5 34. Ne5 Kg7 35. Kg1 Bc5+ 36. Kf1 Ng3+ 37. Ke1 Bb4+ 38. Kd1 Bb3+ 39. Kc1 Ne2+ 40. Kb1 Nc3+ 41. Kc1 Rc2#
+@ 11.Bg5 As Brancas movem o bispo pela segunda vez e ainda não rocaram. Fischer vai punir a demora.
+@ 11...Na4 O cavalo se oferece em a4. Aceitar abriria o centro com o rei branco ainda em e1.
+@ 13...Nxe4 O segundo cavalo entra em e4 e abre a coluna e.
+@ 16...Rfe8+ A torre ganha a coluna e com xeque, e o rei branco perde o direito de rocar.
+@ 17...Be6 O lance mais famoso: Fischer deixa a dama ser tomada em b6. Em troca vai capturar torre, bispo e peões e caçar o rei com as peças menores.
+@ 18...Bxc4+ Começa o moinho: as peças negras dão xeques e recolhem material.
+@ 23...axb6 Fischer recupera a peça: agora tem torre, bispos e cavalo contra a dama.
+@ 41...Rc2# Mate com torre, bispo e cavalo trabalhando juntos.
+
+# polugaevsky-nezhmetdinov | O sacrifício de dama de Nezhmetdinov | Lev Polugaevsky | Rashid Nezhmetdinov | 0-1 | 1958 | Campeonato da Rússia, Sochi | Hipermodernos e a escola soviética | b | 15
+contexto: Campeonato da Rússia, Sochi, 1958. Rashid Nezhmetdinov, um dos maiores atacantes da história, que nunca disputou o título mundial, contra o jovem Lev Polugaevsky, futuro candidato ao título.
+ideia: No 24º lance, Nezhmetdinov entrega a dama por uma torre e começa uma caçada que leva o rei branco até a5.
+licoes: Rei no centro com peças ativas do adversário por perto quase sempre é fatal | Numa caçada, até os peões dão xeque | Lances calmos no meio do ataque às vezes são os mais fortes
+1. d4 Nf6 2. c4 d6 3. Nc3 e5 4. e4 exd4 5. Qxd4 Nc6 6. Qd2 g6 7. b3 Bg7 8. Bb2 O-O 9. Bd3 Ng4 10. Nge2 Qh4 11. Ng3 Nge5 12. O-O f5 13. f3 Bh6 14. Qd1 f4 15. Nge2 g5 16. Nd5 g4 17. g3 fxg3 18. hxg3 Qh3 19. f4 Be6 20. Bc2 Rf7 21. Kf2 Qh2+ 22. Ke3 Bxd5 23. cxd5 Nb4 24. Rh1 Rxf4 25. Rxh2 Rf3+ 26. Kd4 Bg7 27. a4 c5+ 28. dxc6 bxc6 29. Bd3 Nexd3+ 30. Kc4 d5+ 31. exd5 cxd5+ 32. Kb5 Rb8+ 33. Ka5 Nc6+
+@ 3...e5 As Negras disputam o centro com peões, à moda da Defesa Índia Antiga.
+@ 10...Qh4 A dama vai para a ala do rei, ao lado do cavalo de g4.
+@ 14...f4 Ganha espaço e começa um ataque de peões contra o roque branco.
+@ 18...Qh3 A dama se instala perto do rei branco.
+@ 22.Ke3 O rei branco foge para o centro, onde estará ainda mais exposto.
+@ 24...Rxf4 O sacrifício de dama: depois de [Rxh2], a torre dá xeque e o rei branco fica sozinho no meio do tabuleiro.
+@ 26...Bg7 Um lance tranquilo no meio da caçada: o bispo volta para a grande diagonal e cerca o rei.
+@ 27...c5+ Os peões também dão xeque.
+@ 33...Nc6+ Polugaevsky abandona: o mate é inevitável.
+
+# botvinnik-tal | O sacrifício intuitivo de Tal | Mikhail Botvinnik | Mikhail Tal | 0-1 | 1960 | Campeonato Mundial, Moscou, 6ª partida | Hipermodernos e a escola soviética | b | 19
+contexto: Campeonato Mundial de 1960, Moscou, sexta partida. Mikhail Tal, 23 anos, o "mágico de Riga", desafiava o campeão Botvinnik. Tal venceu o match e se tornou o campeão mais jovem até então.
+ideia: Tal entrega um cavalo em f4 para abrir colunas e diagonais contra o rei branco. Por muito tempo se discutiu se o sacrifício era correto, mas na prática a defesa era difícil demais.
+licoes: Sacrifícios práticos põem o adversário diante de problemas difíceis | Bispos e torres ativos compensam material | Num final, peões passados unidos são fortíssimos
+1. c4 Nf6 2. Nf3 g6 3. g3 Bg7 4. Bg2 O-O 5. d4 d6 6. Nc3 Nbd7 7. O-O e5 8. e4 c6 9. h3 Qb6 10. d5 cxd5 11. cxd5 Nc5 12. Ne1 Bd7 13. Nd3 Nxd3 14. Qxd3 Rfc8 15. Rb1 Nh5 16. Be3 Qb4 17. Qe2 Rc4 18. Rfc1 Rac8 19. Kh2 f5 20. exf5 Bxf5 21. Ra1 Nf4 22. gxf4 exf4 23. Bd2 Qxb2 24. Rab1 f3 25. Rxb2 fxe2 26. Rb3 Rd4 27. Be1 Be5+ 28. Kg1 Bf4 29. Nxe2 Rxc1 30. Nxd4 Rxe1+ 31. Bf1 Be4 32. Ne2 Be5 33. f4 Bf6 34. Rxb7 Bxd5 35. Rc7 Bxa2 36. Rxa7 Bc4 37. Ra8+ Kf7 38. Ra7+ Ke6 39. Ra3 d5 40. Kf2 Bh4+ 41. Kg2 Kd6 42. Ng3 Bxg3 43. Bxc4 dxc4 44. Kxg3 Kd5 45. Ra7 c3 46. Rc7 Kd4 47. Rd7+
+@ 2...g6 A Defesa Índia do Rei, cheia de jogo dinâmico, era uma das favoritas de Tal.
+@ 19...f5 Tal ataca o centro branco e abre a coluna f.
+@ 21...Nf4 O famoso sacrifício: o cavalo se oferece em f4. Se for capturado, as linhas se abrem para os bispos e torres negros.
+@ 23...Qxb2 A dama negra recupera material na ala da dama.
+@ 24...f3 O peão ataca a dama branca e força a troca das damas em condições boas para as Negras.
+@ 29...Rxc1 As Negras ficam com material a mais e peças mais ativas.
+@ 47.Rd7+ Botvinnik abandonou pouco depois: o final é perdido para as Brancas.
+
+# spassky-bronstein | O Gambito do Rei de Spassky | Boris Spassky | David Bronstein | 1-0 | 1960 | Campeonato Soviético, Leningrado | Hipermodernos e a escola soviética | w | 9
+contexto: Campeonato Soviético, Leningrado, 1960. Boris Spassky, futuro campeão mundial, joga o Gambito do Rei contra David Bronstein. A posição final apareceu no filme Moscou contra 007, de 1963.
+ideia: Spassky ignora a coroação de um peão negro e perde uma torre, mas o cavalo que entra em f7 desmonta o roque negro.
+licoes: No Gambito do Rei, a coluna f aberta é a principal arma | Atacar o rei pode valer mais do que defender material | Um cavalo em f7 é pesadelo para o roque
+1. e4 e5 2. f4 exf4 3. Nf3 d5 4. exd5 Bd6 5. Nc3 Ne7 6. d4 O-O 7. Bd3 Nd7 8. O-O h6 9. Ne4 Nxd5 10. c4 Ne3 11. Bxe3 fxe3 12. c5 Be7 13. Bc2 Re8 14. Qd3 e2 15. Nd6 Nf8 16. Nxf7 exf1=Q+ 17. Rxf1 Bf5 18. Qxf5 Qd7 19. Qf4 Bf6 20. N3e5 Qe7 21. Bb3 Bxe5 22. Nxe5+ Kh7 23. Qe4+
+@ 2.f4 O Gambito do Rei: um peão entregue para abrir a coluna f e disputar o centro.
+@ 9.Ne4 O cavalo vai para e4, de onde pode saltar para d6 ou f6.
+@ 15.Nd6 O cavalo chega a d6 e ataca f7 e a torre de e8.
+@ 16.Nxf7 Spassky deixa o peão de e2 coroar tomando sua torre e captura em f7. O ataque vale mais do que a torre.
+@ 18.Qxf5 A dama toma o bispo e mantém a pressão sobre f7 e o rei.
+@ 23.Qe4+ Bronstein abandona: o ataque branco é decisivo.

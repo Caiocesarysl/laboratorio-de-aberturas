@@ -1,5 +1,5 @@
 import { Chess } from 'chess.js';
-import { nomes, consultar, nomeAtual, aulasNaPosicao } from '../livro.js';
+import { nomes, consultar, nomeAtual, aulasNaPosicao, partidasNaPosicao } from '../livro.js';
 import { Mesa, planilha, centrar } from './mesa.js';
 import { rota } from './catalogo.js';
 import { lance, texto, esc, limpo } from '../notacao.js';
@@ -42,7 +42,7 @@ export function telaExplorar(el, ucis) {
   };
 
   function desenhar() {
-    const p = h[i], r = consultar(p.fen), nm = nomeAtual(h.slice(0, i + 1).map(x => x.fen)), as = aulasNaPosicao(p.fen);
+    const p = h[i], r = consultar(p.fen), nm = nomeAtual(h.slice(0, i + 1).map(x => x.fen)), as = aulasNaPosicao(p.fen), ps = partidasNaPosicao(p.fen);
     mesa.mostrar(p.fen, { de: p.de, para: p.para });
     const cont = r?.lances.map(x => {
       const j = new Chess(p.fen); j.move(x.san); const n = consultar(j.fen())?.nome;
@@ -50,6 +50,7 @@ export function telaExplorar(el, ucis) {
     }).join('');
     mesa.painel.innerHTML = `<div class="nome" aria-live="polite"><p class="lance">${nm ? esc(nm[1]) : i ? 'Posição sem nome' : 'Posição inicial'}</p>${nm ? `<p class="fraco">${nm[0]}. Em inglês: ${esc(nm[2])}</p>` : ''}</div>
       ${as.length ? `<div class="desvios"><h3>Há aula sobre esta posição</h3>${as.slice(0, 4).map(x => `<a href="${rota('aula', x.l)}/${x.i}">${texto(x.a.nome)}</a>`).join('')}</div>` : ''}
+      ${ps.length ? `<div class="desvios"><h3>Partidas famosas passaram por aqui</h3>${ps.slice(0, 4).map(x => `<a href="#/partida/${x.p.id}/${x.i}">${esc(x.p.titulo)} <small>${esc(x.p.brancas)} – ${esc(x.p.negras)}, ${x.p.ano}</small></a>`).join('')}</div>` : ''}
       <div><h3 class="sub">${cont ? 'Continuações conhecidas' : 'Fora do livro'}</h3>${cont ? `<p class="fraco">O número indica quantas variantes com nome passam pelo lance.</p><div class="continua">${cont}</div>`
         : '<p class="nota">Nenhuma variante com nome segue daqui. Continue jogando à vontade e ligue a Análise para ver o que o motor sugere.</p>'}</div>
       ${h.length > 1 ? `${planilha(h.slice(1).map(x => x.san), i)}<div class="acoes"><button class="bt" data-zerar>Recomeçar</button></div>` : ''}`;

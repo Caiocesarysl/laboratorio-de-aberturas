@@ -1,0 +1,159 @@
+# imortal | A Imortal | Adolf Anderssen | Lionel Kieseritzky | 1-0 | 1851 | Londres, partida amistosa | Os românticos e os clássicos | w | 9
+contexto: Londres, 1851, numa partida amistosa jogada durante o primeiro grande torneio internacional da história. Adolf Anderssen, professor de matemática alemão e vencedor daquele torneio, enfrentou Lionel Kieseritzky.
+ideia: Anderssen entrega um bispo, as duas torres e por fim a dama, e dá mate com as três peças menores que sobraram. É o retrato da escola romântica: desenvolvimento e iniciativa valem mais do que material.
+licoes: Peças desenvolvidas valem mais que peças a mais paradas | Um rei preso no centro é alvo natural de sacrifícios | Antes de capturar material, veja quanto tempo o adversário ganha com isso
+1. e4 e5 2. f4 exf4 3. Bc4 Qh4+ 4. Kf1 b5 5. Bxb5 Nf6 6. Nf3 Qh6 7. d3 Nh5 8. Nh4 Qg5 9. Nf5 c6 10. g4 Nf6 11. Rg1 cxb5 12. h4 Qg6 13. h5 Qg5 14. Qf3 Ng8 15. Bxf4 Qf6 16. Nc3 Bc5 17. Nd5 Qxb2 18. Bd6 Bxg1 19. e5 Qxa1+ 20. Ke2 Na6 21. Nxg7+ Kd8 22. Qf6+ Nxf6 23. Be7#
+@ 2.f4 O Gambito do Rei: as Brancas entregam um peão para abrir a coluna f e ganhar o centro.
+@ 3...Qh4+ A dama dá xeque e tira das Brancas o direito de rocar. Era a resposta da moda contra o Gambito do Bispo.
+@ 4...b5 O Contragambito Bryan: as Negras devolvem um peão para tirar o bispo da diagonal que mira f7.
+@ 11.Rg1 Em vez de salvar o bispo atacado em b5, Anderssen o abandona. A torre protege g4 e o ataque segue.
+@ 14.Qf3 A dama negra fica quase sem casas, sempre perseguida por peões e peças com ganho de tempo.
+@ 14...Ng8 Para salvar a dama, o cavalo volta para a casa de origem. Depois de 14 lances, a única peça negra em jogo é a dama.
+@ 17...Qxb2 A dama come o peão e ataca a torre de a1, enquanto o bispo de c5 já mira a torre de g1.
+@ 18.Bd6 O lance mais famoso: Anderssen deixa as duas torres serem capturadas. O bispo tira a casa f8 do rei negro e prepara a rede de mate.
+@ 19.e5 Fecha a grande diagonal: a dama em b2 não consegue mais voltar para defender g7.
+@ 19...Qxa1+ As Negras levam a segunda torre. Têm muito mais material, mas nenhuma peça perto do rei.
+@ 22.Qf6+ O último sacrifício, agora da dama: o cavalo é obrigado a tomar e libera e7.
+@ 23.Be7# Mate com bispo e dois cavalos. Anderssen termina com três peças menores contra quase todo o exército negro.
+
+# sempre-viva | A Sempre-Viva | Adolf Anderssen | Jean Dufresne | 1-0 | 1852 | Berlim, partida amistosa | Os românticos e os clássicos | w | 13
+contexto: Berlim, 1852, partida amistosa contra Jean Dufresne, autor de livros de xadrez. Wilhelm Steinitz a chamou de "a sempre-viva na coroa de louros de Anderssen", e o nome ficou.
+ideia: O Gambito Evans entrega um peão para abrir o jogo rápido. Anderssen põe tudo no ataque enquanto as Negras demoram a desenvolver, e a combinação final começa com uma torre entregue em e7.
+licoes: No Gambito Evans, o peão entregue compra tempo para o centro e as diagonais | Uma coluna aberta contra o rei no centro vale mais que material | Procure xeques e capturas forçadas antes de pensar em defender
+1. e4 e5 2. Nf3 Nc6 3. Bc4 Bc5 4. b4 Bxb4 5. c3 Ba5 6. d4 exd4 7. O-O d3 8. Qb3 Qf6 9. e5 Qg6 10. Re1 Nge7 11. Ba3 b5 12. Qxb5 Rb8 13. Qa4 Bb6 14. Nbd2 Bb7 15. Ne4 Qf5 16. Bxd3 Qh5 17. Nf6+ gxf6 18. exf6 Rg8 19. Rad1 Qxf3 20. Rxe7+ Nxe7 21. Qxd7+ Kxd7 22. Bf5+ Ke8 23. Bd7+ Kf8 24. Bxe7#
+@ 4.b4 O Gambito Evans: o peão desvia o bispo negro para as Brancas ganharem tempo com [c3] e [d4].
+@ 8.Qb3 A dama se junta ao bispo de c4 contra f7, a casa mais fraca das Negras.
+@ 11.Ba3 O bispo toma a diagonal a3-f8 e impede o roque negro: o rei não pode passar por uma casa atacada.
+@ 17.Nf6+ O primeiro sacrifício: o cavalo abre a coluna g e leva um peão branco até f6.
+@ 19.Rad1 Anderssen ignora a ameaça contra g2 e coloca mais uma torre no jogo. Este lance é discutido até hoje.
+@ 19...Qxf3 Dufresne toma o cavalo e ameaça mate em g2. Análises posteriores encontraram defesas melhores, mas agora as Brancas chegam primeiro.
+@ 20.Rxe7+ Começa a combinação: a torre se entrega para eliminar o cavalo de e7, que defendia d5 e f5.
+@ 21.Qxd7+ A dama também se entrega e arrasta o rei para d7.
+@ 22.Bf5+ Xeque duplo: o bispo e a torre de d1 dão xeque ao mesmo tempo, e o rei precisa fugir.
+@ 24.Bxe7# Mate. As Negras têm dama e torres ativas, mas nenhuma delas chega a tempo.
+
+# opera | A Partida da Ópera | Paul Morphy | Duque de Brunswick e Conde Isouard | 1-0 | 1858 | Paris, na Ópera | Os românticos e os clássicos | w | 6
+contexto: Paris, 1858, num camarote da Ópera durante uma apresentação de Norma, de Bellini. Paul Morphy, o americano que dominava o xadrez da época, jogou contra o Duque Karl de Brunswick e o Conde Isouard, que consultavam juntos.
+ideia: A aula definitiva de desenvolvimento: Morphy traz uma peça nova a cada lance, abre linhas contra o rei que ficou no centro e dá mate com as duas últimas peças que tinha em jogo.
+licoes: Desenvolva fazendo ameaças, para ganhar tempo | Abra linhas quando o rei adversário está no centro | Vantagem de desenvolvimento precisa ser usada rápido, antes que o rival se organize
+1. e4 e5 2. Nf3 d6 3. d4 Bg4 4. dxe5 Bxf3 5. Qxf3 dxe5 6. Bc4 Nf6 7. Qb3 Qe7 8. Nc3 c6 9. Bg5 b5 10. Nxb5 cxb5 11. Bxb5+ Nbd7 12. O-O-O Rd8 13. Rxd7 Rxd7 14. Rd1 Qe6 15. Bxd7+ Nxd7 16. Qb8+ Nxb8 17. Rd8#
+@ 3...Bg4 A cravada parece natural, mas depois da troca as Negras ficam sem o bispo que defendia as casas claras.
+@ 4...Bxf3 Para não perder um peão, as Negras entregam o bispo e trazem a dama branca para o jogo com ganho de tempo.
+@ 7.Qb3 Ataque duplo: a dama mira f7, junto com o bispo, e o peão de b7.
+@ 7...Qe7 Defende f7, mas a dama tranca o bispo de f8 e atrasa o roque.
+@ 8.Nc3 Morphy recusa o peão de b7 e prefere desenvolver. Ele quer abrir o jogo antes que as Negras se organizem.
+@ 10.Nxb5 Sacrifício de cavalo para abrir caminho até o rei negro.
+@ 12.O-O-O Com o roque, a torre chega à coluna d, onde o cavalo de d7 está cravado pelo bispo.
+@ 13.Rxd7 Morphy entrega a torre para manter a pressão: a outra torre entra logo em seguida.
+@ 16.Qb8+ O sacrifício de dama: o cavalo precisa capturar e abandona d7, deixando a coluna livre.
+@ 17.Rd8# Mate com torre e bispo, as duas últimas peças de Morphy.
+
+# zukertort-blackburne | A obra-prima de Zukertort | Johannes Zukertort | Joseph Blackburne | 1-0 | 1883 | Torneio de Londres | Os românticos e os clássicos | w | 18
+contexto: Torneio de Londres, 1883, o mais forte disputado até então. Johannes Zukertort venceu o evento, e esta é a sua partida mais lembrada, contra o inglês Joseph Blackburne.
+ideia: As Brancas preparam o ataque com calma, abrem a coluna f e, no momento certo, oferecem a dama numa casa onde aceitá-la leva a mate.
+licoes: Bispos apontados para o roque ganham força quando o centro se abre | Antes de capturar uma dama oferecida, procure os xeques do adversário | Coluna aberta e diagonal longa juntas formam um padrão clássico de ataque
+1. c4 e6 2. e3 Nf6 3. Nf3 b6 4. Be2 Bb7 5. O-O d5 6. d4 Bd6 7. Nc3 O-O 8. b3 Nbd7 9. Bb2 Qe7 10. Nb5 Ne4 11. Nxd6 cxd6 12. Nd2 Ndf6 13. f3 Nxd2 14. Qxd2 dxc4 15. Bxc4 d5 16. Bd3 Rfc8 17. Rae1 Rc7 18. e4 Rac8 19. e5 Ne8 20. f4 g6 21. Re3 f5 22. exf6 Nxf6 23. f5 Ne4 24. Bxe4 dxe4 25. fxg6 Rc2 26. gxh7+ Kh8 27. d5+ e5 28. Qb4 R8c5 29. Rf8+ Kxh7 30. Qxe4+ Kg7 31. Bxe5+ Kxf8 32. Bg7+ Kg8 33. Qxe7
+@ 9.Bb2 O bispo de b2 terá papel decisivo: mira g7 pela grande diagonal, por enquanto fechada pelos peões do centro.
+@ 19.e5 O avanço expulsa o cavalo de f6 e prepara [f4] e [f5].
+@ 23.f5 Abre caminho contra o rei negro: coluna f e diagonais se juntam ao ataque.
+@ 25...Rc2 A torre negra ataca ao mesmo tempo a dama de d2 e o bispo de b2. Parece que as Brancas estão em apuros.
+@ 27.d5+ O peão abre a grande diagonal com xeque: agora o bispo de b2 mira o rei.
+@ 28.Qb4 O lance famoso: a dama vai para uma casa onde pode ser capturada, e sai da mira da torre. Se [Qxb4], o bispo entra em e5 com xeque e o ataque é decisivo.
+@ 29.Rf8+ Mais uma entrega: a torre desvia o rei para que a dama capture em e4 com xeque.
+@ 31.Bxe5+ O bispo de b2 finalmente entra em ação.
+@ 33.Qxe7 As Brancas recuperam todo o material com sobra, e Blackburne abandona.
+
+# lasker-bauer | Os dois bispos de Lasker | Emanuel Lasker | Johann Bauer | 1-0 | 1889 | Torneio de Amsterdã | Os românticos e os clássicos | w | 14
+contexto: Torneio de Amsterdã, 1889. Emanuel Lasker, que cinco anos depois seria campeão mundial e manteria o título por 27 anos, ainda era um jovem mestre.
+ideia: O primeiro exemplo célebre do sacrifício duplo de bispos: os dois bispos se entregam em h7 e g7 para arrancar a proteção do rei. Dama e torre fazem o resto.
+licoes: Dois bispos apontados para o roque podem ser sacrificados juntos | Depois do sacrifício, a torre que entra pela terceira fileira decide | O ataque precisa terminar ganhando material, não só dando xeques
+1. f4 d5 2. e3 Nf6 3. b3 e6 4. Bb2 Be7 5. Bd3 b6 6. Nc3 Bb7 7. Nf3 Nbd7 8. O-O O-O 9. Ne2 c5 10. Ng3 Qc7 11. Ne5 Nxe5 12. Bxe5 Qc6 13. Qe2 a6 14. Nh5 Nxh5 15. Bxh7+ Kxh7 16. Qxh5+ Kg8 17. Bxg7 Kxg7 18. Qg4+ Kh7 19. Rf3 e5 20. Rh3+ Qh6 21. Rxh6+ Kxh6 22. Qd7 Bf6 23. Qxb7 Kg7 24. Rf1 Rab8 25. Qd7 Rfd8 26. Qg4+ Kf8 27. fxe5 Bg7 28. e6 Rb7 29. Qg6 f6 30. Rxf6+ Bxf6 31. Qxf6+ Ke8 32. Qh8+ Ke7 33. Qg7+ Kxe6 34. Qxb7 Rd6 35. Qxa6 d4 36. exd4 cxd4 37. h4 d3 38. Qxd3
+@ 1.f4 A Abertura Bird: as Brancas controlam e5 e preparam um jogo de flanco.
+@ 5.Bd3 Os dois bispos já miram o roque negro: o de b2 pela grande diagonal e o de d3 pela diagonal b1-h7.
+@ 14.Nh5 O cavalo se oferece para eliminar o defensor de f6, que protegia h7.
+@ 15.Bxh7+ Primeiro bispo entregue: o rei é arrastado para h7.
+@ 17.Bxg7 O segundo bispo: agora o rei negro não tem mais nenhum peão na frente.
+@ 19.Rf3 A torre vem pela terceira fileira para dar xeque em h3. Para evitar o mate, as Negras vão ter de entregar a dama.
+@ 22.Qd7 Ataque duplo da dama contra os dois bispos negros. Lasker recupera o material e fica com vantagem decisiva.
+@ 35.Qxa6 Com dama contra torre e peões a mais, o resto é questão de técnica.
+
+# steinitz-bardeleben | O mate de dez lances de Steinitz | Wilhelm Steinitz | Curt von Bardeleben | 1-0 | 1895 | Torneio de Hastings | Os românticos e os clássicos | w | 14
+contexto: Torneio de Hastings, 1895. Wilhelm Steinitz, primeiro campeão mundial oficial e criador da teoria posicional, mostra que também sabia atacar.
+ideia: O rei negro fica no centro, e Steinitz entrega um peão com [d5] para abrir caminho ao cavalo. No fim, uma torre branca dá xeques seguidos e não pode ser capturada.
+licoes: Rei sem roque é alvo: abra o centro com peões | Uma peça que não pode ser capturada paralisa toda a defesa | Calcule até o fim: Steinitz enxergou um mate em dez lances
+1. e4 e5 2. Nf3 Nc6 3. Bc4 Bc5 4. c3 Nf6 5. d4 exd4 6. cxd4 Bb4+ 7. Nc3 d5 8. exd5 Nxd5 9. O-O Be6 10. Bg5 Be7 11. Bxd5 Bxd5 12. Nxd5 Qxd5 13. Bxe7 Nxe7 14. Re1 f6 15. Qe2 Qd7 16. Rac1 c6 17. d5 cxd5 18. Nd4 Kf7 19. Ne6 Rhc8 20. Qg4 g6 21. Ng5+ Ke8 22. Rxe7+ Kf8 23. Rf7+ Kg8 24. Rg7+ Kh8 25. Rxh7+
+@ 14.Re1 O cavalo de e7 está cravado na coluna e. Se as Negras rocarem, ele cai.
+@ 14...f6 Por isso o rei vai buscar abrigo em f7 sem rocar. O lance, porém, enfraquece e6.
+@ 17.d5 O peão se entrega para liberar d4 para o cavalo, que vai a e6.
+@ 19.Ne6 O cavalo chega a e6 e ataca c7 e g7, sem que nenhuma peça negra consiga expulsá-lo.
+@ 22.Rxe7+ Começa a caçada. Se a dama capturar, a torre de c1 toma em c8 e as Brancas ganham material; se o rei capturar, a outra torre entra com xeque.
+@ 22...Kf8 O rei foge. A torre de e7 seguirá dando xeques em f7, g7 e h7, sempre protegida pela ameaça da dama de g4 contra d7.
+@ 25.Rxh7+ Aqui von Bardeleben saiu do salão e não voltou. Steinitz então mostrou à plateia o mate em dez lances que viria a seguir.
+
+# rotlewi-rubinstein | A Imortal de Rubinstein | Gersz Rotlewi | Akiba Rubinstein | 0-1 | 1907 | Łódź | Os românticos e os clássicos | b | 14
+contexto: Łódź, 1907. Akiba Rubinstein, polonês famoso pela técnica nos finais, mostra aqui que também era um tático brilhante.
+ideia: Os dois bispos negros apontam para o roque branco por diagonais paralelas. Rubinstein entrega a dama e uma torre, e os bispos dão o golpe final.
+licoes: Bispos em diagonais paralelas contra o roque são uma arma de mate | Ganhar espaço com peões não substitui o desenvolvimento | Às vezes o lance decisivo é uma torre que se entrega para abrir uma diagonal
+1. d4 d5 2. Nf3 e6 3. e3 c5 4. c4 Nc6 5. Nc3 Nf6 6. dxc5 Bxc5 7. a3 a6 8. b4 Bd6 9. Bb2 O-O 10. Qd2 Qe7 11. Bd3 dxc4 12. Bxc4 b5 13. Bd3 Rd8 14. Qe2 Bb7 15. O-O Ne5 16. Nxe5 Bxe5 17. f4 Bc7 18. e4 Rac8 19. e5 Bb6+ 20. Kh1 Ng4 21. Be4 Qh4 22. g3 Rxc3 23. gxh4 Rd2 24. Qxd2 Bxe4+ 25. Qg2 Rh3
+@ 8.b4 As Brancas ganham espaço na ala da dama, mas o rei continua no centro e o desenvolvimento atrasa.
+@ 11...dxc4 Rubinstein obriga o bispo branco a se mover outra vez e ganha tempo.
+@ 14...Bb7 O bispo toma a grande diagonal a8-h1. Logo o outro bispo vai mirar g1.
+@ 17.f4 Para expulsar o bispo de e5, as Brancas enfraquecem as casas em volta do próprio rei.
+@ 19...Bb6+ O segundo bispo chega à diagonal a7-g1. Os dois miram o rei branco.
+@ 21...Qh4 A dama ameaça mate em h2, com apoio do cavalo de g4.
+@ 22...Rxc3 O começo da combinação: Rubinstein deixa a dama atacada e toma o cavalo, abrindo a diagonal do bispo de b7.
+@ 23...Rd2 A outra torre também se entrega. Ela ataca a dama branca e corta a defesa da diagonal.
+@ 24...Bxe4+ O bispo dá xeque pela grande diagonal.
+@ 25...Rh3 A torre fecha a rede: o mate em h2 não tem defesa, e Rotlewi abandona.
+
+# capablanca-bernstein | Capablanca chega à elite | José Raúl Capablanca | Ossip Bernstein | 1-0 | 1911 | Torneio de San Sebastián | Os românticos e os clássicos | w | 13
+contexto: San Sebastián, 1911, o primeiro grande torneio do cubano José Raúl Capablanca. Bernstein e Nimzowitsch chegaram a protestar contra a participação dele, por falta de resultados. Capablanca venceu o torneio, e esta partida contra Bernstein ganhou o prêmio de beleza.
+ideia: Capablanca deixa as Negras com peões dobrados, leva os dois cavalos para perto do roque e termina com sacrifícios em g7 e f6.
+licoes: Peões dobrados podem ser alvos duradouros | Dois cavalos perto do roque adversário criam ameaças constantes | Ganhar peões longe do rei custa tempo de defesa
+1. e4 e5 2. Nf3 Nc6 3. Bb5 Nf6 4. O-O Be7 5. Nc3 d6 6. Bxc6+ bxc6 7. d4 exd4 8. Nxd4 Bd7 9. Bg5 O-O 10. Re1 h6 11. Bh4 Nh7 12. Bxe7 Qxe7 13. Qd3 Rab8 14. b3 Ng5 15. Rad1 Qe5 16. Qe3 Ne6 17. Nce2 Qa5 18. Nf5 Nc5 19. Ned4 Kh7 20. g4 Rbe8 21. f3 Ne6 22. Ne2 Qxa2 23. Neg3 Qxc2 24. Rc1 Qb2 25. Nh5 Rh8 26. Re2 Qe5 27. f4 Qb5 28. Nfxg7 Nc5 29. Nxe8 Bxe8 30. Qc3 f6 31. Nxf6+ Kg6 32. Nh5 Rg8 33. f5+ Kg5 34. Qe3+
+@ 6.Bxc6+ Capablanca troca o bispo para deixar as Negras com peões dobrados na coluna c.
+@ 18.Nf5 Os cavalos brancos começam a rondar o roque negro.
+@ 22...Qxa2 Bernstein ganha peões na ala da dama, mas a dama fica longe do rei.
+@ 25.Nh5 Os dois cavalos, em f5 e h5, cercam a casa g7.
+@ 28.Nfxg7 O primeiro sacrifício: o cavalo entra em g7 e abre o roque.
+@ 31.Nxf6+ Mais um cavalo entregue, agora com xeque.
+@ 33.f5+ Os peões entram no ataque e empurram o rei negro para a frente.
+@ 34.Qe3+ Bernstein abandona: o rei não tem como escapar da rede de mate.
+
+# levitsky-marshall | As moedas de ouro | Stepan Levitsky | Frank Marshall | 0-1 | 1912 | Breslávia | Os românticos e os clássicos | b | 16
+contexto: Breslávia, 1912. Frank Marshall, campeão dos EUA, era famoso pelos golpes táticos. Conta a história que, depois do último lance, a plateia jogou moedas de ouro no tabuleiro.
+ideia: Marshall usa a coluna f aberta e termina com um dos lances mais famosos da história: a dama vai para uma casa onde pode ser capturada de três maneiras, e todas perdem.
+licoes: Peões dobrados podem abrir colunas para as torres | Um cavalo bem colocado multiplica as ameaças de mate | Quando todas as capturas perdem, a peça "pendurada" está segura
+1. d4 e6 2. e4 d5 3. Nc3 c5 4. Nf3 Nc6 5. exd5 exd5 6. Be2 Nf6 7. O-O Be7 8. Bg5 O-O 9. dxc5 Be6 10. Nd4 Bxc5 11. Nxe6 fxe6 12. Bg4 Qd6 13. Bh3 Rae8 14. Qd2 Bb4 15. Bxf6 Rxf6 16. Rad1 Qc5 17. Qe2 Bxc3 18. bxc3 Qxc3 19. Rxd5 Nd4 20. Qh5 Ref8 21. Re5 Rh6 22. Qg5 Rxh3 23. Rc5 Qg3
+@ 9...Be6 Marshall não defende o peão de c5: prefere desenvolver rápido.
+@ 11...fxe6 Os peões dobrados em e6 parecem feios, mas abrem a coluna f para as torres negras.
+@ 19...Nd4 O cavalo entra em d4 atacando a dama e se aproxima do rei branco.
+@ 21...Rh6 A torre passa para a coluna h, mirando o bispo de h3.
+@ 23...Qg3 O lance que deu nome à partida. Se [hxg3], vem [Ne2#]. Se [fxg3], [Ne2+] e a torre dá mate em f1. Se [Qxg3], [Ne2+] seguido de [Nxg3] deixa as Negras com uma peça a mais. Levitsky abandona.
+
+# lasker-thomas | A caçada de Edward Lasker | Edward Lasker | George Thomas | 1-0 | 1912 | Londres, partida amistosa | Os românticos e os clássicos | w | 10
+contexto: Londres, 1912, no City of London Chess Club. Edward Lasker, parente distante do campeão Emanuel Lasker, jogou contra Sir George Thomas.
+ideia: Um sacrifício de dama em h7 começa uma caçada: o rei negro é puxado de g8 até g1, a casa de origem do rei branco, onde leva mate.
+licoes: Dama em h5 e cavalos ativos contra um roque sem defensores pedem o sacrifício em h7 | Numa caçada ao rei, cada xeque deve tirar casas de fuga | Confira quais peças defendem o roque antes de rocar
+1. d4 e6 2. Nf3 f5 3. Nc3 Nf6 4. Bg5 Be7 5. Bxf6 Bxf6 6. e4 fxe4 7. Nxe4 b6 8. Ne5 O-O 9. Bd3 Bb7 10. Qh5 Qe7 11. Qxh7+ Kxh7 12. Nxf6+ Kh6 13. Neg4+ Kg5 14. h4+ Kf4 15. g3+ Kf3 16. Be2+ Kg2 17. Rh2+ Kg1 18. Kd2#
+@ 5.Bxf6 As Brancas trocam o cavalo que defendia h7.
+@ 10.Qh5 A dama mira h7 junto com o bispo de d3. As Negras precisam de cuidado.
+@ 10...Qe7 Parece um lance natural, mas permite o sacrifício.
+@ 11.Qxh7+ Sacrifício de dama! O rei é obrigado a tomar e começa a ser puxado para fora do roque.
+@ 12.Nxf6+ Xeque duplo: o cavalo e o bispo de d3 dão xeque ao mesmo tempo.
+@ 14.h4+ Os peões também entram na caçada.
+@ 16.Be2+ O rei negro já está no campo branco e não tem como voltar.
+@ 18.Kd2# Mate descoberto: o rei branco sai de e1 e a torre de a1 dá xeque até g1. O rei negro atravessou o tabuleiro inteiro.
+
+# lasker-capablanca | Lasker decide São Petersburgo | Emanuel Lasker | José Raúl Capablanca | 1-0 | 1914 | Torneio de São Petersburgo | Os românticos e os clássicos | w | 10
+contexto: São Petersburgo, 1914, na reta final do torneio. Capablanca liderava, e o campeão mundial Lasker precisava vencer. Escolheu a calma Variante das Trocas da Espanhola, e a vitória levou o título do torneio para Lasker.
+ideia: Lasker avança o peão para f5 e entrega a casa e5, mas cria em e6 um posto perfeito para o cavalo. Com as Negras amarradas, ele abre uma segunda frente na ala do rei.
+licoes: Um posto avançado protegido por peão vale muito para um cavalo | Trocar peças não significa empatar: a estrutura decide | Abra uma segunda frente quando o adversário está amarrado
+1. e4 e5 2. Nf3 Nc6 3. Bb5 a6 4. Bxc6 dxc6 5. d4 exd4 6. Qxd4 Qxd4 7. Nxd4 Bd6 8. Nc3 Ne7 9. O-O O-O 10. f4 Re8 11. Nb3 f6 12. f5 b6 13. Bf4 Bb7 14. Bxd6 cxd6 15. Nd4 Rad8 16. Ne6 Rd7 17. Rad1 Nc8 18. Rf2 b5 19. Rfd2 Rde7 20. b4 Kf7 21. a3 Ba8 22. Kf2 Ra7 23. g4 h6 24. Rd3 a5 25. h4 axb4 26. axb4 Rae7 27. Kf3 Rg8 28. Kf4 g6 29. Rg3 g5+ 30. Kf3 Nb6 31. hxg5 hxg5 32. Rh3 Rd7 33. Kg3 Ke8 34. Rdh1 Bb7 35. e5 dxe5 36. Ne4 Nd5 37. N6c5 Bc8 38. Nxd7 Bxd7 39. Rh7 Rf8 40. Ra1 Kd8 41. Ra8+ Bc8 42. Nc5
+@ 4.Bxc6 A Variante das Trocas: as Negras ficam com o par de bispos, mas também com peões dobrados na coluna c.
+@ 12.f5 O lance famoso. Lasker entrega a casa e5, mas fixa o buraco em e6 para o cavalo branco.
+@ 16.Ne6 O cavalo chega a e6 e paralisa as peças negras.
+@ 23.g4 Com as Negras amarradas, Lasker abre uma segunda frente na ala do rei.
+@ 35.e5 Ruptura no centro: o peão se entrega para liberar e4 para o outro cavalo.
+@ 39.Rh7 As torres brancas entram na sétima fileira.
+@ 42.Nc5 Capablanca abandona: as ameaças de mate e de ganho de material não têm resposta.
