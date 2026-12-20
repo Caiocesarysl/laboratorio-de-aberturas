@@ -2,7 +2,7 @@
 import { aulas } from '../livro.js';
 import { miniatura } from '../tabuleiro.js';
 import { lance, numero, esc } from '../notacao.js';
-import { carregar, guardar, apagar, importar, atualizarAnalise, resumo, ucisCompletos, procurarErros, exercicios, fase, ANALISE } from '../meujogo.js';
+import { carregar, guardar, apagar, importar, atualizarAnalise, resumo, ucisCompletos, procurarErros, exercicios, fase, ANALISE, idRota, REVISAO } from '../meujogo.js';
 import { Analista } from '../analista.js';
 import { registro, vencida, dominada } from '../progresso.js';
 
@@ -171,5 +171,5 @@ function linhaJogo(g) {
   const res = { v: 'Vitória', e: 'Empate', d: 'Derrota' }[g.res];
   return `<li><span class="res ${g.res}">${res}</span> <span>${g.cor === 'w' ? 'Brancas' : 'Negras'} contra ${esc(g.adv)}${g.eloAdv ? ` (${g.eloAdv})` : ''}</span>
     <small>${new Date(g.data).toLocaleDateString('pt-BR')}, ${RITMOS[g.ritmo] || ''}${g.d.ab ? `, ${esc(g.d.ab[1])}` : ''}</small>
-    <span class="links"><button class="link" data-jogo="${esc(g.id)}">Rever no laboratório</button><a href="${esc(g.url)}" target="_blank" rel="noopener">Abrir no site</a></span></li>`;
+    <span class="links"><a href="#/revisao/meu/${idRota(g.id)}">${g.rv?.v === REVISAO ? `Revisão (${String(g.rv.precisao[g.cor] ?? '–').replace('.', ',')})` : 'Revisar'}</a><button class="link" data-jogo="${esc(g.id)}">Rever no laboratório</button><a href="${esc(g.url)}" target="_blank" rel="noopener">Abrir no site</a></span></li>`;
 }

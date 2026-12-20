@@ -2,8 +2,9 @@
 // e compara cada partida com as linhas das aulas.
 import { Chess } from 'chess.js';
 import { hashPos } from './hash.mjs';
-import { aulas, nomes, nomeAtual, totalLinhas } from './livro.js';
-import { cp, chance } from './analista.js';
+import { aulas, nomes, nomeAtual, totalLinhas, consultar } from './livro.js';
+import { cp, chance, Analista } from './analista.js';
+import { classificar } from './revisao.mjs';
 
 const CHAVE = 'laboratorio-meu-jogo';
 const INICIAL = new Chess().fen();
@@ -199,3 +200,29 @@ export async function procurarErros(g, analista, aviso = () => {}, cancelado = (
 // Exercícios: um por erro, com a partida de origem.
 export const exercicios = dados => dados.partidas.flatMap(g => (g.e?.erros || []).map(e => ({ ...e, g, id: `erro/${g.id}/${e.k}` })));
 export const fase = k => k < 24 ? 'abertura' : k < 60 ? 'meio-jogo' : 'final';
+
+// ---------- Revisão da partida (estilo Chess.com) ----------
+// Mesma classificação das partidas históricas (src/revisao.mjs), com o Stockfish do navegador:
+// profundidade 12, dois melhores lances por posição, da posição inicial ao fim.
+export const REVISAO = 2;
+export const idRota = id => id.replace(/[^\w-]/g, '_');
+export async function revisarPartida(g, aviso = () => {}, cancelado = () => false) {
+  if (g.rv?.v === REVISAO) return g.rv;
+  const j = new Chess(), fens = [j.fen()], mvs = [];
+  for (const s of g.sans.split(' ')) { try { mvs.push(j.move(s)); fens.push(j.fen()); } catch { break; } }
+  const analista = new Analista({ linhas: 2 }), av = [];
+  try {
+    for (let k = 0; k <= mvs.length; k++) {
+      if (cancelado()) return null;
+      const r = await analista.avaliar(fens[k], 12);
+      av[k] = { melhor: r.melhor, n1: cp(r), segundo: r.segundo?.uci, n2: r.segundo ? cp(r.segundo) : undefined }; aviso(k + 1);
+    }
+  } finally { analista.fechar(); }
+  const r = classificar(fens, mvs, av, k => !!consultar(fens[k])?.lances.some(x => x.san === mvs[k].san));
+  const san = (fen, uci) => { try { return new Chess(fen).move({ from: uci.slice(0, 2), to: uci.slice(2, 4), promotion: uci[4] }).san; } catch { return uci; } };
+  const melhores = {};
+  for (const [k, u] of Object.entries(r.melhores)) if ('IRPC'.includes(r.classes[k])) melhores[k] = [san(fens[k], u), Math.round(r.pares[k][0]), Math.round(r.pares[k][1])];
+  for (const [k, u] of Object.entries(r.alternativas)) melhores[k] = [san(fens[k], u), Math.round(r.pares[k][0]), Math.round(chance(av[k].n2))];
+  g.rv = { v: REVISAO, classes: r.classes, serie: r.serie.map(x => x === null ? null : Math.round(x)), precisao: r.precisao, melhores };
+  return g.rv;
+}

@@ -7,18 +7,15 @@ import { spawn } from 'node:child_process';
 import { Chess } from 'chess.js';
 import { lerPartidas } from './ler-partidas.mjs';
 import { hashPos } from '../src/hash.mjs';
+import { classificar, chance as chanceDe } from '../src/revisao.mjs';
 
 const [, , MOTORES = 10, PROF = 14] = process.argv;
 const CACHE = '.cache/criticos.json', SAIDA = 'partidas/criticos.json';
 const INICIO = 8;          // ignora os 4 primeiros lances (teoria)
-const DECISIVO = 12;       // melhor lance vale 12+ pontos de chance a mais que o segundo
-const CASTIGO = 6;         // logo depois de um erro do adversário, basta 6+
-const ERRO = 15, GRAVE = 30;
 const POR_LADO = 6;
-const MINIMO = 30;         // lance decisivo só conta se quem joga ainda tem 30%+ de chance (não é "ruim contra pior")
 
 const cp = (t, v) => t === 'mate' ? (v > 0 ? 10000 - v : -10000 - v) : v;
-const chance = c => 50 + 50 * (2 / (1 + Math.exp(-0.00368208 * c)) - 1);
+const chance = chanceDe;
 
 // ---------- Análise bruta (com cache) ----------
 const { partidas } = lerPartidas();
@@ -59,40 +56,41 @@ await Promise.all(Array.from({ length: Math.min(+MOTORES, fila.length) }, async 
 }));
 fs.writeFileSync(CACHE, JSON.stringify(cache));
 
-// ---------- Momentos críticos ----------
-// Lances "óbvios" não contam como decisivos: recapturar na casa da captura anterior, ou tirar do ataque
-// uma peça ameaçada por outra de menor valor (ou sem defesa), sem capturar nem dar xeque.
-const VALOR = { p: 1, n: 3, b: 3, r: 5, q: 9, k: 100 };
-function obvio(fen, mv, anterior) {
-  if (mv.captured && anterior?.to === mv.to) return true;
-  if (mv.captured || mv.san.includes('+') || mv.san.includes('#')) return false;
-  const j = new Chess(fen), outro = mv.color === 'w' ? 'b' : 'w', atacantes = j.attackers(mv.from, outro);
-  if (!atacantes.length) return false;
-  const menor = atacantes.some(c => VALOR[j.get(c).type] < VALOR[mv.piece]), defendida = j.attackers(mv.from, mv.color).length > 0;
-  return menor || !defendida;
+// ---------- Revisão e momentos críticos ----------
+// A classificação de cada lance vem de src/revisao.js (a mesma usada no navegador para as partidas importadas).
+// Base de aberturas: posição + lance de cada linha nomeada, para marcar os lances "Livro".
+const livroSet = new Set();
+for (const f of 'abcde') for (const l of fs.readFileSync(`dados/eco/${f}.tsv`, 'utf8').trim().split(/\r?\n/).slice(1)) {
+  const j = new Chess(); for (const x of l.split('\t')[2].split(/\s+/).filter(x => !/^\d+\./.test(x))) { const h = hashPos(j.fen()); const m = j.move(x); livroSet.add(`${h}|${m.san}`); }
 }
 const san = (fen, uci) => { try { return new Chess(fen).move({ from: uci.slice(0, 2), to: uci.slice(2, 4), promotion: uci[4] }).san; } catch { return null; } };
-const saida = {};
+const criticos = {}, revisoes = {};
 let total = 0;
 for (const p of partidas) {
   const r = cache[p.id]?.r; if (!r) continue;
   const fens = [new Chess().fen()], mvs = []; { const j = new Chess(); for (const l of p.lances) { mvs.push(j.move(l.san)); fens.push(j.fen()); } }
-  const cand = { w: [], b: [] }, erros = { w: [], b: [] }, errou = new Set();
-  for (let k = INICIO; k < p.lances.length; k++) {
-    const [melhor, n1, segundo, n2] = r[k], depois = r[k + 1]; if (!melhor || !depois) continue;
-    const lado = k % 2 ? 'b' : 'w', c1 = chance(n1), jogada = chance(-depois[1]), perda = c1 - jogada;
-    if (perda >= ERRO && p.lances[k].uci !== melhor) { erros[lado].push([k, 'e', san(fens[k], melhor), Math.round(c1), Math.round(jogada), perda]); errou.add(k); }
-    // Lance decisivo encontrado: o jogador achou o melhor (ou equivalente) e o segundo melhor era bem pior.
-    if (segundo === undefined || c1 < MINIMO) continue;
-    const c2 = chance(n2), achou = p.lances[k].uci === melhor || jogada >= c1 - 3, depoisDeErro = errou.has(k - 1);
-    if (achou && c1 - c2 >= (depoisDeErro ? CASTIGO : DECISIVO) && !obvio(fens[k], mvs[k], mvs[k - 1])) cand[lado].push([k, depoisDeErro ? 'p' : 'u', san(fens[k], segundo), Math.round(c1), Math.round(c2), c1 - c2]);
+  const av = r.map(x => x && { melhor: x[0], n1: x[1], segundo: x[2], n2: x[3] });
+  const rv = classificar(fens, mvs, av, k => livroSet.has(`${hashPos(fens[k])}|${mvs[k].san}`));
+  // Revisão: classes, precisão, curva de chance e o melhor lance onde houve imprecisão ou erro.
+  const melhores = {}; for (const [k, u] of Object.entries(rv.melhores)) if ('IRPC'.includes(rv.classes[k])) melhores[k] = [san(fens[k], u), Math.round(rv.pares[k][0]), Math.round(rv.pares[k][1])];
+  for (const [k, u] of Object.entries(rv.alternativas)) melhores[k] = [san(fens[k], u), Math.round(rv.pares[k][0]), Math.round(chance(av[k].n2))];
+  revisoes[p.id] = { c: rv.classes, a: [rv.precisao.w, rv.precisao.b], s: rv.serie.map(x => x === null ? null : Math.round(x)), m: melhores };
+  // Momentos críticos: lances excelentes/brilhantes e erros, no máximo POR_LADO de cada por lado.
+  const lado = k => k % 2 ? 'b' : 'w', mover = (k, x) => k % 2 ? 100 - x : x, cand = { w: [], b: [] }, erros = { w: [], b: [] };
+  for (let k = 0; k < mvs.length; k++) {
+    const c = rv.classes[k], antes = rv.serie[k], depois = rv.serie[k + 1]; if (antes === null || depois === null) continue;
+    const c1 = mover(k, antes), jog = mover(k, depois);
+    if (c === 'E' || c === 'B') {
+      const a = av[k], c2 = a.segundo ? chance(a.n2) : 0, apos = 'RCP'.includes(rv.classes[k - 1] || '-');
+      cand[lado(k)].push([k, apos ? 'p' : 'u', a.segundo ? san(fens[k], a.segundo) : null, Math.round(c1), Math.round(c2), c1 - c2]);
+    } else if ('RCP'.includes(c)) erros[lado(k)].push([k, c === 'C' ? 'g' : 'e', san(fens[k], rv.melhores[k]), Math.round(c1), Math.round(jog), c1 - jog]);
   }
   const m = [];
-  for (const lado of ['w', 'b']) {
-    m.push(...cand[lado].sort((a, b) => b[5] - a[5]).slice(0, POR_LADO));
-    m.push(...erros[lado].sort((a, b) => b[5] - a[5]).slice(0, POR_LADO).map(e => { e[1] = e[5] >= GRAVE ? 'g' : 'e'; return e; }));
-  }
-  saida[p.id] = m.sort((a, b) => a[0] - b[0]).map(x => x.slice(0, 5)); total += m.length;
+  for (const l of ['w', 'b']) m.push(...cand[l].sort((a, b) => b[5] - a[5]).slice(0, POR_LADO), ...erros[l].sort((a, b) => b[5] - a[5]).slice(0, POR_LADO));
+  criticos[p.id] = m.sort((a, b) => a[0] - b[0]).map(x => x.slice(0, 5)); total += m.length;
 }
-fs.writeFileSync(SAIDA, `${JSON.stringify(saida).replace(/\],"/g, '],\n"')}\n`);
-console.log(`${SAIDA}: ${total} momentos em ${Object.keys(saida).length} partidas`);
+const json = o => `${JSON.stringify(o).replace(/\},"/g, '},\n"').replace(/\]\],"/g, ']],\n"')}\n`;
+fs.writeFileSync(SAIDA, json(criticos));
+fs.writeFileSync('partidas/revisao.json', json(revisoes));
+const cont = {}; for (const x of Object.values(revisoes)) for (const ch of x.c) cont[ch] = (cont[ch] || 0) + 1;
+console.log(`${SAIDA}: ${total} momentos em ${Object.keys(criticos).length} partidas; partidas/revisao.json:`, cont);

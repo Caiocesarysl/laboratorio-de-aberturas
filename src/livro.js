@@ -39,6 +39,7 @@ for (const p of partidas) {
     if (i >= 4 && i <= 40) { if (!partidasPorPosicao.has(x.h)) partidasPorPosicao.set(x.h, []); partidasPorPosicao.get(x.h).push({ p, i }); }
   });
   p.abertura = nomeAtual(p.pos.slice(0, 41).map(x => x.fen));
+  p.rv = p.revisao && { classes: p.revisao.c, precisao: { w: p.revisao.a[0], b: p.revisao.a[1] }, serie: p.revisao.s, melhores: p.revisao.m };
   p.crit = new Map((p.criticos || []).map(c => [c[0], { t: c[1], alt: c[2], c1: c[3], c2: c[4] }]));
   for (let i = Math.min(p.pos.length - 1, 40); i >= 2 && !p.aula; i--) { const a = aulasNaPosicao(p.pos[i].fen)[0]; if (a) p.aula = { ...a, ate: i }; }
 }

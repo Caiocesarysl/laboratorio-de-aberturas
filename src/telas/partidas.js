@@ -90,6 +90,7 @@ function roteiro(p, atual) {
     <nav aria-label="Roteiro da partida">
       <a href="#/partida/${p.id}" ${m(atual === 'historia')}><b>A história</b><small>Contexto e lições</small></a>
       <a href="#/partida/${p.id}/0" ${m(atual === 'lances')}><b>Lance a lance</b><small>${p.comentada ? `${p.lances.filter(l => l.nota).length} momentos comentados` : 'Sem comentários, com Stockfish'}</small></a>
+      ${p.rv ? `<a href="#/revisao/partida/${p.id}"><b>Revisão da partida</b><small>Precisão ${String(p.rv.precisao.w ?? '–').replace('.', ',')} × ${String(p.rv.precisao.b ?? '–').replace('.', ',')}</small></a>` : ''}
       <a href="#/adivinhe/${p.id}" ${m(atual === 'adivinhe')}><b>Adivinhe o lance</b><small>${r?.melhor !== undefined ? `Sua melhor nota: ${r.melhor}` : 'Nota de 0 a 100 pelo Stockfish'}</small></a></nav>`;
 }
 
@@ -140,11 +141,11 @@ function historia(el, p) {
     ? `<div class="fundamentos"><p class="nota">${texto(p.contexto)}</p>
       <section><h3>A ideia central</h3><p class="nota">${texto(p.ideia)}</p></section><p class="fraco">${ab}</p>
       <section class="cuidado"><h3>O que aprender com ela</h3><ul>${p.licoes.map(x => `<li>${texto(x)}</li>`).join('')}</ul></section>
-      <div class="acoes"><a class="bt forte" href="#/partida/${p.id}/0">Ver lance a lance</a>${lados}${aula}</div></div>`
+      <div class="acoes"><a class="bt forte" href="#/partida/${p.id}/0">Ver lance a lance</a>${p.rv ? `<a class="bt forte" href="#/revisao/partida/${p.id}">Revisão da partida</a>` : ''}${lados}${aula}</div></div>`
     : `<div class="fundamentos"><p class="resumo">${ficha(p)}</p><p class="nota">${p.evento ? `${esc(p.evento)}, ` : ''}${p.ano}. ${Math.ceil(p.lances.length / 2)} lances.</p>
       <p class="fraco">${ab}</p>
       <p class="nota">Esta partida é do acervo: os lances foram conferidos, mas ela não tem comentários. Reveja lance a lance com a Análise ligada para ver o que o Stockfish acha de cada momento, ou teste o que aprendeu no modo adivinhe.</p>
-      <div class="acoes"><a class="bt forte" href="#/partida/${p.id}/0">Ver lance a lance</a>${lados}${aula}</div></div>`;
+      <div class="acoes"><a class="bt forte" href="#/partida/${p.id}/0">Ver lance a lance</a>${p.rv ? `<a class="bt forte" href="#/revisao/partida/${p.id}">Revisão da partida</a>` : ''}${lados}${aula}</div></div>`;
   return () => mesa.fechar();
 }
 

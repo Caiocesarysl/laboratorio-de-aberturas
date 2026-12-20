@@ -11,6 +11,8 @@ const { aulas, erros } = lerAulas(), { partidas, erros: errosP } = lerPartidas()
 if (erros.length || errosP.length) { console.error([...erros, ...errosP].join('\n')); process.exit(1); }
 const criticos = fs.existsSync('partidas/criticos.json') ? JSON.parse(fs.readFileSync('partidas/criticos.json', 'utf8')) : {};
 for (const p of partidas) if (criticos[p.id]) p.criticos = criticos[p.id];
+const revisoes = fs.existsSync('partidas/revisao.json') ? JSON.parse(fs.readFileSync('partidas/revisao.json', 'utf8')) : {};
+for (const p of partidas) if (revisoes[p.id]) p.revisao = revisoes[p.id];
 
 // Livro: cada posição conhecida guarda nome (se tiver) e continuações com a contagem de linhas.
 const pos = new Map(), nomes = [], vistos = new Map();
