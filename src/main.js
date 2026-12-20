@@ -5,6 +5,7 @@ import { telaExplorar } from './telas/explorar.js';
 import { listaPartidas, telaPartida, telaAdivinhe } from './telas/partidas.js';
 import { telaMeuJogo } from './telas/meujogo.js';
 import { telaExercicios } from './telas/exercicios.js';
+import { telaJogar } from './telas/jogar.js';
 import { prefs, salvarPref } from './progresso.js';
 
 const app = document.getElementById('app');
@@ -16,10 +17,10 @@ let sair;
 function abrir(topo = true) {
   sair?.(); main.innerHTML = '';
   const [, r = '', ...p] = decodeURIComponent(location.hash).split('/');
-  const secao = ['meu-jogo', 'exercicios'].includes(r) ? 'meu-jogo' : r === 'explorar' ? 'explorar' : ['partidas', 'partida', 'adivinhe'].includes(r) ? 'partidas' : 'aula';
+  const secao = ['meu-jogo', 'exercicios'].includes(r) ? 'meu-jogo' : ['explorar', 'jogar'].includes(r) ? 'explorar' : ['partidas', 'partida', 'adivinhe'].includes(r) ? 'partidas' : 'aula';
   app.querySelectorAll('[data-r]').forEach(a => a.toggleAttribute('aria-current', a.dataset.r === secao));
   sair = r === 'aula' ? telaAula(main, ...p) : r === 'treino' ? telaTreino(main, ...p) : r === 'explorar' ? telaExplorar(main, p[0])
-    : r === 'partidas' ? listaPartidas(main, p[0]) : r === 'partida' ? telaPartida(main, ...p) : r === 'adivinhe' ? telaAdivinhe(main, p[0], p[1]) : r === 'meu-jogo' ? telaMeuJogo(main) : r === 'exercicios' ? telaExercicios(main) : catalogo(main);
+    : r === 'partidas' ? listaPartidas(main, p[0]) : r === 'partida' ? telaPartida(main, ...p) : r === 'adivinhe' ? telaAdivinhe(main, p[0], p[1]) : r === 'meu-jogo' ? telaMeuJogo(main) : r === 'exercicios' ? telaExercicios(main) : r === 'jogar' ? telaJogar(main, p[0], p[1]) : catalogo(main);
   if (topo) scrollTo(0, 0);
 }
 sel.value = prefs.notacao;

@@ -45,7 +45,8 @@ export function telaAula(el, id, idx, passo) {
       ${planilha(linha.lances.map(x => x.san), i, linha.lances.map(x => x.sinal), linha.lances.map(x => x.nota))}
       <div class="acoes"><a class="bt ${fim ? 'forte' : ''}" href="${rota('treino', linha)}">Treinar esta linha</a>
         ${fim && prox ? `<a class="bt" href="${rota('aula', prox)}">Próxima: ${texto(prox.nome)}</a>` : ''}
-        <a class="bt" href="#/explorar/${linha.lances.slice(0, i).map(x => x.uci).join('-')}">Abrir no laboratório</a></div>`;
+        <a class="bt" href="#/explorar/${linha.lances.slice(0, i).map(x => x.uci).join('-')}">Abrir no laboratório</a>
+        <a class="bt" href="#/jogar/${linha.lances.slice(0, i).map(x => x.uci).join('-') || 'inicio'}/${linha.lado}">Jogar daqui contra o computador</a></div>`;
     centrar(mesa.painel);
   }
   mesa.painel.onclick = e => { const b = e.target.closest('[data-i]'); if (b) ir(+b.dataset.i); };

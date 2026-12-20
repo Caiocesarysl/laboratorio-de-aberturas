@@ -10,10 +10,11 @@ export const chance = c => 50 + 50 * (2 / (1 + Math.exp(-0.00368208 * c)) - 1);
 
 export class Analista {
   constructor() {
-    this.w = criarWorker(); this.fila = Promise.resolve(); this.vivo = true;
+    this.w = criarWorker(); this.fila = Promise.resolve(); this.vivo = true; this.forca = 20;
     this.w.postMessage('uci'); this.w.postMessage('setoption name Hash value 16'); this.w.postMessage('isready');
   }
-  avaliar(fen, prof = 10) {
+  // forca: Skill Level do Stockfish (0 a 20). Abaixo de 20 ele escolhe de propósito lances piores.
+  avaliar(fen, prof = 10, forca = 20) {
     const p = this.fila.then(() => new Promise((ok, erro) => {
       if (!this.vivo) return erro(new Error('motor fechado'));
       const j = new Chess(fen);
@@ -27,6 +28,7 @@ export class Analista {
         } else if (s.startsWith('bestmove')) ok({ ...(ult || { tipo: 'cp', v: 0, pv: [] }), melhor: s.split(' ')[1] });
       };
       this.w.onerror = e => erro(e);
+      if (forca !== this.forca) { this.w.postMessage(`setoption name Skill Level value ${forca}`); this.forca = forca; }
       this.w.postMessage(`position fen ${fen}`); this.w.postMessage(`go depth ${prof}`);
     }));
     this.fila = p.catch(() => {});

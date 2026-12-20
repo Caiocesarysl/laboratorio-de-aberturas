@@ -104,7 +104,8 @@ export function telaPartida(el, id, passo) {
       ${planilha(p.lances.map(x => x.san), i, [], p.lances.map(x => x.nota))}
       <div class="acoes">${prox ? `<button class="bt forte" data-i="${prox}">Próximo momento comentado</button>` : ''}
         <a class="bt ${prox ? '' : 'forte'}" href="#/adivinhe/${p.id}">Adivinhe o lance</a>
-        <a class="bt" href="#/explorar/${p.lances.slice(0, i).map(x => x.uci).join('-')}">Abrir no laboratório</a></div>`;
+        <a class="bt" href="#/explorar/${p.lances.slice(0, i).map(x => x.uci).join('-')}">Abrir no laboratório</a>
+        <a class="bt" href="#/jogar/${p.lances.slice(0, i).map(x => x.uci).join('-') || 'inicio'}/${p.lado}">Assumir daqui contra o computador</a></div>`;
     centrar(mesa.painel);
     history.replaceState(null, '', `#/partida/${p.id}/${i}`);
   }

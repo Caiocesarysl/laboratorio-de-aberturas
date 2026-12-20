@@ -53,7 +53,8 @@ export function telaExplorar(el, ucis) {
       ${ps.length ? `<div class="desvios"><h3>Partidas famosas passaram por aqui</h3>${ps.slice(0, 4).map(x => `<a href="#/partida/${x.p.id}/${x.i}">${esc(x.p.titulo)} <small>${esc(x.p.brancas)} – ${esc(x.p.negras)}, ${x.p.ano}</small></a>`).join('')}</div>` : ''}
       <div><h3 class="sub">${cont ? 'Continuações conhecidas' : 'Fora do livro'}</h3>${cont ? `<p class="fraco">O número indica quantas variantes com nome passam pelo lance.</p><div class="continua">${cont}</div>`
         : '<p class="nota">Nenhuma variante com nome segue daqui. Continue jogando à vontade e ligue a Análise para ver o que o motor sugere.</p>'}</div>
-      ${h.length > 1 ? `${planilha(h.slice(1).map(x => x.san), i)}<div class="acoes"><button class="bt" data-zerar>Recomeçar</button></div>` : ''}`;
+      ${h.length > 1 ? planilha(h.slice(1).map(x => x.san), i) : ''}
+      <div class="acoes">${h[0].fen === inicial ? `<a class="bt" href="#/jogar/${h.slice(1, i + 1).map(x => x.uci).join('-') || 'inicio'}">Jogar daqui contra o computador</a>` : ''}${h.length > 1 ? '<button class="bt" data-zerar>Recomeçar</button>' : ''}</div>`;
     centrar(mesa.painel);
     if (h[0].fen === inicial) history.replaceState(null, '', `#/explorar${i ? `/${h.slice(1, i + 1).map(x => x.uci).join('-')}` : ''}`);
   }

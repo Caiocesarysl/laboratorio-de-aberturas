@@ -77,7 +77,7 @@ export function telaExercicios(el) {
     const ucis = ucisCompletos(e.g).slice(0, e.k);
     quadro(`${lance(mv.san)}, ${primeira ? 'acertou de primeira' : 'isso mesmo'}`,
       `${outro ? `Seu lance também mantém a posição. O motor prefere <b>${lance(melhor)}</b>. ` : ''}Linha do motor: ${linha.map((s, i) => `${(e.k + i) % 2 === 0 || !i ? `${numero(e.k + i)} ` : ''}${lance(s)}`).join(' ')}.${refut} Este exercício volta ${dias === 1 ? 'amanhã' : `em ${dias} dias`}.`, 'certo',
-      `<button class="bt forte" data-proximo>${n < fila.length ? 'Próximo exercício' : 'Terminar'}</button><a class="bt" href="#/explorar/${ucis.join('-')}">Analisar a posição no laboratório</a>`);
+      `<button class="bt forte" data-proximo>${n < fila.length ? 'Próximo exercício' : 'Terminar'}</button><a class="bt" href="#/explorar/${ucis.join('-')}">Analisar a posição no laboratório</a><a class="bt" href="#/jogar/${ucis.join('-') || 'inicio'}/${e.g.cor}">Jogar a posição contra o computador</a>`);
     mesa.painel.querySelector('[data-proximo]').focus({ preventScroll: true });
   }
 
