@@ -40,3 +40,10 @@ export function parar() { fila = null; atual = null; if (ocupado) w.postMessage(
 export const rotulo = l => l.tipo === 'mate' ? `M${Math.abs(l.v)}` : `${l.v > 0 ? '+' : l.v < 0 ? '−' : ''}${Math.abs(l.v / 100).toFixed(1).replace('.', ',')}`;
 export const fracao = l => l.tipo === 'mate' ? (l.v > 0 ? 1 : 0) : 1 / (1 + Math.exp(-l.v / 270));
 export function pvSan(fen, pv, n = 7) { const j = new Chess(fen), r = []; for (const u of pv.slice(0, n)) { try { r.push(j.move({ from: u.slice(0, 2), to: u.slice(2, 4), promotion: u[4] }).san); } catch { break; } } return r; }
+// A avaliação em palavras, do ponto de vista das Brancas (v positivo) ou das Negras.
+export function veredito(l) {
+  const lado = l.v > 0 ? 'Brancas' : 'Negras';
+  if (l.tipo === 'mate') return `${lado} dão mate em ${Math.abs(l.v)}`;
+  const a = Math.abs(l.v);
+  return a < 35 ? 'Posição igual' : a < 100 ? `${lado} um pouco melhores` : a < 250 ? `${lado} melhores` : `${lado} ganhando`;
+}

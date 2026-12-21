@@ -33,8 +33,8 @@ export class Tabuleiro {
   }
   virar(o) { this.orient = o || (this.orient === 'w' ? 'b' : 'w'); this.coordenadas(); for (const [c, e] of this.pecas) this.por(e, c); this.marcar(); }
   por(e, c) { const [x, y] = this.xy(c); e.style.transform = `translate(${x * 100}%,${y * 100}%)`; }
-  mostrar(fen, { de, para, setas = [], casas = [] } = {}) {
-    if (this.fen && this.fen !== fen && de && para) tocar(somDoLance(this.pecas, fen, de, para));
+  mostrar(fen, { de, para, setas = [], casas = [], silencioso = false } = {}) {
+    if (!silencioso && this.fen && this.fen !== fen && de && para) tocar(somDoLance(this.pecas, fen, de, para));
     this.fen = fen; this.ult = de ? [de, para] : []; this.setas = setas; this.destaque = casas; this.sel = null;
     const alvo = new Map(); fen.split(' ')[0].split('/').forEach((f, y) => { let x = 0; for (const c of f) { if (+c) x += +c; else { alvo.set(COL[x] + (8 - y), (c < 'a' ? 'w' : 'b') + c.toUpperCase()); x++; } } });
     const novo = new Map(), sobra = [];
