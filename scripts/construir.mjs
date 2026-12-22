@@ -11,7 +11,7 @@ import { hashPos } from '../src/hash.mjs';
 // Rejogar aulas, partidas e variantes leva uns 30 segundos. O resultado fica em .cache/ e só é refeito quando
 // algum arquivo de entrada (ou algum destes scripts) muda.
 const pasta = (d, ext) => fs.readdirSync(d).filter(f => f.endsWith(ext)).sort().map(f => `${d}/${f}`);
-const entradas = [...pasta('aulas', '.txt'), ...pasta('partidas', '.txt'), ...pasta('partidas/acervo', '.txt'), ...pasta('partidas', '.json'), ...pasta('dados/eco', '.tsv'), ...pasta('scripts', '.mjs'), 'src/hash.mjs', 'package-lock.json'];
+const entradas = [...pasta('aulas', '.txt'), ...pasta('partidas', '.txt'), ...pasta('partidas/acervo', '.txt'), ...pasta('partidas', '.json'), ...pasta('dados/eco', '.tsv'), ...pasta('taticas', '.json'), ...pasta('scripts', '.mjs'), 'src/hash.mjs', 'package-lock.json'];
 const marca = createHash('sha256'); for (const f of entradas) marca.update(f).update(fs.readFileSync(f));
 const guardado = `.cache/dados-${marca.digest('hex').slice(0, 16)}.json`;
 let dados;
@@ -64,7 +64,8 @@ function calcular() {
     for (let i = Math.min(n - 1, 40); i >= 2 && !p.au; i--) if (aulasEm.has(hs[i])) p.au = aulasEm.get(hs[i]);
   }
   const livro = [...pos].map(([h, n]) => `${h}|${n.n < 0 ? '' : n.n}|${[...n.m].sort((a, b) => b[1] - a[1]).map(([s, c]) => `${s}:${c}`).join(' ')}`).join('\n');
-  return { aulas, partidas, nomes, livro, linhas };
+  const taticas = JSON.parse(fs.readFileSync('taticas/taticas.json', 'utf8'));
+  return { aulas, partidas, nomes, livro, linhas, taticas };
 }
 
 const b64 = p => fs.readFileSync(p).toString('base64');
@@ -86,4 +87,4 @@ const html = `<!DOCTYPE html>
 <script>${seguro(js)}</script>
 <script>if ('serviceWorker' in navigator && location.protocol === 'https:' && location.hostname.endsWith('github.io')) navigator.serviceWorker.register('sw.js').catch(() => {});</script></body></html>`;
 fs.writeFileSync('laboratorio.html', html);
-console.log(`laboratorio.html: ${(html.length / 1e6).toFixed(1)} MB. ${aulas.length} aulas, ${partidas.length} partidas, ${linhas} linhas na base, ${nomes.length} nomes, ${dados.livro.split('\n').length} posições.`);
+console.log(`laboratorio.html: ${(html.length / 1e6).toFixed(1)} MB. ${aulas.length} aulas, ${partidas.length} partidas, ${dados.taticas.length} táticas, ${linhas} linhas na base, ${nomes.length} nomes, ${dados.livro.split('\n').length} posições.`);

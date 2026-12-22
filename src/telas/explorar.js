@@ -2,7 +2,9 @@ import { Chess } from 'chess.js';
 import { nomes, consultar, nomeAtual, aulasNaPosicao, partidasNaPosicao } from '../livro.js';
 import { Mesa, planilha, centrar } from './mesa.js';
 import { rota } from './catalogo.js';
-import { lance, texto, esc, limpo, lerPgn } from '../notacao.js';
+import { lance, texto, esc, limpo, lerPgn, caminhoFen, lerCaminhoFen } from '../notacao.js';
+import { anotacoes } from '../progresso.js';
+import { blocoNota, ligarNotas } from './anotacoes.js';
 import { copiar } from './ajustes.js';
 
 let indice, busca = '';
@@ -22,10 +24,14 @@ export function telaExplorar(el, ucis) {
   };
   const carregar = (sans, fen = inicial) => { h = [{ fen }]; i = 0; original = null; sans.every(jogar); desenhar(); };
   const ir = k => { i = { ini: 0, ant: Math.max(0, i - 1), prox: Math.min(h.length - 1, i + 1), fim: h.length - 1 }[k] ?? k; desenhar(); };
+  // O endereço da posição aberta: os lances desde o início ou, se ela foi colada, a própria posição.
+  const caminho = () => h[0].fen === inicial ? h.slice(1, i + 1).map(x => x.uci).join('-') : caminhoFen(h[i].fen);
+  const minhas = anotacoes();
   const mesa = new Mesa(el, { orient: 'w', navegar: ir, assistir: true, aoJogar: m => { jogar(m); desenhar(); } });
 
   mesa.roteiro.innerHTML = `<h2>Encontrar abertura</h2><input type="search" placeholder="Nome ou código, como B90" aria-label="Encontrar abertura" value="${esc(busca)}"><div class="achados"></div>
-    <details><summary>Colar partida ou posição</summary><textarea rows="4" aria-label="PGN ou FEN" placeholder="Cole um PGN ou FEN"></textarea><button class="bt" data-colar>Abrir no tabuleiro</button><p class="recado" role="status"></p></details>`;
+    <details><summary>Colar partida ou posição</summary><textarea rows="4" aria-label="PGN ou FEN" placeholder="Cole um PGN ou FEN"></textarea><button class="bt" data-colar>Abrir no tabuleiro</button><p class="recado" role="status"></p></details>
+    ${minhas.length ? `<details class="minhas-notas"><summary>Minhas anotações (${minhas.length})</summary>${minhas.map(x => `<a href="#/explorar${x.c ? `/${esc(x.c)}` : ''}">${esc(x.t.length > 90 ? `${x.t.slice(0, 90)}…` : x.t)}</a>`).join('')}</details>` : ''}`;
   const campo = mesa.roteiro.querySelector('input'), achados = mesa.roteiro.querySelector('.achados');
   function procurar() {
     busca = campo.value; const t = limpo(busca).split(/\s+/).filter(Boolean);
@@ -71,16 +77,16 @@ export function telaExplorar(el, ucis) {
       const j = new Chess(p.fen); j.move(x.san); const n = consultar(j.fen())?.nome;
       return `<button data-san="${x.san}"><b>${lance(x.san)}</b><span>${n && n !== nm ? esc(n[1]) : 'Segue na mesma variante'}</span><small>${x.n}</small><i style="width:${x.n / r.lances[0].n * 100}%"></i></button>`;
     }).join('');
-    mesa.painel.innerHTML = `<div class="nome" aria-live="polite"><p class="lance">${nm ? esc(nm[1]) : i ? 'Posição sem nome' : 'Posição inicial'}</p>${nm ? `<p class="fraco">${nm[0]}. Em inglês: ${esc(nm[2])}</p>` : ''}</div>
+    mesa.painel.innerHTML = `<div class="nome" aria-live="polite"><p class="lance">${nm ? esc(nm[1]) : i || h[0].fen !== inicial ? 'Posição sem nome' : 'Posição inicial'}</p>${nm ? `<p class="fraco">${nm[0]}. Em inglês: ${esc(nm[2])}</p>` : ''}</div>
       ${as.length ? `<div class="desvios"><h3>Há aula sobre esta posição</h3>${as.slice(0, 4).map(x => `<a href="${rota('aula', x.l)}/${x.i}">${texto(x.a.nome)}</a>`).join('')}</div>` : ''}
       <div><h3 class="sub">${cont ? 'Continuações conhecidas' : 'Fora do livro'}</h3>${cont ? `<p class="fraco">O número indica quantas variantes com nome passam pelo lance.</p><div class="continua">${cont}</div>`
         : '<p class="nota">Nenhuma variante com nome segue daqui. Continue jogando à vontade e ligue a Análise para ver o que o motor sugere.</p>'}</div>
       ${acervo(ps)}
       ${original ? '<p class="desviou">Você saiu da linha que estava aberta. <button class="link" data-original>Voltar a ela</button></p>' : ''}
       ${h.length > 1 ? planilha(h.slice(1).map(x => x.san), i) : ''}
-      <div class="acoes">${h[0].fen === inicial ? `<a class="bt" href="#/jogar/${h.slice(1, i + 1).map(x => x.uci).join('-') || 'inicio'}">Jogar daqui contra o computador</a>` : ''}${h.length > 1 ? '<button class="bt" data-copiar="pgn">Copiar PGN</button>' : ''}<button class="bt" data-copiar="fen">Copiar FEN</button>${h.length > 1 ? '<button class="bt" data-zerar>Recomeçar</button>' : ''}</div><p class="recado" role="status"></p>`;
+      <div class="acoes">${h[0].fen === inicial ? `<a class="bt" href="#/jogar/${h.slice(1, i + 1).map(x => x.uci).join('-') || 'inicio'}">Jogar daqui contra o computador</a>` : ''}${h.length > 1 ? '<button class="bt" data-copiar="pgn">Copiar PGN</button>' : ''}<button class="bt" data-copiar="fen">Copiar FEN</button>${h.length > 1 ? '<button class="bt" data-zerar>Recomeçar</button>' : ''}</div><p class="recado" role="status"></p>${blocoNota(p.fen)}`;
     centrar(mesa.painel);
-    if (h[0].fen === inicial) history.replaceState(null, '', `#/explorar${i ? `/${h.slice(1, i + 1).map(x => x.uci).join('-')}` : ''}`);
+    history.replaceState(null, '', `#/explorar${caminho() ? `/${caminho()}` : ''}`);
   }
   mesa.painel.onclick = e => {
     const b = e.target.closest('button'); if (!b) return;
@@ -96,7 +102,10 @@ export function telaExplorar(el, ucis) {
     if (b || mesa.tab.setas.length > base.length) mesa.tab.apontar([...base, ...seta]);
   });
   mesa.analise.onclick = e => { const b = e.target.closest('[data-uci]'); if (b) { jogar(deUci(b.dataset.uci)); desenhar(); } };
-  if (ucis) ucis.split('-').every(u => jogar(deUci(u)));
+  ligarNotas(mesa.painel, caminho);
+  const fen = lerCaminhoFen(ucis);
+  if (fen) { try { h = [{ fen: new Chess(fen).fen() }]; mesa.tab.virar(fen.split(' ')[1] === 'b' ? 'b' : 'w'); } catch { /* endereço inválido: abre na posição inicial */ } }
+  else if (ucis) ucis.split('-').every(u => jogar(deUci(u)));
   desenhar();
   return () => mesa.fechar();
 }

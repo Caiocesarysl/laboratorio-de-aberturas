@@ -5,6 +5,7 @@ import { Analista, cp, chance } from '../analista.js';
 import { miniatura } from '../tabuleiro.js';
 import { Mesa, planilha, centrar } from './mesa.js';
 import { rota, animarCartoes } from './catalogo.js';
+import { blocoNota, ligarNotas } from './anotacoes.js';
 import { lance, texto, numero, casas, rotas, esc, limpo } from '../notacao.js';
 import { idPartida, registro, concluir, vencida, marcarPartida, emDias } from '../progresso.js';
 
@@ -136,11 +137,12 @@ export function telaPartida(el, id, passo) {
       <div class="acoes">${prox ? `<button class="bt forte" data-i="${prox}">${p.comentada ? 'Próximo momento comentado' : 'Próximo momento crítico'}</button>` : ''}
         <a class="bt ${prox ? '' : 'forte'}" href="#/adivinhe/${p.id}">Adivinhe o lance</a>
         <a class="bt" href="#/explorar/${p.lances.slice(0, i).map(x => x.uci).join('-')}">Abrir no laboratório</a>
-        <a class="bt" href="#/jogar/${p.lances.slice(0, i).map(x => x.uci).join('-') || 'inicio'}/${p.lado}">Assumir daqui contra o computador</a></div>`;
+        <a class="bt" href="#/jogar/${p.lances.slice(0, i).map(x => x.uci).join('-') || 'inicio'}/${p.lado}">Assumir daqui contra o computador</a></div>${blocoNota(x.fen)}`;
     centrar(mesa.painel);
     history.replaceState(null, '', `#/partida/${p.id}/${i}`);
   }
   mesa.painel.onclick = e => { const b = e.target.closest('[data-i]'); if (b) ir(+b.dataset.i); };
+  ligarNotas(mesa.painel, () => p.lances.slice(0, i).map(x => x.uci).join('-'));
   desenhar();
   return () => mesa.fechar();
 }

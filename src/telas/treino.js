@@ -5,8 +5,11 @@ import { rota } from './catalogo.js';
 import { lance, texto, numero } from '../notacao.js';
 import { idLinha, concluir, prefs, salvarPref, emDias } from '../progresso.js';
 import { pendencias } from './catalogo.js';
+import { paraTreinar } from '../repertorio.js';
+import { suaNota } from './anotacoes.js';
 
-export function telaTreino(el, id, idx) {
+// modo 'repertorio': ao terminar, segue para a próxima linha do seu repertório.
+export function telaTreino(el, id, idx, modo) {
   const a = aulas.find(x => x.id === id), linha = a?.linhas[+idx]; if (!linha) { location.hash = '#/'; return; }
   const n = linha.lances.length, meu = k => (k % 2 === 0) === (linha.lado === 'w');
   const total = linha.lances.filter((_, k) => meu(k)).length;
@@ -25,7 +28,7 @@ export function telaTreino(el, id, idx) {
       <div class="fala" aria-live="polite"><p class="lance">${titulo}</p><p class="nota">${corpo}</p></div><div class="acoes">${acoes}</div>
       <label class="chave"><input type="checkbox" data-rapido ${prefs.rapido ? 'checked' : ''}> Avançar sozinho depois do lance certo</label></div>`;
   }
-  const explicado = k => `<b>${numero(k - 1)} ${lance(linha.lances[k - 1].san)}${linha.lances[k - 1].sinal || ''}</b> ${texto(nota(linha, k))}`;
+  const explicado = k => `<b>${numero(k - 1)} ${lance(linha.lances[k - 1].san)}${linha.lances[k - 1].sinal || ''}</b> ${texto(nota(linha, k))}${suaNota(linha.pos[k].fen)}`;
 
   function vez() {
     if (!vivo) return;
@@ -56,15 +59,17 @@ export function telaTreino(el, id, idx) {
         : 'Pense no plano da abertura e tente de novo. No próximo erro eu mostro o lance.', 'erro', DICA);
     }
     i++; por(); mesa.tab.livre = false;
-    if (prefs.rapido) { quadro(`${lance(l.san)}, certo`, texto(nota(linha, i)), 'certo'); timer = setTimeout(vez, 650); return; }
-    quadro(`${lance(l.san)}, certo`, texto(nota(linha, i)), 'certo', '<button class="bt forte" data-segue>Continuar</button>');
+    if (prefs.rapido) { quadro(`${lance(l.san)}, certo`, texto(nota(linha, i)) + suaNota(linha.pos[i].fen), 'certo'); timer = setTimeout(vez, 650); return; }
+    quadro(`${lance(l.san)}, certo`, texto(nota(linha, i)) + suaNota(linha.pos[i].fen), 'certo', '<button class="bt forte" data-segue>Continuar</button>');
     mesa.painel.querySelector('[data-segue]').focus({ preventScroll: true });
   }
   function fim() {
     const limpa = !falhas, dias = concluir(idLinha(a, linha), limpa), prox = a.linhas[+idx + 1];
+    const rep = modo === 'repertorio', fila = rep ? paraTreinar().filter(l => l !== linha) : [];
     const restam = pendencias().linhas.filter(l => l !== linha), rev = restam[0];
     por(); mesa.tab.livre = false; mesa.roteiro.innerHTML = roteiro(a, +idx, 'treino');
-    const seguir = rev ? `<a class="bt ${limpa ? 'forte' : ''}" href="${rota('treino', rev)}">Próxima revisão (${restam.length === 1 ? 'falta 1' : `faltam ${restam.length}`})</a>`
+    const seguir = rep ? `<a class="bt ${limpa ? 'forte' : ''}" href="${fila.length ? `${rota('treino', fila[0])}/repertorio` : '#/repertorio'}">${fila.length ? `Próxima do repertório (${fila.length === 1 ? 'falta 1' : `faltam ${fila.length}`})` : 'Repertório em dia'}</a>`
+      : rev ? `<a class="bt ${limpa ? 'forte' : ''}" href="${rota('treino', rev)}">Próxima revisão (${restam.length === 1 ? 'falta 1' : `faltam ${restam.length}`})</a>`
       : prox ? `<a class="bt ${limpa ? 'forte' : ''}" href="${rota('aula', prox)}">Estudar ${texto(prox.nome)}</a>` : `<a class="bt ${limpa ? 'forte' : ''}" href="#/">Escolher outra aula</a>`;
     quadro(limpa ? 'Linha completa, sem erros' : 'Linha completa',
       `${limpa ? '' : 'Você precisou de ajuda em alguns lances. '}Volte a ela ${emDias(dias)} para fixar na memória.${

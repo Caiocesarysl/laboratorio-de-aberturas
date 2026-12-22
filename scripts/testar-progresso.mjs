@@ -58,12 +58,28 @@ const simples = await p.gerarCodigo(); globalThis.CompressionStream = CS;
 assert.match(simples, /^LAB0:/); loja.clear(); p = await abrir('src/progresso.js'); await p.lerCodigo(simples);
 assert.equal(p.registro('x/1').etapa, 3);
 
+// Repertório e anotações: vão no código, e em cada item vale a escolha mais recente
+const espera = () => new Promise(ok => setTimeout(ok, 5));
+loja.clear(); p = await abrir('src/progresso.js');
+p.mudarRepertorio(['a/1', 'a/2'], true); p.anotar('h1', 'meu plano <b>', 'e2e4-e7e5'); p.anotar('h2', 'x', 'fen:8~8_w_-_-_0_1');
+assert.equal(p.noRepertorio('a/1'), true); assert.equal(p.anotacao('h1'), 'meu plano <b>');
+const comRep = await p.gerarCodigo(); await espera();
+p.mudarRepertorio('a/2', false); p.anotar('h1', '', ''); p = await abrir('src/progresso.js');
+assert.equal(p.noRepertorio('a/2'), false, 'a escolha continua depois de fechar o app'); assert.equal(p.anotacoes().length, 1);
+await p.lerCodigo(comRep);
+assert.equal(p.noRepertorio('a/2'), false, 'um código antigo não traz de volta a linha tirada depois'); assert.equal(p.anotacao('h1'), '', 'nem a anotação apagada depois');
+loja.clear(); p = await abrir('src/progresso.js'); const lido = await p.lerCodigo(comRep);
+assert.equal(lido.novos, 4); assert.equal(p.noRepertorio('a/2'), true); assert.equal(p.anotacoes().find(x => x.h === 'h1').c, 'e2e4-e7e5');
+const sujo = `LAB0:${Buffer.from(JSON.stringify({ notas: { h: { t: 'oi', q: 1, c: '"><img src=x>' } }, rep: { z: { s: 1 } } })).toString('base64')}`;
+await p.lerCodigo(sujo); assert.equal(p.anotacoes().find(x => x.h === 'h').c, '', 'endereço estranho não entra'); assert.equal(p.noRepertorio('z'), false);
+
 // Leitura de partidas e explicações
 const n = await abrir('src/notacao.js');
 const ingles = '1. e4 e5 2. Nf3 Nc6 3. Bb5 a6 4. Bxc6 dxc6 5. O-O Qd6 6. Re1 *', portugues = '[White "Dora"]\n\n1. e4 e5 2. Cf3 Cc6 {o cavalo Cf6 vem depois} 3. Bb5 a6 4. Bxc6 dxc6 5. O-O Dd6 6. Te1 *';
 assert.deepEqual(n.lerPgn(portugues).history(), n.lerPgn(ingles).history());
 assert.equal(n.lerPgn('1. e4 d5 2. exd5 c6 3. dxc6 Cf6 4. cxb7 Dc7 5. bxa8=D').history().at(-1), 'bxa8=Q');
 assert.throws(() => n.lerPgn('isto não é uma partida'));
+const posicao = '4k3/7R/r7/3KP3/8/8/8/8 b - - 0 1'; assert.equal(n.lerCaminhoFen(n.caminhoFen(posicao)), posicao); assert.equal(n.lerCaminhoFen('e2e4-e7e5'), null);
 assert.deepEqual(n.rotas('a viagem típica: b1-d2-f1-g3'), [['b1', 'd2'], ['d2', 'f1'], ['f1', 'g3']]);
 assert.deepEqual(n.rotas('a cadeia d4-e5'), []);
 assert.deepEqual(n.casas('O bispo mira f7 pela diagonal a2-g8'), ['f7']);
@@ -77,4 +93,35 @@ assert.equal(m.juntar(velho, novo), 1);
 assert.deepEqual(novo.partidas.map(g => g.id), ['4', '3', '2', '1']);
 assert.deepEqual(novo.partidas[1].rv, { a: 1 }); assert.deepEqual(novo.partidas[2].e, [[5]]);
 
-console.log('Revisão espaçada, código de progresso, Meu Jogo, PGN em português e rotas: tudo certo.');
+// O que jogam contra você: conta os lances dos adversários e junta a mesma posição alcançada em outra ordem
+const jogos = [['w', 'd4 Nf6 c4 e6 Nc3 Bb4', 'v'], ['w', 'd4 e6 c4 Nf6 Nc3 d5', 'd'], ['w', 'c4 e6 d4 Nf6 Nc3 Bb4', 'e'], ['b', 'd4 Nf6 c4 e6 Nf3', 'v'], ['w', 'e4 e5', 'v']].map(([cor, sans, res]) => ({ cor, sans, res }));
+const contra = m.lancesContra({ partidas: jogos }, 'd4 Nf6 c4 e6 Nc3'.split(' '), 'w');
+assert.deepEqual(contra.map(x => [x.san, x.n, x.placar.pct]), [['Bb4', 2, 75], ['d5', 1, 0]]);
+assert.deepEqual(m.lancesContra({ partidas: jogos }, ['d4'], 'b'), [], 'na sua vez não há lance do adversário');
+assert.deepEqual(m.lancesContra({ partidas: jogos }, 'd4 Nf6 c4 e6'.split(' '), 'b').map(x => x.san), ['Nf3']);
+
+// Finais: a tabela de rei e peão e o fim de cada exercício
+const { FINAIS, reiEPeao, resultado, esperado, fimDoFinal, lanceIncomodo } = await import('../src/finais.mjs'), { Chess } = await import('chess.js');
+for (const [fen, r] of [['4k3/8/4K3/4P3/8/8/8/8 w - - 0 1', 'w'], ['4k3/8/8/4K3/4P3/8/8/8 b - - 0 1', '='], ['3k4/8/3K4/3P4/8/8/8/8 b - - 0 1', 'w'], ['8/8/8/8/P4k2/8/8/7K b - - 0 1', '='], ['8/8/8/8/P4k2/8/8/7K w - - 0 1', 'w'],
+  ['8/8/8/4p3/4k3/8/8/4K3 b - - 0 1', 'b'], ['7k/8/8/8/8/8/p7/1K6 w - - 0 1', '='], ['8/8/8/2k5/P7/1K6/8/8 b - - 0 1', '=']]) assert.equal(reiEPeao(fen), r, fen);
+assert.equal(new Set(FINAIS.map(f => f.id)).size, FINAIS.length);
+for (const f of FINAIS) {
+  const j = new Chess(f.fen); assert.equal(j.turn(), f.lado, f.id); assert.equal(j.isGameOver(), false); assert.equal(fimDoFinal(f, j, 0), null);
+  const exato = reiEPeao(f.fen); if (exato) assert.equal(exato, esperado(f), f.id);
+  for (const k of ['nome', 'resumo', 'cuidado', 'nivel', 'grupo']) assert.ok(f[k], `${f.id}: ${k}`); assert.ok(f.passos.length >= 3 && (f.meta !== 'empate' || f.n));
+}
+assert.equal(resultado('7k/5Q2/8/8/8/8/8/K7 b - - 0 1', { tipo: 'cp', v: -900 }), '=', 'afogamento é empate');
+assert.equal(fimDoFinal(FINAIS[0], new Chess('7k/6Q1/6K1/8/8/8/8/8 b - - 0 1'), 7).ok, true);
+assert.equal(reiEPeao((() => { const j = new Chess('4k3/8/8/4K3/4P3/8/8/8 b - - 0 1'); j.move('Ke7'); const u = lanceIncomodo(j.fen()); j.move({ from: u.slice(0, 2), to: u.slice(2, 4) }); return j.fen(); })()), '=', 'o adversário também mantém o empate');
+
+// Táticas: posições e soluções legais, com você jogando depois do lance do adversário
+import fs from 'node:fs';
+const { lerAulas } = await import('./ler-aulas.mjs'), ids = new Set(lerAulas().aulas.map(a => a.id)), taticas = JSON.parse(fs.readFileSync('taticas/taticas.json', 'utf8'));
+assert.equal(new Set(taticas.map(t => t.id)).size, taticas.length, 'nenhum golpe repetido');
+for (const t of taticas) {
+  assert.ok(ids.has(t.a), t.id); const j = new Chess(t.f), us = t.s.split(' '); assert.equal(us.length % 2, 0, `${t.id}: a solução termina com o seu lance`);
+  us.forEach(u => j.move({ from: u.slice(0, 2), to: u.slice(2, 4), promotion: u[4] })); if (t.g.some(g => /^mateIn/.test(g))) assert.ok(j.isCheckmate(), `${t.id}: deveria ser mate`);
+}
+console.log(`${taticas.length} táticas em ${new Set(taticas.map(t => t.a)).size} aberturas e ${FINAIS.length} finais conferidos.`);
+
+console.log('Revisão espaçada, repertório, anotações, código de progresso, Meu Jogo, PGN em português e rotas: tudo certo.');

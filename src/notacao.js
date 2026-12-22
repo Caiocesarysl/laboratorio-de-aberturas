@@ -20,4 +20,7 @@ export function lerPgn(t) {
   let falha; for (const x of [t, paraIngles(t)]) { try { const j = new Chess(); j.loadPgn(x); if (j.history().length) return j; } catch (e) { falha = e; } }
   throw falha || new Error('vazio');
 }
+// Uma posição qualquer dentro de um endereço (#/explorar/fen:…), para as que não nascem dos lances desde o início.
+export const caminhoFen = fen => `fen:${fen.replaceAll('/', '~').replaceAll(' ', '_')}`;
+export const lerCaminhoFen = c => c?.startsWith('fen:') ? c.slice(4).replaceAll('~', '/').replaceAll('_', ' ') : null;
 export { esc };

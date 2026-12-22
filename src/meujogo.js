@@ -183,6 +183,21 @@ export function resumo(lista) {
   };
 }
 
+// ---------- O que jogam contra você ----------
+// Nesta posição, com você de `cor`, que lances os seus adversários já fizeram? A posição é reconhecida pelos lances de
+// cada lado, em qualquer ordem, o que junta as transposições sem precisar rejogar as partidas.
+const semSinal = s => s.replace(/[+#]/g, '');
+const lancesDe = (sans, k) => { const l = [[], []]; for (let i = 0; i < k; i++) l[i % 2].push(semSinal(sans[i])); return `${l[0].sort().join(' ')}|${l[1].sort().join(' ')}`; };
+export function lancesContra(dados, sans, cor, limite = 40) {
+  const k = sans.length; if (k >= limite || (k % 2 === 0) === (cor === 'w')) return [];
+  const alvo = lancesDe(sans, k), m = new Map();
+  for (const g of dados.partidas) {
+    if (g.cor !== cor) continue; const s = g.sans.split(' ', k + 1); if (s.length <= k || lancesDe(s, k) !== alvo) continue;
+    const l = semSinal(s[k]); m.set(l, [...(m.get(l) || []), g]);
+  }
+  return [...m].map(([san, jogos]) => ({ san, n: jogos.length, placar: placar(jogos) })).sort((a, b) => b.n - a.n);
+}
+
 // ---------- Erros com o Stockfish ----------
 // Um lance do usuário vira exercício quando a chance de vitória cai 10 pontos ou mais (15+ é erro grave),
 // a partir do 4º lance e desde que a posição antes do lance ainda não estivesse perdida.

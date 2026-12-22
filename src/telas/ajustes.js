@@ -22,7 +22,7 @@ export function abrirAjustes({ aoMudar }) {
       <label class="linha chave"><input type="checkbox" name="som" ${prefs.som !== false ? 'checked' : ''}> Som das jogadas</label>
       <label class="linha chave"><input type="checkbox" name="rapido" ${prefs.rapido ? 'checked' : ''}> No treino, avançar sozinho depois do lance certo</label></section>
     <section><h3>Progresso em outro aparelho</h3>
-      <p class="fraco">O progresso fica guardado em cada aparelho. Para levar daqui para outro, copie o código e cole lá. Os dois progressos são somados: nada é apagado.</p>
+      <p class="fraco">O progresso, o repertório e as anotações ficam guardados em cada aparelho. Para levar daqui para outro, copie o código e cole lá. Os dois lados são somados: nada do que você treinou se perde.</p>
       <div class="acoes"><button class="bt" data-gerar>Copiar meu código</button><button class="bt" data-colar aria-expanded="false">Colar um código</button></div>
       <textarea class="codigo" rows="4" spellcheck="false" aria-label="Código de progresso" hidden></textarea>
       <div class="acoes"><button class="bt forte" data-juntar hidden>Juntar ao progresso daqui</button></div><p class="recado" role="status"></p></section>

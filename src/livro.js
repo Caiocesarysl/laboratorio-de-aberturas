@@ -30,6 +30,9 @@ for (const a of aulas) {
     });
   }
 }
+// Táticas que nasceram das aberturas das aulas (taticas/taticas.json).
+export const taticas = dados.taticas || [];
+export const idTatica = t => `tatica/${t.id}`;
 export const aulasNaPosicao = fen => porPosicao.get(hashPos(fen)) || [];
 
 // Partidas históricas: posições, nome da abertura jogada e a aula mais próxima dela.

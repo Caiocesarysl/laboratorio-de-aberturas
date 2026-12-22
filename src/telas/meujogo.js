@@ -4,7 +4,7 @@ import { miniatura } from '../tabuleiro.js';
 import { lance, numero, esc } from '../notacao.js';
 import { carregar, guardar, guardarCabendo, juntar, placar, apagar, importar, atualizarAnalise, resumo, ucisCompletos, procurarErros, exercicios, fase, ANALISE, idRota, REVISAO } from '../meujogo.js';
 import { Analista } from '../analista.js';
-import { registro, vencida, dominada } from '../progresso.js';
+import { registro, vencida, dominada, salvarPref } from '../progresso.js';
 
 const SITE = { lichess: 'Lichess', chesscom: 'Chess.com' };
 const RITMOS = { bullet: 'Bullet', blitz: 'Blitz', rapida: 'Rápida', classica: 'Clássica', correspondencia: 'Por correspondência' };
@@ -21,7 +21,7 @@ export function telaMeuJogo(el) {
   let dados = carregar();
   if (dados && atualizarAnalise(dados)) guardar(dados);
   dados ? painel() : formulario();
-  return () => { lote.parar = true; };
+  return () => { lote.parar = true; el.onclick = null; };
 
   function formulario(erro = '', anterior = {}) {
     el.innerHTML = `<div class="catalogo meujogo"><header class="abre"><div><h1>Compare o que você estudou com o que você joga</h1>
@@ -77,6 +77,7 @@ export function telaMeuJogo(el) {
       catch (x) { aviso.textContent = x.name === 'TypeError' ? 'Sem conexão com o site agora. Os dados antigos continuam aqui.' : x.message; bt.disabled = false; }
     };
     el.onclick = e => {
+      const c = e.target.closest('[data-contra]'); if (c) { salvarPref('abre', 'adv'); location.hash = `#/jogar/inicio/${c.dataset.contra}`; return; }
       const a = e.target.closest('[data-analisar]'); if (a) return analisarLote(+a.dataset.analisar);
       if (e.target.closest('[data-parar]')) { lote.parar = true; lote.texto = 'Parando depois desta posição…'; return pintarErros(); }
       const b = e.target.closest('[data-jogo]'); if (!b) return;
@@ -194,7 +195,7 @@ function conteudo(lista, r) {
       <h3>${numero(x.k)} ${lance(x.san)} <small>em ${x.jogos.length} ${x.jogos.length === 1 ? 'partida' : 'partidas'}</small>${selo(x.placar)}</h3>
       <p>${x.k ? `Depois de <b>${sequencia(s, x.k)}</b>` : 'Na posição inicial'}, o adversário jogou <b>${lance(x.san)}</b>, um lance que as aulas não cobrem.</p>
       <p class="fraco">Seu resultado depois disso: ${pct(x.placar)} dos pontos (${vED(x.placar)}).</p>
-      <div class="acoes"><a class="bt" href="#/explorar/${x.jogos[0].d.u.split(' ').slice(0, x.k + 1).join('-')}">Descobrir a melhor resposta no laboratório</a></div>${jogos(x.jogos)}</div></article>`;
+      <div class="acoes"><a class="bt" href="#/explorar/${x.jogos[0].d.u.split(' ').slice(0, x.k + 1).join('-')}">Descobrir a melhor resposta no laboratório</a><a class="bt" href="#/jogar/${x.jogos[0].d.u.split(' ').slice(0, x.k + 1).join('-')}/${x.cor}">Jogar a partir daqui</a></div>${jogos(x.jogos)}</div></article>`;
   }).join('');
 
   const tabela = (titulo, v) => v.length ? `<section><h3>${titulo}</h3><table class="tabela"><thead><tr><th>Abertura</th><th>Partidas</th><th>Resultado</th><th>Pontos</th><th>Aula</th></tr></thead><tbody>
@@ -209,6 +210,7 @@ function conteudo(lista, r) {
       ${meus || '<p class="nota">Nas partidas importadas, você seguiu as aulas sempre que elas cobriam a posição.</p>'}</section>
     <section class="bloco"><h2>Onde os adversários tiram você da teoria</h2>
       <p class="fraco">Lances dos adversários que as aulas não cobrem. Preparar uma resposta para os mais frequentes rende pontos rápido.</p>
+      <div class="contra"><p>Treine contra eles: o computador abre com os lances que mais jogaram contra você, na mesma proporção das suas partidas.</p><div class="acoes">${r.brancas.n ? '<button class="bt" data-contra="w">Treinar de Brancas</button>' : ''}${r.negras.n ? '<button class="bt" data-contra="b">Treinar de Negras</button>' : ''}</div></div>
       ${adv || '<p class="nota">Nenhum adversário saiu das aulas antes de você nessas partidas.</p>'}</section>
     <section class="bloco"><h2>Suas aberturas</h2>${tabela('Com as Brancas', r.abB)}${tabela('Com as Negras', r.abN)}</section>
     <section class="bloco"><h2>Partidas recentes</h2><ul class="jogos">${lista.slice(0, 20).map(linhaJogo).join('')}</ul></section>`;

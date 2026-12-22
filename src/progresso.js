@@ -1,8 +1,8 @@
 const CHAVE = 'laboratorio-aberturas';
 let d; try { d = JSON.parse(localStorage.getItem(CHAVE)); } catch { /* armazenamento indisponível */ }
-d = { linhas: {}, prefs: {}, dias: {}, ...d };
+d = { linhas: {}, prefs: {}, dias: {}, rep: {}, notas: {}, ...d };
 export const prefs = { notacao: 'pt', motor: false, tema: 'verde', ...d.prefs };
-const gravar = () => { try { localStorage.setItem(CHAVE, JSON.stringify({ linhas: d.linhas, dias: d.dias, prefs })); } catch { /* segue sem gravar */ } };
+const gravar = () => { try { localStorage.setItem(CHAVE, JSON.stringify({ linhas: d.linhas, dias: d.dias, rep: d.rep, notas: d.notas, prefs })); } catch { /* segue sem gravar */ } };
 export const salvarPref = (k, v) => { prefs[k] = v; gravar(); };
 const INTERVALOS = [1, 3, 7, 16, 35]; // dias até a próxima revisão
 const DIA = 864e5, hoje = () => new Date().setHours(0, 0, 0, 0);
@@ -48,13 +48,28 @@ export function sequencia() {
   return n;
 }
 
+// ---------- Meu repertório ----------
+// As linhas que você escolheu jogar. Tirar uma linha fica registrado, para a escolha valer também no outro aparelho.
+export const noRepertorio = id => !!d.rep[id]?.s;
+export function mudarRepertorio(ids, on) {
+  const q = Date.now(); for (const id of [ids].flat()) if (noRepertorio(id) !== on) d.rep[id] = { s: on ? 1 : 0, q };
+  gravar();
+}
+
+// ---------- Anotações ----------
+// Um texto por posição (a chave é o identificador dela), com o caminho para abri-la de novo no laboratório.
+const MAX_NOTA = 2000;
+export const anotacao = h => d.notas[h]?.t || '';
+export function anotar(h, t, c) { if (t.trim() || d.notas[h]) d.notas[h] = { t: t.trim() ? t.slice(0, MAX_NOTA) : '', q: Date.now(), c }; gravar(); }
+export const anotacoes = () => Object.entries(d.notas).filter(([, x]) => x.t).map(([h, x]) => ({ h, ...x })).sort((a, b) => b.q - a.q);
+
 // ---------- Levar o progresso para outro aparelho ----------
 // O código é o progresso compactado em texto: dá para mandar por mensagem e colar no outro aparelho.
 const deBase64 = s => Uint8Array.from(atob(s), c => c.charCodeAt(0));
 const paraBase64 = b => { let s = ''; for (const x of b) s += String.fromCharCode(x); return btoa(s); };
 const passar = async (bytes, fluxo) => new Uint8Array(await new Response(new Blob([bytes]).stream().pipeThrough(fluxo)).arrayBuffer());
 export async function gerarCodigo() {
-  const bytes = new TextEncoder().encode(JSON.stringify({ linhas: d.linhas, dias: d.dias }));
+  const bytes = new TextEncoder().encode(JSON.stringify({ linhas: d.linhas, dias: d.dias, rep: d.rep, notas: d.notas }));
   try { return `LAB1:${paraBase64(await passar(bytes, new CompressionStream('deflate-raw')))}`; } catch { return `LAB0:${paraBase64(bytes)}`; } // navegador antigo: vai sem compactar
 }
 const recente = (a, b) => (a.ult || 0) - (b.ult || 0) || (a.prox || 0) - (b.prox || 0);
@@ -71,5 +86,11 @@ export async function lerCodigo(texto) {
     d.linhas[id] = { etapa: Math.max(0, Math.min(INTERVALOS.length, Math.floor(fica.etapa))), ...(Number.isFinite(fica.prox) && { prox: fica.prox }), ...(Number.isFinite(fica.ult) && { ult: fica.ult }), ...(melhor >= 0 && { melhor }) };
   }
   for (const [k, n] of Object.entries(x.dias || {})) if (/^\d{4}-\d\d-\d\d$/.test(k) && Number.isFinite(n)) d.dias[k] = Math.max(d.dias[k] || 0, n);
+  // Repertório e anotações: em cada linha ou posição vale a escolha mais recente.
+  for (const [id, r] of Object.entries(x.rep || {})) if (Number.isFinite(r?.q) && r.q > (d.rep[id]?.q || 0)) { if (noRepertorio(id) !== !!r.s) novos++; d.rep[id] = { s: r.s ? 1 : 0, q: r.q }; }
+  for (const [h, r] of Object.entries(x.notas || {})) {
+    if (typeof r?.t !== 'string' || !Number.isFinite(r.q) || r.q <= (d.notas[h]?.q || 0)) continue;
+    if (anotacao(h) !== r.t) novos++; d.notas[h] = { t: r.t.slice(0, MAX_NOTA), q: r.q, c: /^(fen:)?[\w~-]*$/.test(r.c || '') ? r.c || '' : '' };
+  }
   gravar(); return { novos, total: Object.keys(x.linhas || {}).length };
 }

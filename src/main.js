@@ -7,6 +7,9 @@ import { telaMeuJogo } from './telas/meujogo.js';
 import { telaExercicios } from './telas/exercicios.js';
 import { telaJogar } from './telas/jogar.js';
 import { telaRevisao } from './telas/revisao.js';
+import { telaRepertorio } from './telas/repertorio.js';
+import { telaTaticas } from './telas/taticas.js';
+import { telaFinais } from './telas/finais.js';
 import { abrirAjustes, aplicarTema } from './telas/ajustes.js';
 import { prefs, salvarPref } from './progresso.js';
 import { tocar } from './som.js';
@@ -41,7 +44,8 @@ function abrir(topo = true) {
   const [, r = '', ...p] = partes, secao = secaoDe(r, p);
   app.querySelectorAll('[data-r]').forEach(a => { if (a.dataset.r === secao) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current'); });
   sair = r === 'aula' ? telaAula(main, ...p) : r === 'treino' ? telaTreino(main, ...p) : r === 'explorar' ? telaExplorar(main, p[0])
-    : r === 'partidas' ? listaPartidas(main, p[0]) : r === 'partida' ? telaPartida(main, ...p) : r === 'adivinhe' ? telaAdivinhe(main, p[0], p[1], p[2]) : r === 'meu-jogo' ? telaMeuJogo(main) : r === 'exercicios' ? telaExercicios(main) : r === 'jogar' ? telaJogar(main, p[0], p[1]) : r === 'revisao' ? telaRevisao(main, p[0], p[1], p[2]) : catalogo(main);
+    : r === 'partidas' ? listaPartidas(main, p[0]) : r === 'partida' ? telaPartida(main, ...p) : r === 'adivinhe' ? telaAdivinhe(main, p[0], p[1], p[2]) : r === 'meu-jogo' ? telaMeuJogo(main) : r === 'exercicios' ? telaExercicios(main) : r === 'jogar' ? telaJogar(main, p[0], p[1]) : r === 'revisao' ? telaRevisao(main, p[0], p[1], p[2])
+      : r === 'repertorio' ? telaRepertorio(main) : r === 'taticas' ? telaTaticas(main, p[0]) : r === 'finais' ? telaFinais(main, p[0]) : catalogo(main);
   if (topo) scrollTo(0, 0);
 }
 const botaoSom = app.querySelector('#som');
