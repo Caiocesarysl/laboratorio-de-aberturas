@@ -7,35 +7,51 @@ import { telaMeuJogo } from './telas/meujogo.js';
 import { telaExercicios } from './telas/exercicios.js';
 import { telaJogar } from './telas/jogar.js';
 import { telaRevisao } from './telas/revisao.js';
+import { abrirAjustes, aplicarTema } from './telas/ajustes.js';
 import { prefs, salvarPref } from './progresso.js';
 import { tocar } from './som.js';
 
+// Menu: cada seção tem um desenho, usado na barra de baixo do celular.
+const SECOES = [
+  ['aula', '#/', 'Aulas', 'M12 6.500C10 5 7 4.500 3.500 4.500v13.500c3.500 0 6.500.500 8.500 2 2-1.500 5-2 8.500-2V4.500C17 4.500 14 5 12 6.500zM12 6.500V20'],
+  ['explorar', '#/explorar', 'Laboratório', 'M9.500 3.500h5M10.500 3.500v6L5 18.500c-.700 1.200 0 2 1.200 2h11.600c1.200 0 1.900-.800 1.200-2l-5.500-9v-6M7.800 14.500h8.400'],
+  ['jogar', '#/jogar', 'Jogar', 'M12 3.500a3.200 3.200 0 1 1 0 6.400 3.200 3.200 0 0 1 0-6.400zM8.500 9.900h7M10.300 9.900c0 3.200-.800 5-2.800 7.100h9c-2-2.100-2.800-3.900-2.800-7.100M6 20.500V17h12v3.500z'],
+  ['partidas', '#/partidas', 'Partidas', 'M4 8l4 4 4-7 4 7 4-4-1.500 9h-13zM5.500 20.500h13'],
+  ['meu-jogo', '#/meu-jogo', 'Meu Jogo', 'M4 4v16h16M7.500 15.500l4-4.500 3 2.500 5-6.500'],
+];
 const app = document.getElementById('app');
 app.innerHTML = `<header class="topo"><a class="marca" href="#/"><i class="p-wN"></i>Laboratório de Aberturas</a>
-  <nav><a href="#/" data-r="aula">Aulas</a><a href="#/explorar" data-r="explorar">Laboratório</a><a href="#/partidas" data-r="partidas">Estudo de Partidas</a><a href="#/meu-jogo" data-r="meu-jogo">Meu Jogo</a></nav>
-  <button id="som" class="som" aria-pressed="true" title="Ligar ou desligar o som das jogadas"></button><label>Notação <select id="notacao"><option value="pt">Cf3 (português)</option><option value="en">Nf3 (inglês)</option><option value="fig">♞f3 (figuras)</option></select></label></header><main></main>`;
+  <nav aria-label="Seções">${SECOES.map(([r, h, n, p]) => `<a href="${h}" data-r="${r}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="${p}"/></svg><span>${n}</span></a>`).join('')}</nav>
+  <div class="topo-acoes"><button id="som" class="icone"></button><button id="ajustes" class="icone" aria-label="Ajustes" title="Ajustes"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h9M19 7h1M4 17h1M11 17h9"/><circle cx="16" cy="7" r="2.600"/><circle cx="8" cy="17" r="2.600"/></svg></button></div></header><main></main>`;
 // No site, aberto num celular Android: oferece o app instalável.
 if (/Android/i.test(navigator.userAgent) && location.hostname.endsWith('github.io')) {
   const aviso = document.createElement('a'); aviso.className = 'baixar-app'; aviso.textContent = 'Baixar o app para Android';
   aviso.href = 'https://github.com/Caiocesarysl/laboratorio-de-aberturas/releases/download/android/laboratorio-de-aberturas.apk';
   app.prepend(aviso);
 }
-const main = app.querySelector('main'), sel = app.querySelector('#notacao');
+aplicarTema();
+const main = app.querySelector('main');
 let sair;
+const secaoDe = (r, p) => ['meu-jogo', 'exercicios'].includes(r) || r === 'revisao' && p[0] === 'meu' ? 'meu-jogo'
+  : r === 'jogar' || r === 'revisao' && p[0] === 'jogo' ? 'jogar' : r === 'explorar' ? 'explorar'
+    : ['partidas', 'partida', 'adivinhe', 'revisao'].includes(r) ? 'partidas' : 'aula';
 function abrir(topo = true) {
   sair?.(); main.innerHTML = '';
-  const [, r = '', ...p] = decodeURIComponent(location.hash).split('/');
-  const secao = ['meu-jogo', 'exercicios'].includes(r) || r === 'revisao' && p[0] === 'meu' ? 'meu-jogo' : r === 'revisao' ? 'partidas' : ['explorar', 'jogar'].includes(r) ? 'explorar' : ['partidas', 'partida', 'adivinhe'].includes(r) ? 'partidas' : 'aula';
-  app.querySelectorAll('[data-r]').forEach(a => a.toggleAttribute('aria-current', a.dataset.r === secao));
+  let partes; try { partes = decodeURIComponent(location.hash).split('/'); } catch { partes = []; }
+  const [, r = '', ...p] = partes, secao = secaoDe(r, p);
+  app.querySelectorAll('[data-r]').forEach(a => { if (a.dataset.r === secao) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current'); });
   sair = r === 'aula' ? telaAula(main, ...p) : r === 'treino' ? telaTreino(main, ...p) : r === 'explorar' ? telaExplorar(main, p[0])
     : r === 'partidas' ? listaPartidas(main, p[0]) : r === 'partida' ? telaPartida(main, ...p) : r === 'adivinhe' ? telaAdivinhe(main, p[0], p[1], p[2]) : r === 'meu-jogo' ? telaMeuJogo(main) : r === 'exercicios' ? telaExercicios(main) : r === 'jogar' ? telaJogar(main, p[0], p[1]) : r === 'revisao' ? telaRevisao(main, p[0], p[1], p[2]) : catalogo(main);
   if (topo) scrollTo(0, 0);
 }
 const botaoSom = app.querySelector('#som');
-const pintarSom = () => { const on = prefs.som !== false; botaoSom.setAttribute('aria-pressed', on); botaoSom.textContent = on ? 'Som ligado' : 'Som desligado'; };
+const pintarSom = () => {
+  const on = prefs.som !== false; botaoSom.setAttribute('aria-pressed', on);
+  botaoSom.setAttribute('aria-label', 'Som das jogadas'); botaoSom.title = on ? 'Som ligado' : 'Som desligado';
+  botaoSom.innerHTML = `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.500v5h3.500L12 18.500v-13L7.500 9.500z"/><path d="${on ? 'M15.500 9a4.200 4.200 0 0 1 0 6M18 6.500a7.800 7.800 0 0 1 0 11' : 'M16 9.500l5 5M21 9.500l-5 5'}"/></svg>`;
+};
 botaoSom.onclick = () => { salvarPref('som', prefs.som === false); pintarSom(); if (prefs.som) tocar('lance'); };
 pintarSom();
-sel.value = prefs.notacao;
-sel.onchange = () => { salvarPref('notacao', sel.value); abrir(false); };
+app.querySelector('#ajustes').onclick = () => abrirAjustes({ aoMudar: redesenhar => { pintarSom(); if (redesenhar) abrir(false); } });
 addEventListener('hashchange', () => abrir());
 abrir();

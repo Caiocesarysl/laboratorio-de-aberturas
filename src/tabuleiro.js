@@ -17,13 +17,24 @@ export function miniatura(fen, orient = 'w') {
   let h = ''; fen.split(' ')[0].split('/').forEach((f, y) => { let x = 0; for (const c of f) { if (+c) x += +c; else { const cor = c < 'a' ? 'w' : 'b', [X, Y] = orient === 'w' ? [x, y] : [7 - x, 7 - y]; h += `<i class="p-${cor}${c.toUpperCase()}" style="left:${X * 12.5}%;top:${Y * 12.5}%"></i>`; x++; } } });
   return `<div class="mini" aria-hidden="true">${h}</div>`;
 }
+// Miniatura que joga a abertura: enquanto o mouse está sobre o cartão, as peças andam da posição inicial até a da figura.
+export function animarMiniatura(mini, posicoes, orient) {
+  const palco = document.createElement('div'); palco.setAttribute('aria-hidden', 'true');
+  const tab = new Tabuleiro(palco, { orient }); palco.classList.add('na-mini'); palco.removeAttribute('role');
+  mini.append(palco);
+  let i = 0, timer;
+  const passo = () => { const p = posicoes[i]; tab.mostrar(p.fen, { de: p.de, para: p.para, silencioso: true }); palco.removeAttribute('aria-label'); i++; if (i < posicoes.length) timer = setTimeout(passo, i === 1 ? 260 : 420); };
+  passo();
+  return () => { clearTimeout(timer); palco.remove(); };
+}
 export class Tabuleiro {
   constructor(el, { orient = 'w', aoJogar = null } = {}) {
-    this.el = el; this.orient = orient; this.aoJogar = aoJogar; this.pecas = new Map(); this.sel = null; this.livre = !!aoJogar;
+    this.el = el; this.orient = orient; this.aoJogar = aoJogar; this.pecas = new Map(); this.sel = null; this.livre = !!aoJogar; this.meus = [];
     el.className = 'tabuleiro'; el.setAttribute('role', 'img');
-    el.innerHTML = '<div class="marcas"></div><div class="pecas"></div><svg class="setas" viewBox="0 0 8 8" aria-hidden="true"></svg><div class="coord" aria-hidden="true"></div>';
-    [this.mk, this.pc, this.sv, this.cd] = el.children;
-    el.addEventListener('pointerdown', e => this.pegar(e));
+    el.innerHTML = '<div class="marcas"></div><div class="coord" aria-hidden="true"></div><div class="pecas"></div><svg class="setas" viewBox="0 0 8 8" aria-hidden="true"></svg>';
+    [this.mk, this.cd, this.pc, this.sv] = el.children;
+    el.addEventListener('pointerdown', e => e.button === 2 ? this.desenhar(e) : this.pegar(e));
+    el.addEventListener('contextmenu', e => e.preventDefault());
     this.coordenadas();
   }
   xy(c) { const x = COL.indexOf(c[0]), y = 8 - c[1]; return this.orient === 'w' ? [x, y] : [7 - x, 7 - y]; }
@@ -35,6 +46,7 @@ export class Tabuleiro {
   por(e, c) { const [x, y] = this.xy(c); e.style.transform = `translate(${x * 100}%,${y * 100}%)`; }
   mostrar(fen, { de, para, setas = [], casas = [], silencioso = false } = {}) {
     if (!silencioso && this.fen && this.fen !== fen && de && para) tocar(somDoLance(this.pecas, fen, de, para));
+    if (this.fen !== fen) this.meus = [];
     this.fen = fen; this.ult = de ? [de, para] : []; this.setas = setas; this.destaque = casas; this.sel = null;
     const alvo = new Map(); fen.split(' ')[0].split('/').forEach((f, y) => { let x = 0; for (const c of f) { if (+c) x += +c; else { alvo.set(COL[x] + (8 - y), (c < 'a' ? 'w' : 'b') + c.toUpperCase()); x++; } } });
     const novo = new Map(), sobra = [];
@@ -49,25 +61,49 @@ export class Tabuleiro {
   }
   marcar(extra = []) {
     const q = (c, k) => { const [x, y] = this.xy(c); return `<i class="${k}" style="left:${x * 12.5}%;top:${y * 12.5}%"></i>`; };
-    let h = (this.ult || []).map(c => q(c, 'ult')).join('') + (this.destaque || []).map(c => q(c, 'cit')).join('') + extra.map(([c, k]) => q(c, k)).join('');
+    let h = (this.ult || []).map(c => q(c, 'ult')).join('') + extra.map(([c, k]) => q(c, k)).join('');
     if (this.sel) { h += q(this.sel, 'sel'); for (const m of this.legais(this.sel)) h += q(m.to, m.captured ? 'cap' : 'pt'); }
     this.mk.innerHTML = h;
-    this.sv.innerHTML = (this.setas || []).map(s => { const [a, b, k = ''] = s, [x1, y1] = this.xy(a).map(v => v + .5), [x2, y2] = this.xy(b).map(v => v + .5), d = Math.hypot(x2 - x1, y2 - y1), ux = (x2 - x1) / d, uy = (y2 - y1) / d, fx = x2 - ux * .36, fy = y2 - uy * .36;
-      return `<g class="${k}"><line x1="${x1 + ux * .3}" y1="${y1 + uy * .3}" x2="${fx}" y2="${fy}"/><polygon points="${x2 - ux * .04},${y2 - uy * .04} ${fx - uy * .25},${fy + ux * .25} ${fx + uy * .25},${fy - ux * .25}"/></g>`; }).join('');
+    const circulo = (c, k) => { const [x, y] = this.xy(c).map(v => v + .5); return `<circle class="${k}" cx="${x}" cy="${y}" r=".45"/>`; };
+    this.sv.innerHTML = (this.destaque || []).map(c => circulo(c, '')).join('')
+      + [...(this.setas || []), ...this.meus].map(s => { const [a, b, k = ''] = s; if (a === b) return circulo(a, k); const [x1, y1] = this.xy(a).map(v => v + .5), [x2, y2] = this.xy(b).map(v => v + .5), d = Math.hypot(x2 - x1, y2 - y1), ux = (x2 - x1) / d, uy = (y2 - y1) / d, fx = x2 - ux * .36, fy = y2 - uy * .36;
+        return `<g class="${k}"><line x1="${x1 + ux * .3}" y1="${y1 + uy * .3}" x2="${fx}" y2="${fy}"/><polygon points="${x2 - ux * .04},${y2 - uy * .04} ${fx - uy * .25},${fy + ux * .25} ${fx + uy * .25},${fy - ux * .25}"/></g>`; }).join('');
   }
   apontar(setas) { this.setas = setas; this.marcar(); }
+  // Marca casas (e setas) por um instante, sem mexer na posição: usado quando o texto cita uma casa.
+  citar(casas, setas) { this.destaque = casas; this.setas = setas; this.marcar(); }
   legais(c) { return new Chess(this.fen).moves({ square: c, verbose: true }); }
   errar(c) { tocar('erro'); this.marcar([[c, 'erro']]); setTimeout(() => this.marcar(), 700); }
+  // Botão direito: arrastar desenha uma seta sua, clicar marca a casa; repetir apaga. Mudar de posição limpa tudo.
+  desenhar(e) {
+    const a = this.casaEm(e); if (!a) return; e.preventDefault();
+    const soltar = ev => {
+      removeEventListener('pointerup', soltar); removeEventListener('pointercancel', soltar);
+      const b = ev.type === 'pointerup' && this.casaEm(ev); if (!b) return;
+      const k = this.meus.findIndex(s => s[0] === a && s[1] === b);
+      if (k >= 0) this.meus.splice(k, 1); else this.meus.push([a, b, 'meu']);
+      this.marcar();
+    };
+    addEventListener('pointerup', soltar); addEventListener('pointercancel', soltar);
+  }
   pegar(e) {
-    if (!this.livre || !this.aoJogar || e.button || this.el.querySelector('.promo')) return;
+    if (e.button) return;
+    if (this.meus.length) { this.meus = []; this.marcar(); }
+    if (!this.livre || !this.aoJogar || this.el.querySelector('.promo')) return;
     const c = this.casaEm(e); if (!c) return;
     if (this.sel && this.sel !== c && this.legais(this.sel).some(m => m.to === c)) { e.preventDefault(); return this.tentar(this.sel, c); }
     const p = this.pecas.get(c); if (!p || p.dataset.p[0] !== this.fen.split(' ')[1]) { this.sel = null; return this.marcar(); }
     e.preventDefault(); const jaSel = this.sel === c; this.sel = c; this.marcar();
+    const destinos = new Set(this.legais(c).map(m => m.to)), sobre = document.createElement('i'); sobre.className = 'sobre'; sobre.hidden = true; this.mk.append(sobre);
     const r = this.el.getBoundingClientRect(), t = r.width / 8; let moveu = false;
-    const mover = ev => { if (!moveu && Math.hypot(ev.clientX - e.clientX, ev.clientY - e.clientY) < 5) return; moveu = true; p.classList.add('arrasta'); p.style.transform = `translate(${ev.clientX - r.left - t / 2}px,${ev.clientY - r.top - t / 2}px)`; };
+    const mover = ev => {
+      if (!moveu && Math.hypot(ev.clientX - e.clientX, ev.clientY - e.clientY) < 5) return;
+      moveu = true; p.classList.add('arrasta'); p.style.transform = `translate(${ev.clientX - r.left - t / 2}px,${ev.clientY - r.top - t / 2}px)`;
+      const d = this.casaEm(ev); sobre.hidden = !d || !destinos.has(d);
+      if (!sobre.hidden) { const [x, y] = this.xy(d); sobre.style.left = `${x * 12.5}%`; sobre.style.top = `${y * 12.5}%`; }
+    };
     const soltar = ev => {
-      removeEventListener('pointermove', mover); removeEventListener('pointerup', soltar); removeEventListener('pointercancel', soltar);
+      removeEventListener('pointermove', mover); removeEventListener('pointerup', soltar); removeEventListener('pointercancel', soltar); sobre.remove();
       if (!moveu) { if (jaSel) { this.sel = null; this.marcar(); } return; }
       const d = ev.type === 'pointerup' && this.casaEm(ev); this.por(p, c);
       if (d && d !== c && this.legais(c).some(m => m.to === d)) this.tentar(c, d);

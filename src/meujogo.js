@@ -14,7 +14,7 @@ const VERSAO = `2.${aulas.length}.${aulas.reduce((n, a) => n + a.linhas.reduce((
 // Árvore das aulas: posição -> lance -> onde ele aparece numa linha (para abrir a aula naquele ponto).
 const arvore = new Map();
 for (const a of aulas) for (const l of a.linhas) l.lances.forEach((x, i) => {
-  const h = l.pos[i].h; if (!arvore.has(h)) arvore.set(h, new Map());
+  const h = l.h[i]; if (!arvore.has(h)) arvore.set(h, new Map());
   const no = arvore.get(h); if (!no.has(x.san)) no.set(x.san, { l, i });
 });
 
@@ -90,6 +90,21 @@ export async function importar(site, usuario, max, aviso = () => {}) {
   if (!partidas.length) throw new Error('Nenhuma partida de xadrez normal encontrada para esse usuário.');
   partidas.sort((a, b) => b.data - a.data);
   return { site, usuario, quando: Date.now(), max, versao: VERSAO, partidas: partidas.map(g => ({ ...g, d: analisar(g) })) };
+}
+
+// Junta uma importação nova com as partidas que já estavam aqui: as antigas continuam (com os exercícios delas) e a
+// análise e a revisão já feitas não se perdem. Devolve quantas partidas são novas.
+const LIMITE_GUARDADAS = 2000;
+export function juntar(velho, novo) {
+  const antes = new Map(velho.partidas.map(g => [g.id, g])); let novas = 0;
+  for (const g of novo.partidas) { const v = antes.get(g.id); if (!v) { novas++; continue; } if (v.e) g.e = v.e; if (v.rv) g.rv = v.rv; antes.delete(g.id); }
+  novo.partidas = [...novo.partidas, ...antes.values()].sort((a, b) => b.data - a.data).slice(0, LIMITE_GUARDADAS);
+  return novas;
+}
+// Guarda; se não couber no navegador, solta as partidas mais antigas até caber (sem passar do tamanho da importação).
+export function guardarCabendo(d) {
+  while (!guardar(d)) { if (d.partidas.length <= (d.max || 200)) return false; d.partidas = d.partidas.slice(0, Math.max(d.max || 200, d.partidas.length - 100)); }
+  return true;
 }
 
 // Refaz a análise guardada se as aulas mudaram desde a importação.

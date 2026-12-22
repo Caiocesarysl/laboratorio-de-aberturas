@@ -2,7 +2,7 @@
 import { aulas } from '../livro.js';
 import { miniatura } from '../tabuleiro.js';
 import { lance, numero, esc } from '../notacao.js';
-import { carregar, guardar, apagar, importar, atualizarAnalise, resumo, ucisCompletos, procurarErros, exercicios, fase, ANALISE, idRota, REVISAO } from '../meujogo.js';
+import { carregar, guardar, guardarCabendo, juntar, placar, apagar, importar, atualizarAnalise, resumo, ucisCompletos, procurarErros, exercicios, fase, ANALISE, idRota, REVISAO } from '../meujogo.js';
 import { Analista } from '../analista.js';
 import { registro, vencida, dominada } from '../progresso.js';
 
@@ -60,7 +60,7 @@ export function telaMeuJogo(el) {
       <form class="filtros"><select name="ritmo" aria-label="Ritmo"><option value="">Todos os ritmos</option>${ritmos.map(x => `<option value="${x}">${RITMOS[x]}</option>`).join('')}</select>
         <select name="cor" aria-label="Cor"><option value="">Brancas e Negras</option><option value="w">Só de Brancas</option><option value="b">Só de Negras</option></select></form>
       <p class="recado" role="status"></p><div class="secao-erros"></div>
-      ${lista.length ? conteudo(lista, r) : '<p class="vazio">Nenhuma partida com esses filtros.</p>'}</div>`;
+      ${lista.length ? evolucao(lista) + conteudo(lista, r) : '<p class="vazio">Nenhuma partida com esses filtros.</p>'}</div>`;
     const f = el.querySelector('form'); f.ritmo.value = filtro.ritmo; f.cor.value = filtro.cor;
     f.oninput = () => { filtro.ritmo = f.ritmo.value; filtro.cor = f.cor.value; painel(); };
     el.querySelector('[data-trocar]').onclick = () => formulario('', { site: dados.site });
@@ -68,8 +68,12 @@ export function telaMeuJogo(el) {
     el.querySelector('[data-atualizar]').onclick = async e => {
       const bt = e.target, aviso = el.querySelector('.recado'); bt.disabled = true; aviso.textContent = 'Buscando partidas novas…';
       lote.parar = true;
-      const velhas = new Map(dados.partidas.map(g => [g.id, g.e]));
-      try { dados = await importar(dados.site, dados.usuario, dados.max || 200, n => { aviso.textContent = `Buscando partidas novas… ${n} lidas`; }); dados.partidas.forEach(g => { if (velhas.get(g.id)) g.e = velhas.get(g.id); }); guardar(dados); painel(); }
+      try {
+        const novo = await importar(dados.site, dados.usuario, dados.max || 200, n => { aviso.textContent = `Buscando partidas novas… ${n} lidas`; });
+        const novas = juntar(dados, novo); dados = novo;
+        const coube = guardarCabendo(dados); painel();
+        el.querySelector('.recado').textContent = !coube ? 'As partidas foram lidas, mas não couberam no armazenamento deste navegador.' : novas ? `${novas} ${novas === 1 ? 'partida nova' : 'partidas novas'}.` : 'Nenhuma partida nova desde a última vez.';
+      }
       catch (x) { aviso.textContent = x.name === 'TypeError' ? 'Sem conexão com o site agora. Os dados antigos continuam aqui.' : x.message; bt.disabled = false; }
     };
     el.onclick = e => {
@@ -78,6 +82,7 @@ export function telaMeuJogo(el) {
       const b = e.target.closest('[data-jogo]'); if (!b) return;
       const g = dados.partidas.find(x => x.id === b.dataset.jogo); if (g) location.hash = `#/explorar/${ucisCompletos(g).join('-')}`;
     };
+    ligarGrafico(el.querySelector('.grafico'), lista);
     pintarErros();
   }
 
@@ -93,8 +98,8 @@ export function telaMeuJogo(el) {
     alvo.innerHTML = `<section class="bloco"><h2>Seus erros viram exercícios</h2>
       <p class="fraco">O Stockfish revisa suas partidas, das mais recentes para as mais antigas, e marca os lances em que sua chance de vitória caiu 10 pontos ou mais. Cada um vira um exercício: você volta à posição e procura o lance certo. Ele retorna para revisão em 1, 3, 7, 16 e 35 dias.</p>
       <div class="numeros"><div class="numero"><b>${feitas}</b><span>de ${total} partidas analisadas</span><small>Cerca de um segundo por partida</small></div>
-        <div class="numero"><b>${ex.length}</b><span>${ex.length === 1 ? 'exercício' : 'exercícios'}</span><small>${graves} de erros graves</small></div>
-        <div class="numero"><b>${hoje}</b><span>para fazer hoje</span><small>${ex.filter(x => dominada(x.id)).length} já dominados</small></div>
+        <div class="numero"><b>${ex.length}</b><span>${ex.length === 1 ? 'exercício' : 'exercícios'}</span><small>${graves} ${graves === 1 ? 'de erro grave' : 'de erros graves'}</small></div>
+        <div class="numero"><b>${hoje}</b><span>para fazer hoje</span><small>${(k => `${k} já ${k === 1 ? 'dominado' : 'dominados'}`)(ex.filter(x => dominada(x.id)).length)}</small></div>
         ${pior ? `<div class="numero"><b>${pior[0]}</b><span>é onde você mais erra</span><small>${pior[1]} de ${ex.length} erros</small></div>` : ''}</div>
       <p class="progresso-analise" role="status">${esc(lote.texto)}</p>
       <div class="acoes">${hoje ? `<a class="bt forte" href="#/exercicios">Resolver ${hoje} ${hoje === 1 ? 'exercício' : 'exercícios'}</a>` : ''}${botoes}</div></section>`;
@@ -120,10 +125,52 @@ export function telaMeuJogo(el) {
   }
 }
 
+// ---------- Evolução do rating ----------
+// Uma linha só, do ritmo escolhido no filtro ou do mais jogado, porque cada ritmo tem o seu rating.
+function serieRating(lista) {
+  const por = new Map(); for (const g of lista) if (Number.isFinite(g.elo)) por.set(g.ritmo, [...(por.get(g.ritmo) || []), g]);
+  const [ritmo, v] = [...por].sort((a, b) => b[1].length - a[1].length)[0] || [];
+  if (!v || v.length < 5) return null;
+  const jogos = [...v].sort((a, b) => a.data - b.data), elos = jogos.map(g => g.elo), min = Math.min(...elos), max = Math.max(...elos);
+  const passo = [10, 20, 25, 50, 100, 200, 250, 500, 1000].find(p => (max - min) / p <= 3.2) || 1000;
+  const y0 = Math.floor((min - passo * .15) / passo) * passo, y1 = Math.max(y0 + passo, Math.ceil((max + passo * .15) / passo) * passo);
+  const t0 = jogos[0].data, t1 = Math.max(jogos.at(-1).data, t0 + 1);
+  return { ritmo, jogos, min, max, y0, y1, passo, x: g => (g.data - t0) / (t1 - t0) * 100, y: e => (1 - (e - y0) / (y1 - y0)) * 100 };
+}
+function evolucao(lista) {
+  const s = serieRating(lista); if (!s) return '';
+  const { jogos } = s, a = jogos[0], z = jogos.at(-1), dif = z.elo - a.elo, dia = t => new Date(t).toLocaleDateString('pt-BR');
+  const ticks = []; for (let v = s.y0; v <= s.y1; v += s.passo) ticks.push(v);
+  const meses = new Map(); for (const g of [...jogos].reverse()) { const k = new Date(g.data).toLocaleDateString('pt-BR', { month: 'long', year: 'numeric' }); meses.set(k, [...(meses.get(k) || []), g]); }
+  return `<section class="bloco evolucao"><h2>Seu rating em partidas ${{ bullet: 'bullet', blitz: 'blitz', rapida: 'rápidas', classica: 'clássicas', correspondencia: 'por correspondência' }[s.ritmo] || esc(s.ritmo)}</h2>
+    <p class="fraco">De ${a.elo} em ${dia(a.data)} para ${z.elo} em ${dia(z.data)}${dif ? `: ${Math.abs(dif)} pontos ${dif > 0 ? 'a mais' : 'a menos'}` : ''}. O ponto mais alto foi ${s.max}.</p>
+    <div class="grafico" tabindex="0" role="img" aria-label="Linha do seu rating, de ${a.elo} a ${z.elo}. Use as setas para ler partida por partida.">
+      ${ticks.map(v => `<span class="marca-y" style="top:${s.y(v)}%">${v}</span>`).join('')}
+      <div class="area"><svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">${ticks.map(v => `<line class="grade-y" x1="0" x2="100" y1="${s.y(v)}" y2="${s.y(v)}"/>`).join('')}
+        <polyline points="${jogos.map(g => `${s.x(g).toFixed(2)},${s.y(g.elo).toFixed(2)}`).join(' ')}"/></svg>
+        <i class="mira" hidden></i><i class="ponto" style="left:100%;top:${s.y(z.elo)}%"></i><div class="balao" hidden><b></b><span></span></div></div></div>
+    <details><summary>Ver mês a mês</summary><table class="tabela"><thead><tr><th>Mês</th><th>Partidas</th><th>Resultado</th><th>Pontos</th><th>Rating no fim</th></tr></thead><tbody>${[...meses].map(([m, v]) => { const p = placar(v); return `<tr><td>${m}</td><td>${p.n}</td><td>${vED(p)}</td><td>${pct(p)}</td><td>${v[0].elo}</td></tr>`; }).join('')}</tbody></table></details></section>`;
+}
+// Mouse, dedo ou setas do teclado: a mira pula para a partida mais próxima e o balão mostra os números.
+function ligarGrafico(g, lista) {
+  const s = g && serieRating(lista); if (!s) return;
+  const area = g.querySelector('.area'), mira = g.querySelector('.mira'), ponto = g.querySelector('.ponto'), balao = g.querySelector('.balao'), n = s.jogos.length; let k = n - 1;
+  const mostrar = i => {
+    k = Math.min(n - 1, Math.max(0, i)); const j = s.jogos[k], x = s.x(j), y = s.y(j.elo);
+    mira.hidden = balao.hidden = false; mira.style.left = ponto.style.left = `${x}%`; ponto.style.top = `${y}%`;
+    balao.firstChild.textContent = j.elo; balao.lastChild.textContent = `${new Date(j.data).toLocaleDateString('pt-BR')}, ${{ v: 'vitória', e: 'empate', d: 'derrota' }[j.res]} contra ${j.adv}`;
+    balao.style.left = `${x}%`; balao.style.transform = `translateX(-${x}%)`; balao.classList.toggle('embaixo', y < 45);
+  };
+  const largar = () => { mira.hidden = balao.hidden = true; k = n - 1; ponto.style.left = '100%'; ponto.style.top = `${s.y(s.jogos[k].elo)}%`; };
+  area.addEventListener('pointermove', e => { const r = area.getBoundingClientRect(), x = (e.clientX - r.left) / r.width * 100; let m = 0; s.jogos.forEach((j, i) => { if (Math.abs(s.x(j) - x) < Math.abs(s.x(s.jogos[m]) - x)) m = i; }); mostrar(m); });
+  area.addEventListener('pointerleave', largar); g.addEventListener('blur', largar); g.addEventListener('focus', () => { if (g.matches(':focus-visible')) mostrar(k); });
+  g.addEventListener('keydown', e => { const d = { ArrowLeft: -1, ArrowRight: 1 }[e.key]; if (d) { e.preventDefault(); mostrar(k + d); } });
+}
+
 function conteudo(lista, r) {
   const sans = g => g.sans.split(' ');
   const cartaoPlacar = (titulo, p) => `<div class="numero"><b>${p.n ? pct(p) : '–'}</b><span>${titulo}</span><small>${p.n} partidas, ${vED(p)}</small></div>`;
-  const jogos = v => `<details><summary>Ver as ${v.length} partidas</summary><ul class="jogos">${v.slice(0, 30).map(linhaJogo).join('')}</ul></details>`;
+  const jogos = v => `<details><summary>${v.length === 1 ? 'Ver a partida' : `Ver as ${v.length} partidas`}</summary><ul class="jogos">${v.slice(0, 30).map(linhaJogo).join('')}</ul></details>`;
 
   // Selo: só com 3+ partidas o resultado diz alguma coisa.
   const selo = p => p.n < 3 ? '' : p.pct < 45 ? ' <span class="selo alerta">Merece revisão</span>' : p.pct >= 65 ? ' <span class="selo bom">Está funcionando</span>' : '';
@@ -137,8 +184,8 @@ function conteudo(lista, r) {
       <h3>${numero(x.k)} ${lance(x.san)} <small>em ${x.jogos.length} ${x.jogos.length === 1 ? 'partida' : 'partidas'}</small>${selo(x.placar)}</h3>
       <p>${x.k ? `Depois de <b>${sequencia(s, x.k)}</b>` : 'Na posição inicial'}, você jogou <b>${lance(x.san)}</b>. ${ensina}</p>
       <p class="fraco">Seu resultado nessas partidas: ${pct(x.placar)} dos pontos (${vED(x.placar)}).</p>
-      <div class="acoes">${um ? `<a class="bt forte" href="${linkAula(ref)}">Ver na aula</a><a class="bt" href="#/treino/${ref.a}/${ref.l}">Treinar a linha</a>` : ''}
-        <a class="bt${um ? '' : ' forte'}" href="#/explorar/${x.jogos[0].d.u.split(' ').slice(0, x.k + 1).join('-')}">Analisar seu lance no laboratório</a></div>${jogos(x.jogos)}</div></article>`;
+      <div class="acoes">${um ? `<a class="bt" href="${linkAula(ref)}">Ver na aula</a><a class="bt" href="#/treino/${ref.a}/${ref.l}">Treinar a linha</a>` : ''}
+        <a class="bt" href="#/explorar/${x.jogos[0].d.u.split(' ').slice(0, x.k + 1).join('-')}">Analisar seu lance no laboratório</a></div>${jogos(x.jogos)}</div></article>`;
   }).join('');
 
   const adv = r.adv.slice(0, 6).map(x => {
@@ -147,7 +194,7 @@ function conteudo(lista, r) {
       <h3>${numero(x.k)} ${lance(x.san)} <small>em ${x.jogos.length} ${x.jogos.length === 1 ? 'partida' : 'partidas'}</small>${selo(x.placar)}</h3>
       <p>${x.k ? `Depois de <b>${sequencia(s, x.k)}</b>` : 'Na posição inicial'}, o adversário jogou <b>${lance(x.san)}</b>, um lance que as aulas não cobrem.</p>
       <p class="fraco">Seu resultado depois disso: ${pct(x.placar)} dos pontos (${vED(x.placar)}).</p>
-      <div class="acoes"><a class="bt forte" href="#/explorar/${x.jogos[0].d.u.split(' ').slice(0, x.k + 1).join('-')}">Descobrir a melhor resposta no laboratório</a></div>${jogos(x.jogos)}</div></article>`;
+      <div class="acoes"><a class="bt" href="#/explorar/${x.jogos[0].d.u.split(' ').slice(0, x.k + 1).join('-')}">Descobrir a melhor resposta no laboratório</a></div>${jogos(x.jogos)}</div></article>`;
   }).join('');
 
   const tabela = (titulo, v) => v.length ? `<section><h3>${titulo}</h3><table class="tabela"><thead><tr><th>Abertura</th><th>Partidas</th><th>Resultado</th><th>Pontos</th><th>Aula</th></tr></thead><tbody>

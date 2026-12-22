@@ -4,7 +4,7 @@
   "description": "Laboratório de aberturas de xadrez offline: aulas, treino com revisão espaçada e análise com Stockfish",
   "main": "index.js",
   "scripts": {
-    "test": "node scripts/testar-aulas.mjs",
+    "test": "node scripts/testar-aulas.mjs && node scripts/testar-progresso.mjs",
     "build": "node scripts/construir.mjs"
   },
   "keywords": [],

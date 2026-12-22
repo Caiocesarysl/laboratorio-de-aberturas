@@ -6,7 +6,7 @@ import { lance, numero, esc } from '../notacao.js';
 import { pvSan } from '../motor.js';
 import { Analista, cp, chance } from '../analista.js';
 import { carregar, exercicios, fase, ucisCompletos } from '../meujogo.js';
-import { registro, concluir, vencida, dominada } from '../progresso.js';
+import { registro, concluir, vencida, dominada, emDias } from '../progresso.js';
 
 const RITMOS = { bullet: 'bullet', blitz: 'blitz', rapida: 'rápida', classica: 'clássica', correspondencia: 'por correspondência' };
 const san = (fen, uci) => { try { return new Chess(fen).move({ from: uci.slice(0, 2), to: uci.slice(2, 4), promotion: uci[4] }).san; } catch { return uci; } };
@@ -24,14 +24,16 @@ export function telaExercicios(el) {
   const mesa = new Mesa(el, { orient: fila[0]?.g.cor || 'w', motor: false, aoJogar: jogar });
   const roteiro = () => {
     mesa.roteiro.innerHTML = `<a class="volta" href="#/meu-jogo">Meu jogo</a><h2>Seus erros viram exercícios</h2>
-      <p class="ficha">${todos.length} exercícios no total<br><small>${hoje.length} para revisar hoje, ${novos.length} novos, ${todos.filter(x => dominada(x.id)).length} dominados</small></p>
+      <p class="ficha">${todos.length} ${todos.length === 1 ? 'exercício' : 'exercícios'} no total<br><small>${hoje.length} para revisar hoje, ${novos.length} ${novos.length === 1 ? 'novo' : 'novos'}, ${(k => `${k} ${k === 1 ? 'dominado' : 'dominados'}`)(todos.filter(x => dominada(x.id)).length)}</small></p>
       ${fila.length ? `<progress max="${fila.length}" value="${n}" aria-label="Exercícios feitos"></progress><p class="placar">${acertos} de ${n} resolvidos de primeira</p>` : ''}`;
   };
   function quadro(titulo, corpo, classe = '', acoes = '') {
     mesa.painel.innerHTML = `<div class="treino ${classe}"><p class="rotulo">Exercício ${Math.min(n + 1, fila.length)} de ${fila.length}${e ? ` · ${e.grave ? 'erro grave' : 'erro'} no ${fase(e.k)}` : ''}</p>
       <div class="fala" aria-live="polite"><p class="lance">${titulo}</p><p class="nota">${corpo}</p></div><div class="acoes">${acoes}</div></div>`;
   }
-  const DICA = '<button class="bt" data-resposta>Mostrar a resposta</button>';
+  // A ajuda vem em dois passos: primeiro a peça, depois o lance. Nos dois casos o exercício volta amanhã.
+  const RESPOSTA = '<button class="bt" data-resposta>Mostrar a resposta</button>';
+  const DICA = `<button class="bt" data-peca>Dica: qual peça</button>${RESPOSTA}`;
 
   function abrir() {
     roteiro();
@@ -61,6 +63,10 @@ export function telaExercicios(el) {
     quadro('Ainda não', `${lance(san(e.fen, uci))} não basta.${resposta} Tente de novo.`, 'erro', DICA);
   }
 
+  function peca() {
+    viu = true; mesa.tab.citar([e.melhor.slice(0, 2)], []);
+    quadro('Mexa esta peça', 'Qual é o melhor lance com ela? Procure xeques, capturas e ameaças.', 'dica', RESPOSTA);
+  }
   function mostrar(antes = '') {
     viu = true; mesa.tab.livre = true; mesa.mostrar(e.fen, {});
     mesa.tab.apontar([[e.melhor.slice(0, 2), e.melhor.slice(2, 4)]]);
@@ -76,7 +82,7 @@ export function telaExercicios(el) {
     const refut = e.refut ? ` Na partida, ${lance(e.jogado)} permitia <b>${lance(san(apos(e.fen, e.uci), e.refut))}</b>.` : '';
     const ucis = ucisCompletos(e.g).slice(0, e.k);
     quadro(`${lance(mv.san)}, ${primeira ? 'acertou de primeira' : 'isso mesmo'}`,
-      `${outro ? `Seu lance também mantém a posição. O motor prefere <b>${lance(melhor)}</b>. ` : ''}Linha do motor: ${linha.map((s, i) => `${(e.k + i) % 2 === 0 || !i ? `${numero(e.k + i)} ` : ''}${lance(s)}`).join(' ')}.${refut} Este exercício volta ${dias === 1 ? 'amanhã' : `em ${dias} dias`}.`, 'certo',
+      `${outro ? `Seu lance também mantém a posição. O motor prefere <b>${lance(melhor)}</b>. ` : ''}Linha do motor: ${linha.map((s, i) => `${(e.k + i) % 2 === 0 || !i ? `${numero(e.k + i)} ` : ''}${lance(s)}`).join(' ')}.${refut} Este exercício volta ${emDias(dias)}.`, 'certo',
       `<button class="bt forte" data-proximo>${n < fila.length ? 'Próximo exercício' : 'Terminar'}</button><a class="bt" href="#/explorar/${ucis.join('-')}">Analisar a posição no laboratório</a><a class="bt" href="#/jogar/${ucis.join('-') || 'inicio'}/${e.g.cor}">Jogar a posição contra o computador</a>`);
     mesa.painel.querySelector('[data-proximo]').focus({ preventScroll: true });
   }
@@ -94,7 +100,8 @@ export function telaExercicios(el) {
   }
 
   mesa.painel.onclick = ev => {
-    if (ev.target.closest('[data-resposta]')) mostrar();
+    if (ev.target.closest('[data-peca]')) peca();
+    else if (ev.target.closest('[data-resposta]')) mostrar();
     else if (ev.target.closest('[data-proximo]')) abrir();
   };
   abrir();

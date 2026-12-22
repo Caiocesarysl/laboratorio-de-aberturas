@@ -6,10 +6,11 @@ import { Mesa, centrar } from './mesa.js';
 import { lance, numero, esc } from '../notacao.js';
 import { CATEGORIAS, CATEGORIA } from '../revisao.mjs';
 import { carregar, guardar, revisarPartida, idRota, REVISAO } from '../meujogo.js';
+import { NIVEIS } from './jogar.js';
 
-const RES = { '1-0': '1–0', '0-1': '0–1', '1/2-1/2': '½–½' };
+const RES = { '1-0': '1\u2060–\u20600', '0-1': '0\u2060–\u20601', '1/2-1/2': '½\u2060–\u2060½' }; // o \u2060 impede o resultado de se partir entre duas linhas
 const NOTAVEL = 'BEIRPC', ERROS = 'IRPC';
-const selo = c => { const x = CATEGORIA[c]; return x ? `<span class="selo-rv" style="background:${x.cor}" title="${x.nome}">${x.sinal}</span>` : ''; };
+const selo = c => { const x = CATEGORIA[c]; return x ? `<span class="selo-rv${'IRG'.includes(c) ? ' claro' : ''}" style="background:${x.cor}" title="${x.nome}">${x.sinal}</span>` : ''; };
 const fmt = v => v === null || v === undefined ? '–' : v.toFixed(1).replace('.', ',');
 
 function daPartida(id) {
@@ -26,20 +27,36 @@ function doMeuJogo(id) {
     sans, ucis, pos, rv: g.rv?.v === REVISAO ? g.rv : null, rota: `#/revisao/meu/${id}`, dados, g };
 }
 
+// Partida jogada aqui contra o computador: o endereço traz a sua cor, o nível e todos os lances ("w3.e2e4-e7e5-...").
+// A análise fica na memória enquanto o app estiver aberto.
+const revisadas = new Map();
+function doComputador(id) {
+  const m = id?.match(/^([wb])(\d)\.([a-h1-8qrbn-]+)$/); if (!m) return null;
+  const j = new Chess(), pos = [{ fen: j.fen() }], sans = [], ucis = [];
+  for (const u of m[3].split('-')) { try { const x = j.move({ from: u.slice(0, 2), to: u.slice(2, 4), promotion: u[4] }); sans.push(x.san); ucis.push(x.lan); pos.push({ fen: j.fen(), de: x.from, para: x.to }); } catch { break; } }
+  if (!sans.length) return null;
+  const branco = m[1] === 'w', pc = `Computador, nível ${Math.min(+m[2], NIVEIS.length - 1) + 1}`;
+  const res = j.isCheckmate() ? (j.turn() === 'w' ? '0–1' : '1–0') : j.isGameOver() ? '½–½' : 'sem terminar';
+  const meu = k => (k % 2 === 0) === branco;
+  return { titulo: 'Sua partida contra o computador', brancas: branco ? 'Você' : pc, negras: branco ? pc : 'Você', res, orient: m[1], voltar: '#/jogar', nomeVoltar: 'Jogar',
+    sans, ucis, pos, rv: revisadas.get(id) || null, rota: `#/revisao/jogo/${id}`, g: { sans: sans.join(' ') }, guardar: rv => revisadas.set(id, rv),
+    chanceDe: k => meu(k) ? 'a sua chance de vitória' : 'a chance de vitória do computador', para: k => meu(k) ? 'você' : 'o computador' };
+}
+
 export function telaRevisao(el, origem, id, passo) {
-  const d = origem === 'partida' ? daPartida(id) : doMeuJogo(id);
-  if (!d) { location.hash = origem === 'partida' ? '#/partidas' : '#/meu-jogo'; return; }
+  const d = origem === 'partida' ? daPartida(id) : origem === 'jogo' ? doComputador(id) : doMeuJogo(id);
+  if (!d) { location.hash = origem === 'partida' ? '#/partidas' : origem === 'jogo' ? '#/jogar' : '#/meu-jogo'; return; }
   const n = d.sans.length; let i = Math.min(Math.max(+passo || 0, 0), n), vivo = true;
   const ir = k => { i = { ini: 0, ant: Math.max(0, i - 1), prox: Math.min(n, i + 1), fim: n }[k] ?? k; desenhar(); };
-  const mesa = new Mesa(el, { orient: d.orient, navegar: ir });
+  const mesa = new Mesa(el, { orient: d.orient, navegar: ir, assistir: true, tabuleiroPrimeiro: true });
 
   if (!d.rv) {
     mesa.mostrar(d.pos[n].fen, {});
     mesa.roteiro.innerHTML = `<a class="volta" href="${d.voltar}">${d.nomeVoltar}</a><h2>Revisão da partida</h2><p class="ficha">${esc(d.brancas)} – ${esc(d.negras)}, ${d.res}</p>`;
-    mesa.painel.innerHTML = `<div class="treino"><div class="fala"><p class="lance">Analisando a partida…</p><p class="nota">O Stockfish avalia cada posição, com os dois melhores lances, para classificar todos os lances e calcular a precisão. Isso leva alguns segundos e fica guardado.</p></div>
+    mesa.painel.innerHTML = `<div class="treino"><div class="fala"><p class="lance">Analisando a partida…</p><p class="nota">O Stockfish avalia cada posição, com os dois melhores lances, para classificar todos os lances e calcular a precisão. Isso leva alguns segundos${d.guardar ? '' : ' e fica guardado'}.</p></div>
       <progress max="${n + 1}" value="0" aria-label="Progresso da análise"></progress></div>`;
     revisarPartida(d.g, k => { const b = mesa.painel.querySelector('progress'); if (b) b.value = k; }, () => !vivo).then(rv => {
-      if (!vivo || !rv) return; guardar(d.dados); d.rv = rv; montar();
+      if (!vivo || !rv) return; if (d.guardar) d.guardar(rv); else guardar(d.dados); d.rv = rv; montar();
     }).catch(() => { if (vivo) mesa.painel.innerHTML = '<p class="nota">Não foi possível analisar a partida agora. Tente de novo.</p>'; });
   } else montar();
 
@@ -47,7 +64,7 @@ export function telaRevisao(el, origem, id, passo) {
     const conta = (c, lado) => [...d.rv.classes].filter((x, k) => x === c && (k % 2 ? 'b' : 'w') === lado).length;
     mesa.roteiro.innerHTML = `<a class="volta" href="${d.voltar}">${d.nomeVoltar}</a><h2>Revisão da partida</h2>
       <p class="ficha">${esc(d.brancas)} – ${esc(d.negras)}, ${d.res}</p>
-      <div class="precisoes"><div><small>Precisão das Brancas</small><b>${fmt(d.rv.precisao.w)}</b><span>${esc(d.brancas)}</span></div><div><small>Precisão das Negras</small><b>${fmt(d.rv.precisao.b)}</b><span>${esc(d.negras)}</span></div></div>
+      <div class="precisoes"><div><small>Precisão das Brancas</small><b>${fmt(d.rv.precisao.w)}</b><span>${esc(d.brancas.split(',')[0])}</span></div><div><small>Precisão das Negras</small><b>${fmt(d.rv.precisao.b)}</b><span>${esc(d.negras.split(',')[0])}</span></div></div>
       <table class="resumo-rv"><tbody>${CATEGORIAS.map(x => `<tr><td>${x.nome}</td><td><button data-cat="${x.c}" data-lado="w">${conta(x.c, 'w')}</button></td><td>${selo(x.c)}</td><td><button data-cat="${x.c}" data-lado="b">${conta(x.c, 'b')}</button></td></tr>`).join('')}</tbody></table>
       <p class="fraco">Stockfish e fórmula de precisão do Lichess. Clique num número para ir aos lances daquela categoria.</p>`;
     mesa.roteiro.onclick = e => {
@@ -63,18 +80,19 @@ export function telaRevisao(el, origem, id, passo) {
   }
 
   function explicar(k) {
-    const c = d.rv.classes[k], quem = esc(k % 2 ? d.negras : d.brancas), m = d.rv.melhores?.[k];
+    const c = d.rv.classes[k], nome = esc(k % 2 ? d.negras : d.brancas), m = d.rv.melhores?.[k];
+    const chanceDe = d.chanceDe?.(k) || `a chance de vitória de ${nome}`, para = d.para?.(k) || nome, inicial = s => s[0].toUpperCase() + s.slice(1);
     const tx = {
       L: 'Faz parte da teoria conhecida desta abertura.',
       M: 'O mesmo lance que o Stockfish escolheria.',
       O: 'Praticamente tão bom quanto o melhor lance.',
       G: 'Um bom lance, mas havia uma opção um pouco melhor.',
       B: 'Um sacrifício de material que o Stockfish confirma como o melhor caminho.',
-      E: m ? `O único lance bom aqui. O segundo melhor, ${lance(m[0])}, deixaria a chance de vitória de ${quem} em ${m[2]}%, em vez de ${m[1]}%.` : 'O único lance bom aqui.',
-      P: m ? `O adversário tinha acabado de errar, e ${lance(m[0])} mantinha ${m[1]}% de chance para ${quem}. Depois deste lance, ficou em ${m[2]}%.` : 'O adversário tinha acabado de errar, e este lance não aproveitou.',
+      E: m ? `O único lance bom aqui. O segundo melhor, ${lance(m[0])}, deixaria ${chanceDe} em ${m[2]}%, em vez de ${m[1]}%.` : 'O único lance bom aqui.',
+      P: m ? `O adversário tinha acabado de errar, e ${lance(m[0])} mantinha ${m[1]}% de chance para ${para}. Depois deste lance, ficou em ${m[2]}%.` : 'O adversário tinha acabado de errar, e este lance não aproveitou.',
       '-': 'Lance de abertura fora da análise.',
     }[c];
-    return tx || (m ? `A chance de vitória de ${quem} caiu de ${m[1]}% para ${m[2]}%. O melhor era ${lance(m[0])}.` : '');
+    return tx || (m ? `${inicial(chanceDe)} caiu de ${m[1]}% para ${m[2]}%. O melhor era ${lance(m[0])}.` : '');
   }
 
   function curva() {

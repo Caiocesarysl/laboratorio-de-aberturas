@@ -2,7 +2,8 @@ import { Chess } from 'chess.js';
 import { nomes, consultar, nomeAtual, aulasNaPosicao, partidasNaPosicao } from '../livro.js';
 import { Mesa, planilha, centrar } from './mesa.js';
 import { rota } from './catalogo.js';
-import { lance, texto, esc, limpo } from '../notacao.js';
+import { lance, texto, esc, limpo, lerPgn } from '../notacao.js';
+import { copiar } from './ajustes.js';
 
 let indice, busca = '';
 const deUci = u => ({ from: u.slice(0, 2), to: u.slice(2, 4), promotion: u[4] });
@@ -11,14 +12,17 @@ export function telaExplorar(el, ucis) {
   indice ||= nomes.map(n => limpo(`${n[0]} ${n[1]} ${n[2]}`));
   const inicial = new Chess().fen();
   let h = [{ fen: inicial }], i = 0;
+  let original = null; // a linha que estava aberta antes de você experimentar outro lance no meio dela
   const jogar = m => {
     const j = new Chess(h[i].fen); let r; try { r = j.move(m); } catch { return false; }
-    if (h[i + 1]?.uci !== r.lan) { h = h.slice(0, i + 1); h.push({ fen: j.fen(), san: r.san, uci: r.lan, de: r.from, para: r.to }); }
+    if (h[i + 1]?.uci !== r.lan) {
+      if (h.length > i + 1 && !original) original = { h, i };
+      h = h.slice(0, i + 1); h.push({ fen: j.fen(), san: r.san, uci: r.lan, de: r.from, para: r.to }); }
     i++; return true;
   };
-  const carregar = (sans, fen = inicial) => { h = [{ fen }]; i = 0; sans.every(jogar); desenhar(); };
+  const carregar = (sans, fen = inicial) => { h = [{ fen }]; i = 0; original = null; sans.every(jogar); desenhar(); };
   const ir = k => { i = { ini: 0, ant: Math.max(0, i - 1), prox: Math.min(h.length - 1, i + 1), fim: h.length - 1 }[k] ?? k; desenhar(); };
-  const mesa = new Mesa(el, { orient: 'w', navegar: ir, aoJogar: m => { jogar(m); desenhar(); } });
+  const mesa = new Mesa(el, { orient: 'w', navegar: ir, assistir: true, aoJogar: m => { jogar(m); desenhar(); } });
 
   mesa.roteiro.innerHTML = `<h2>Encontrar abertura</h2><input type="search" placeholder="Nome ou código, como B90" aria-label="Encontrar abertura" value="${esc(busca)}"><div class="achados"></div>
     <details><summary>Colar partida ou posição</summary><textarea rows="4" aria-label="PGN ou FEN" placeholder="Cole um PGN ou FEN"></textarea><button class="bt" data-colar>Abrir no tabuleiro</button><p class="recado" role="status"></p></details>`;
@@ -36,10 +40,29 @@ export function telaExplorar(el, ucis) {
     const t = mesa.roteiro.querySelector('textarea').value.trim(), aviso = mesa.roteiro.querySelector('.recado'); aviso.textContent = '';
     try {
       if (/^([1-8pnbrqkPNBRQK]+\/){7}/.test(t)) return carregar([], new Chess(t).fen());
-      const j = new Chess(); j.loadPgn(t); const s = j.history(); if (!s.length) throw new Error('vazio');
+      const j = lerPgn(t), s = j.history();
       carregar(s, j.getHeaders().FEN || inicial);
-    } catch { aviso.textContent = 'Não foi possível ler esse texto. Confira se é um PGN com lances em inglês (Nf3) ou um FEN completo.'; }
+    } catch { aviso.textContent = 'Não foi possível ler esse texto. Confira se é um PGN completo, com lances em português (Cf3) ou inglês (Nf3), ou um FEN.'; }
   };
+
+  // O que as partidas do acervo fizeram nesta posição: resultado e lances seguintes, do mais jogado para o menos.
+  function acervo(ps) {
+    if (!ps.length) return '';
+    const placar = { '1-0': 0, '1/2-1/2': 0, '0-1': 0 }, seg = new Map();
+    for (const { p, i: k } of ps) { placar[p.resultado]++; const s = p.lances[k]?.san; if (s) seg.set(s, (seg.get(s) || 0) + 1); }
+    const n = ps.length, pc = v => Math.round(v / n * 100), [b, e, g] = Object.values(placar);
+    const jogo = x => `<a href="#/partida/${x.p.id}/${x.i}">${esc(x.p.titulo)} <small>${esc(x.p.brancas)} – ${esc(x.p.negras)}, ${x.p.ano}</small></a>`;
+    const ord = [...ps].sort((x, y) => y.p.comentada - x.p.comentada || y.p.ano - x.p.ano);
+    return `<div class="desvios acervo"><h3>${n === 1 ? 'Uma partida do acervo passou' : `${n} partidas do acervo passaram`} por aqui</h3>
+      ${n >= 3 ? `<div class="placar-barra" role="img" aria-label="Brancas venceram ${b}, empates ${e}, Negras venceram ${g}">${[[b, 'vb'], [e, 've'], [g, 'vn']].map(([v, c]) => v ? `<span class="${c}" style="flex:${v}">${pc(v) >= 14 ? `${pc(v)}%` : ''}</span>` : '').join('')}</div><p class="fraco">Brancas venceram ${b}, ${e} ${e === 1 ? 'empate' : 'empates'}, Negras venceram ${g}.</p>` : ''}
+      ${seg.size && n >= 3 ? `<p class="seguintes">Os mestres seguiram com ${[...seg].sort((x, y) => y[1] - x[1]).slice(0, 5).map(([s, c]) => `<button data-san="${s}">${lance(s)} <small>${c}</small></button>`).join('')}</p>` : ''}
+      ${ord.slice(0, 3).map(jogo).join('')}${n > 3 ? `<details><summary>Ver mais ${Math.min(n - 3, 40)}</summary>${ord.slice(3, 43).map(jogo).join('')}</details>` : ''}</div>`;
+  }
+  // PGN da linha aberta, com a posição inicial quando ela não é a de sempre.
+  function pgn() {
+    const j = new Chess(h[0].fen); j.setHeader('Event', 'Laboratório de Aberturas'); j.setHeader('Date', new Date().toLocaleDateString('sv').replaceAll('-', '.'));
+    h.slice(1).forEach(x => j.move(x.san)); return j.pgn();
+  }
 
   function desenhar() {
     const p = h[i], r = consultar(p.fen), nm = nomeAtual(h.slice(0, i + 1).map(x => x.fen)), as = aulasNaPosicao(p.fen), ps = partidasNaPosicao(p.fen);
@@ -50,18 +73,28 @@ export function telaExplorar(el, ucis) {
     }).join('');
     mesa.painel.innerHTML = `<div class="nome" aria-live="polite"><p class="lance">${nm ? esc(nm[1]) : i ? 'Posição sem nome' : 'Posição inicial'}</p>${nm ? `<p class="fraco">${nm[0]}. Em inglês: ${esc(nm[2])}</p>` : ''}</div>
       ${as.length ? `<div class="desvios"><h3>Há aula sobre esta posição</h3>${as.slice(0, 4).map(x => `<a href="${rota('aula', x.l)}/${x.i}">${texto(x.a.nome)}</a>`).join('')}</div>` : ''}
-      ${ps.length ? `<div class="desvios"><h3>Partidas famosas passaram por aqui</h3>${ps.slice(0, 4).map(x => `<a href="#/partida/${x.p.id}/${x.i}">${esc(x.p.titulo)} <small>${esc(x.p.brancas)} – ${esc(x.p.negras)}, ${x.p.ano}</small></a>`).join('')}</div>` : ''}
       <div><h3 class="sub">${cont ? 'Continuações conhecidas' : 'Fora do livro'}</h3>${cont ? `<p class="fraco">O número indica quantas variantes com nome passam pelo lance.</p><div class="continua">${cont}</div>`
         : '<p class="nota">Nenhuma variante com nome segue daqui. Continue jogando à vontade e ligue a Análise para ver o que o motor sugere.</p>'}</div>
+      ${acervo(ps)}
+      ${original ? '<p class="desviou">Você saiu da linha que estava aberta. <button class="link" data-original>Voltar a ela</button></p>' : ''}
       ${h.length > 1 ? planilha(h.slice(1).map(x => x.san), i) : ''}
-      <div class="acoes">${h[0].fen === inicial ? `<a class="bt" href="#/jogar/${h.slice(1, i + 1).map(x => x.uci).join('-') || 'inicio'}">Jogar daqui contra o computador</a>` : ''}${h.length > 1 ? '<button class="bt" data-zerar>Recomeçar</button>' : ''}</div>`;
+      <div class="acoes">${h[0].fen === inicial ? `<a class="bt" href="#/jogar/${h.slice(1, i + 1).map(x => x.uci).join('-') || 'inicio'}">Jogar daqui contra o computador</a>` : ''}${h.length > 1 ? '<button class="bt" data-copiar="pgn">Copiar PGN</button>' : ''}<button class="bt" data-copiar="fen">Copiar FEN</button>${h.length > 1 ? '<button class="bt" data-zerar>Recomeçar</button>' : ''}</div><p class="recado" role="status"></p>`;
     centrar(mesa.painel);
     if (h[0].fen === inicial) history.replaceState(null, '', `#/explorar${i ? `/${h.slice(1, i + 1).map(x => x.uci).join('-')}` : ''}`);
   }
   mesa.painel.onclick = e => {
     const b = e.target.closest('button'); if (!b) return;
     if (b.dataset.san) { jogar(b.dataset.san); desenhar(); } else if (b.dataset.i) ir(+b.dataset.i); else if ('zerar' in b.dataset) carregar([]);
+    else if ('original' in b.dataset) { ({ h, i } = original); original = null; desenhar(); }
+    else if (b.dataset.copiar) copiar(b.dataset.copiar === 'pgn' ? pgn() : h[i].fen).then(ok => { const r = mesa.painel.querySelector('.recado'); if (r) r.textContent = ok ? `${b.dataset.copiar.toUpperCase()} copiado.` : 'Este navegador não deixou copiar.'; });
   };
+  // Passar o mouse numa continuação mostra o lance como seta no tabuleiro.
+  mesa.painel.addEventListener('pointerover', e => {
+    if (e.pointerType !== 'mouse' || mesa.vendo) return;
+    const b = e.target.closest('[data-san]'), base = mesa.tab.setas.filter(s => s[2] === 'motor'); let seta = [];
+    if (b) try { const m = new Chess(h[i].fen).move(b.dataset.san); seta = [[m.from, m.to]]; } catch { /* lance de outra posição */ }
+    if (b || mesa.tab.setas.length > base.length) mesa.tab.apontar([...base, ...seta]);
+  });
   mesa.analise.onclick = e => { const b = e.target.closest('[data-uci]'); if (b) { jogar(deUci(b.dataset.uci)); desenhar(); } };
   if (ucis) ucis.split('-').every(u => jogar(deUci(u)));
   desenhar();

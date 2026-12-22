@@ -13,17 +13,20 @@ export function percorrer(sans) {
   for (const s of sans) { const m = j.move(s); r.push({ fen: j.fen(), san: m.san, de: m.from, para: m.to, mov: m }); }
   return r;
 }
+// Valor calculado só na primeira vez que alguém pede (rejogar tudo na abertura do app levava vários segundos).
+const sobDemanda = (o, nome, f) => Object.defineProperty(o, nome, { configurable: true, enumerable: true, get() { const v = f(); Object.defineProperty(o, nome, { value: v, writable: true, enumerable: true }); return v; } });
 export const nomeAtual = fens => { for (let i = fens.length - 1; i >= 0; i--) { const n = consultar(fens[i])?.nome; if (n) return n; } return null; };
 // Junta comentários e linhas que passam pela mesma posição dentro de cada aula.
 const porPosicao = new Map();
 for (const a of aulas) {
   a.notas = new Map();
   for (const l of a.linhas) {
-    l.aula = a; l.pos = percorrer(l.lances.map(x => x.san));
-    l.pos.forEach((p, i) => {
-      p.h = hashPos(p.fen); const x = l.lances[i - 1];
-      if (x?.nota && !a.notas.has(p.h)) a.notas.set(p.h, x.nota);
-      if (i >= 2) { if (!porPosicao.has(p.h)) porPosicao.set(p.h, []); const v = porPosicao.get(p.h); if (!v.some(y => y.a === a)) v.push({ a, l, i }); }
+    l.aula = a; l.h = l.hs.split(' ');
+    sobDemanda(l, 'pos', () => percorrer(l.lances.map(x => x.san)).map((p, i) => ({ ...p, h: l.h[i] })));
+    l.h.forEach((h, i) => {
+      const x = l.lances[i - 1];
+      if (x?.nota && !a.notas.has(h)) a.notas.set(h, x.nota);
+      if (i >= 2) { if (!porPosicao.has(h)) porPosicao.set(h, []); const v = porPosicao.get(h); if (!v.some(y => y.a === a)) v.push({ a, l, i }); }
     });
   }
 }
@@ -31,19 +34,22 @@ export const aulasNaPosicao = fen => porPosicao.get(hashPos(fen)) || [];
 
 // Partidas históricas: posições, nome da abertura jogada e a aula mais próxima dela.
 export const partidas = dados.partidas;
-const partidasPorPosicao = new Map();
 for (const p of partidas) {
-  p.pos = percorrer(p.lances.map(x => x.san));
-  p.pos.forEach((x, i) => {
-    x.h = hashPos(x.fen);
-    if (i >= 4 && i <= 40) { if (!partidasPorPosicao.has(x.h)) partidasPorPosicao.set(x.h, []); partidasPorPosicao.get(x.h).push({ p, i }); }
-  });
-  p.abertura = nomeAtual(p.pos.slice(0, 41).map(x => x.fen));
+  sobDemanda(p, 'pos', () => percorrer(p.lances.map(x => x.san)));
+  p.abertura = p.ab < 0 ? null : nomes[p.ab];
+  if (p.au) { const [ia, il, i] = p.au, a = aulas[ia]; p.aula = { a, l: a.linhas[il], i }; }
   p.rv = p.revisao && { classes: p.revisao.c, precisao: { w: p.revisao.a[0], b: p.revisao.a[1] }, serie: p.revisao.s, melhores: p.revisao.m };
   p.crit = new Map((p.criticos || []).map(c => [c[0], { t: c[1], alt: c[2], c1: c[3], c2: c[4] }]));
-  for (let i = Math.min(p.pos.length - 1, 40); i >= 2 && !p.aula; i--) { const a = aulasNaPosicao(p.pos[i].fen)[0]; if (a) p.aula = { ...a, ate: i }; }
 }
-export const partidasNaPosicao = fen => partidasPorPosicao.get(hashPos(fen)) || [];
+// Índice de posições (4º ao 40º meio-lance) das partidas, montado no primeiro uso.
+let partidasPorPosicao;
+export function partidasNaPosicao(fen) {
+  if (!partidasPorPosicao) {
+    partidasPorPosicao = new Map();
+    for (const p of partidas) p.hs.split(' ').forEach((h, k) => { if (!h) return; if (!partidasPorPosicao.has(h)) partidasPorPosicao.set(h, []); partidasPorPosicao.get(h).push({ p, i: k + 4 }); });
+  }
+  return partidasPorPosicao.get(hashPos(fen)) || [];
+}
 
 const PECA = { p: 'o peão', n: 'o cavalo', b: 'o bispo', r: 'a torre', q: 'a dama', k: 'o rei' };
 export function nota(linha, i) {
@@ -64,7 +70,7 @@ export function descrever(m, respondeXeque) {
 }
 // Outros caminhos da mesma aula que saem desta posição.
 export function desvios(linha, i) {
-  const h = linha.pos[i].h, prox = linha.lances[i]?.san, r = new Map();
-  for (const l of linha.aula.linhas) if (l !== linha) { const k = l.pos.findIndex(p => p.h === h), s = l.lances[k]?.san; if (k >= 0 && s && s !== prox && !r.has(s)) r.set(s, { linha: l, i: k + 1, san: s }); }
+  const h = linha.h[i], prox = linha.lances[i]?.san, r = new Map();
+  for (const l of linha.aula.linhas) if (l !== linha) { const k = l.h.indexOf(h), s = l.lances[k]?.san; if (k >= 0 && s && s !== prox && !r.has(s)) r.set(s, { linha: l, i: k + 1, san: s }); }
   return [...r.values()];
 }

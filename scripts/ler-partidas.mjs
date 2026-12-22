@@ -30,6 +30,8 @@ export function lerPartidas(pasta = 'partidas') {
         if (partidas.some(x => x.id === id)) erros.push(`${onde} id repetido: ${id}`);
         p = { id, titulo, brancas, negras, resultado, ano: +ano, evento, grupo, lado, desde: +desde, lances: [] };
         partidas.push(p); jogo = new Chess();
+        // Posições de cada lance, guardadas aqui para ninguém precisar rejogar a partida (não vão para o JSON).
+        Object.defineProperty(p, 'fens', { value: [jogo.fen()], enumerable: false });
       } else if (!p) {
         erros.push(`${onde} texto antes do primeiro cabeçalho`);
       } else if (txt.startsWith('@ ')) {
@@ -43,7 +45,7 @@ export function lerPartidas(pasta = 'partidas') {
       } else if (/^\d+\./.test(txt)) {
         for (const t of txt.split(/\s+/)) {
           if (!t || /^\d+\.+$/.test(t)) continue;
-          try { const r = jogo.move(t); p.lances.push({ san: r.san, uci: r.lan }); if (r.san !== t) erros.push(`${onde} ${p.id}: escrito ${t}, correto ${r.san}`); }
+          try { const r = jogo.move(t); p.lances.push({ san: r.san, uci: r.lan }); p.fens.push(jogo.fen()); if (r.san !== t) erros.push(`${onde} ${p.id}: escrito ${t}, correto ${r.san}`); }
           catch { erros.push(`${onde} ${p.id}: lance ilegal ${t}`); break; }
         }
       } else {
@@ -67,7 +69,7 @@ export function lerPartidas(pasta = 'partidas') {
     if (ganhou && ganhou !== p.lado) erros.push(`${p.id}: o lado do estudo deveria ser o vencedor (${ganhou})`);
     if (p.desde < 1 || (p.desde - 1) * 2 >= p.lances.length) erros.push(`${p.id}: "desde" fora da partida`);
     // Mate no último lance precisa bater com o resultado.
-    const j = new Chess(); p.lances.forEach(l => j.move(l.san));
+    const j = new Chess(p.fens.at(-1));
     if (j.isCheckmate() && p.resultado !== (j.turn() === 'w' ? '0-1' : '1-0')) erros.push(`${p.id}: termina em mate, mas o resultado diz ${p.resultado}`);
   }
   return { partidas, erros };
