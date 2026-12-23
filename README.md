@@ -15,7 +15,8 @@ Use online em https://caiocesarysl.github.io/laboratorio-de-aberturas/ (no celul
 - **Estudo de Partidas**: partidas dos grandes enxadristas, com filtro por enxadrista, época e tipo. As partidas comentadas trazem contexto, ideia central, lições e os momentos decisivos explicados; as do acervo trazem só os lances conferidos, para rever com o Stockfish. No modo "Adivinhe o lance", você escolhe um lado e cada lance ganha uma nota de 0 a 10: o lance do mestre vale 10, e qualquer outro é medido pelo Stockfish contra ele (até 3 pontos de chance de vitória de diferença ainda vale 10); partidas revisadas voltam no mesmo ritmo do treino.
 - **Meu Jogo**: importa suas partidas públicas do Lichess ou do Chess.com (só o nome de usuário, sem login) e compara com as aulas: em que lance você sai das linhas estudadas, onde os adversários tiram você da teoria, seu resultado em cada abertura e links para rever na aula, treinar a linha ou analisar no laboratório. As partidas ficam guardadas só no aparelho; atualizar soma as novas às antigas, sem perder análises, e um gráfico mostra a evolução do rating. Esta é a única parte do app que precisa de internet, e só na hora de importar.
 - **Seus erros viram exercícios**: dentro do Meu Jogo, o Stockfish revisa as partidas importadas (cerca de um segundo por partida) e marca os lances em que sua chance de vitória caiu 10 pontos ou mais (15+ é erro grave). Cada suspeito, achado em profundidade 10, é confirmado em profundidade 14. Cada erro vira um exercício: você volta à posição e procura o lance certo; o motor aceita qualquer lance que mantenha a chance de vitória, mostra a refutação dos lances que não servem e a linha correta. Os exercícios entram na mesma revisão espaçada das aulas.
-- **Jogar contra o computador**: de qualquer posição (linha de aula, partida histórica, laboratório ou exercício), com 8 níveis de força (Skill Level do Stockfish com profundidade limitada, de Iniciante a Máximo), escolha de cor, dica, voltar lance, relógio e revisão da partida com a sua precisão ao final. A partida pela metade fica guardada, com o relógio parado. O computador abre com lances do livro, só com o motor ou com os lances que os seus adversários mais jogam contra você no Meu Jogo, na mesma proporção.
+- **Jogar contra o computador**: de qualquer posição (linha de aula, partida histórica, laboratório ou exercício), com 8 níveis de força (de Iniciante a Máximo, cada um com a sua frequência de erros), escolha de cor, dica, voltar lance, relógio e revisão da partida com a sua precisão ao final. A partida pela metade fica guardada, com o relógio parado. O computador abre com lances do livro, só com o motor ou com os lances que os seus adversários mais jogam contra você no Meu Jogo, na mesma proporção.
+- **Treinar uma variante contra o computador**: na partida desde o início, você escolhe a abertura (30, com 130 variantes) e o computador conduz o lado dele até ela, mesmo por outra ordem de lances. Marcando várias variantes, ele sorteia uma sem avisar. Se um lance seu sai do caminho, o app avisa e deixa voltar ou seguir. Até o 8º lance o computador joga com firmeza; depois, no nível escolhido.
 - **Momentos críticos**: todas as partidas do Estudo de Partidas foram analisadas pelo Stockfish (profundidade 14, dois melhores lances por posição; numa amostra de 79 momentos conferida em profundidade 18, 78 se confirmaram; recapturas e fugas óbvias de peças atacadas não contam como decisivas). No lance a lance, a planilha marca com "!" os lances decisivos (o melhor valia 12+ pontos de chance de vitória a mais que o segundo, ou 6+ logo depois de um erro do adversário, e quem joga ainda tinha 30%+ de chance) e com "?" ou "??" os erros (queda de 15 ou 30+ pontos), cada um com a explicação do motor. No Adivinhe, dá para jogar só os momentos críticos de um lado.
 - **Assistir aos lances**: aulas, partidas, laboratório e revisão passam os lances sozinhos, no tempo de ler cada explicação.
 - **Ajustes**: cores do tabuleiro (verde, madeira, azul e grafite), notação, som e o código para levar o progresso, o repertório e as anotações a outro aparelho, que soma os dois lados sem apagar nada.
@@ -59,6 +60,15 @@ Edite os arquivos em `partidas/`. Formato:
 As partidas do acervo ficam em `partidas/acervo/`, com o mesmo cabeçalho e os lances, sem contexto, ideia, lições nem notas.
 
 O `npm test` confere se os lances são legais, se nenhuma partida aparece duas vezes, se cada nota bate com o lance da partida e se o lado do estudo é o vencedor.
+
+## Variantes e níveis do computador
+
+As aberturas da tela Jogar ficam em `dados/variantes.txt` (o formato está no início do arquivo). O `npm test` confere se o computador consegue levar a partida até cada uma, dos dois lados; ele lê o `laboratorio.html`, então rode `npm run build` antes.
+
+Os níveis ficam em `src/niveis.mjs`: o Stockfish avalia os lances e o nível decide com que frequência e quanto o computador se engana. Para medir depois de mexer:
+
+    node scripts/medir-niveis.mjs erros [posições] [motores]
+    node scripts/medir-niveis.mjs duelos [partidas] [motores]
 
 ## Momentos críticos
 

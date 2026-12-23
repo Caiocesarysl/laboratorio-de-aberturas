@@ -312,6 +312,13 @@ progress::-moz-progress-bar{background:var(--lance)}
 /* Jogar contra o computador */
 .config{display:grid;gap:.8rem;margin:.5rem 0 1rem}
 .config label:not(.chave){display:grid;gap:.3rem}
+[data-nivel]{line-height:1.3}
+.variantes{display:grid;gap:.45rem;border:1px solid var(--borda);border-radius:4px;padding:.5rem .75rem .7rem;margin:0;min-width:0}
+.variantes .lista{display:grid;gap:.45rem;max-height:15rem;overflow-y:auto;overscroll-behavior:contain}
+.variantes[hidden]{display:none}
+.variantes .chave{display:flex;gap:.55rem;align-items:flex-start;line-height:1.3}
+.variantes .chave input{margin-top:.2rem;flex:none}
+.variantes .chave small{display:block}
 .acoes.coluna{flex-direction:column;align-items:stretch}
 .nota.critico{font-size:1.0625rem;color:var(--marfim);border-left:3px solid var(--lance);padding-left:.75rem}
 
