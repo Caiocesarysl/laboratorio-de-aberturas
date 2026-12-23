@@ -5,6 +5,7 @@
 // solto: folga entre os lances bons (0 seria sempre o melhor). prof: profundidade da busca; linhas: quantos lances
 // avaliar (sem isso, todos). O último nível joga sempre o melhor lance do motor.
 import { Chess } from 'chess.js';
+import { hashPos } from './hash.mjs';
 export const NIVEIS = [
   { nome: 'Iniciante', txt: 'Entrega peças e não vê ameaças com frequência.', erro: .50, teto: 100, grave: 32, solto: 5, prof: 6 },
   { nome: 'Casual', txt: 'Ainda deixa passar muita tática, mas entrega menos.', erro: .34, teto: 80, grave: 22, solto: 4, prof: 7 },
@@ -23,6 +24,7 @@ const chance = c => 50 + 50 * (2 / (1 + Math.exp(-0.00368208 * c)) - 1);
 // desenvolvimento que não veem a ameaça; entregar uma peça numa casa claramente atacada é raro.
 function atracao(j, m, destino) {
   let p = 1; const eu = m.color, ele = eu === 'w' ? 'b' : 'w';
+  if (new Chess(m.after).isStalemate()) p *= .1;
   if (m.captured) p *= m.to === destino ? 3 : 2;
   if (m.san.includes('+')) p *= 1.5;
   if (m.san.startsWith('O-O')) p *= 2; else if (m.piece === 'k') p *= .4;
@@ -35,19 +37,23 @@ function atracao(j, m, destino) {
   }
   return p;
 }
-// lances: [{ uci, v }], com v em centésimos de peão para quem joga (mate = ±10000). destino: casa do último lance do adversário.
-export function escolher(fen, lances, nivel, { destino, sorte = Math.random } = {}) {
+// lances: [{ uci, v }], com v em centésimos de peão para quem joga (mate em n = ±(10000 - n)). destino: casa do último lance do adversário.
+// vistas: identificadores das posições que já apareceram na partida, para quem está melhor não ficar repetindo lances.
+export function escolher(fen, lances, nivel, { destino, vistas, sorte = Math.random } = {}) {
   const j = new Chess(fen), legais = new Map(j.moves({ verbose: true }).map(m => [m.lan, m]));
-  const topo = Math.max(...lances.map(x => x.v)), teto = v => Math.max(-1000, Math.min(1000, v));
+  const topo = Math.max(...lances.map(x => x.v));
   const l = lances.filter(x => legais.has(x.uci)).map(x => ({ ...x, m: legais.get(x.uci), perda: chance(topo) - chance(x.v) }));
   if (!l.length) return null;
   const tirar = (lista, peso) => { const ps = lista.map(peso); let r = sorte() * ps.reduce((a, b) => a + b, 0); return (lista[ps.findIndex(p => (r -= p) <= 0)] || lista[0]).uci; };
   // Retomar uma peça é o lance mais fácil de ver: nele, o engano é bem mais raro.
   const melhor = l.reduce((a, b) => b.v > a.v ? b : a), obvio = melhor.m.captured && melhor.m.to === destino;
-  if (sorte() < nivel.erro * (obvio ? .35 : 1)) {
+  // Com vantagem decisiva a posição é mais simples de jogar, e o engano também fica mais raro.
+  if (sorte() < nivel.erro * (obvio ? .35 : 1) * (topo > 500 ? .3 : 1)) {
     const ruins = l.filter(x => x.perda >= ERRO && x.perda <= nivel.teto);
     if (ruins.length) return tirar(ruins, x => atracao(j, x.m, destino) * Math.exp(-x.perda / nivel.grave));
   }
-  // A diferença em peões entra com peso pequeno: desempata quando a partida já está decidida e a chance não muda mais.
-  return tirar(l.filter(x => x.perda < ERRO), x => Math.exp(-(x.perda + (teto(topo) - teto(x.v)) / 100) / nivel.solto) * Math.sqrt(atracao(j, x.m, destino)));
+  // Com a partida decidida, a chance de vitória quase não muda: a vantagem em peões e a distância do mate é que fazem avançar.
+  const valor = v => Math.abs(v) > 9000 ? Math.sign(v) * (20 + 10 / Math.max(1, 10000 - Math.abs(v))) : Math.sign(v) * 4 * Math.log(1 + Math.abs(v) / 100);
+  const repete = x => topo > 100 && vistas?.has(hashPos(x.m.after)) ? .05 : 1;
+  return tirar(l.filter(x => x.perda < ERRO), x => repete(x) * Math.exp(-(x.perda + valor(topo) - valor(x.v)) / nivel.solto) * Math.sqrt(atracao(j, x.m, destino)));
 }

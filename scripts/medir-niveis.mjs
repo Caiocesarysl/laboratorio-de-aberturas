@@ -5,6 +5,7 @@ import fs from 'node:fs';
 import { spawn } from 'node:child_process';
 import { Chess } from 'chess.js';
 import { lerPartidas } from './ler-partidas.mjs';
+import { hashPos } from '../src/hash.mjs';
 import { NIVEIS, escolher, linhasDe } from '../src/niveis.mjs';
 
 const [modo = 'erros', quantas = modo === 'erros' ? 200 : 24, motores = 4] = process.argv.slice(2);
@@ -16,11 +17,11 @@ class Motor {
   }
   ler(s) {
     const m = s.match(/multipv (\d+) score (cp|mate) (-?\d+).* pv (\S+)/);
-    if (m && !/bound/.test(s)) this.l[m[1] - 1] = { uci: m[4], v: m[2] === 'cp' ? +m[3] : m[3] > 0 ? 10000 : -10000 };
+    if (m && !/bound/.test(s)) this.l[m[1] - 1] = { uci: m[4], v: m[2] === 'cp' ? +m[3] : m[3] > 0 ? 10000 - m[3] : -10000 - m[3] };
     if (s.startsWith('bestmove')) this.ok(this.l.filter(Boolean));
   }
   avaliar(fen, prof, n) { this.l = []; return new Promise(ok => { this.ok = ok; this.p.stdin.write(`setoption name MultiPV value ${n}\nposition fen ${fen}\ngo depth ${prof}\n`); }); }
-  async jogar(fen, nivel, destino) { const l = await this.avaliar(fen, nivel.prof, linhasDe(nivel)); return nivel.erro === undefined ? l[0].uci : escolher(fen, l, nivel, { destino }); }
+  async jogar(fen, nivel, destino, vistas) { const l = await this.avaliar(fen, nivel.prof, linhasDe(nivel)); return nivel.erro === undefined ? l[0].uci : escolher(fen, l, nivel, { destino, vistas }); }
 }
 const time = Array.from({ length: +motores }, () => new Motor());
 const repartir = (tarefas, f) => { const fila = [...tarefas]; return Promise.all(time.map(async m => { while (fila.length) await f(m, fila.shift()); })); };
@@ -43,13 +44,13 @@ if (modo === 'erros') {
 } else {
   const jogos = [], placar = NIVEIS.map(() => [0, 0, 0]);
   for (let i = 0; i + 1 < NIVEIS.length; i++) for (let k = 0; k < quantas; k++) jogos.push({ i, k });
-  jogos.sort((a, b) => a.k - b.k);
+  // Mostra cada duelo assim que ele termina: os níveis altos demoram bem mais.
+  const mostrar = i => { const [v, e, d] = placar[i]; if (v + e + d === +quantas) console.log(`Nível ${i + 2} contra ${i + 1}: ${v} vitórias, ${e} empates, ${d} derrotas (${pct((v + e / 2) / quantas)} dos pontos)`); };
   await repartir(jogos, async (m, { i, k }) => {
     // Cada abertura é jogada duas vezes, com as cores trocadas.
-    const j = new Chess(partidas[(k >> 1) * 23 % partidas.length].fens[8]), alto = 'wb'[k % 2]; let ult, res = null;
-    while (!j.isGameOver() && j.moveNumber() < 120) { const u = await m.jogar(j.fen(), NIVEIS[j.turn() === alto ? i + 1 : i], ult); ult = u.slice(2, 4); j.move(deUci(u)); }
-    if (j.isCheckmate()) res = j.turn() === alto ? 2 : 0; else res = 1; placar[i][res]++;
+    const j = new Chess(partidas[(k >> 1) * 23 % partidas.length].fens[8]), alto = 'wb'[k % 2]; let ult, res = null; const vistas = new Set();
+    while (!j.isGameOver() && j.moveNumber() < 120) { vistas.add(hashPos(j.fen())); const u = await m.jogar(j.fen(), NIVEIS[j.turn() === alto ? i + 1 : i], ult, vistas); ult = u.slice(2, 4); j.move(deUci(u)); }
+    if (j.isCheckmate()) res = j.turn() === alto ? 2 : 0; else res = 1; placar[i][res]++; mostrar(i);
   });
-  placar.slice(0, -1).forEach(([v, e, d], i) => console.log(`Nível ${i + 2} contra ${i + 1}: ${v} vitórias, ${e} empates, ${d} derrotas (${pct((v + e / 2) / (v + e + d))} dos pontos)`));
 }
 process.exit(0);

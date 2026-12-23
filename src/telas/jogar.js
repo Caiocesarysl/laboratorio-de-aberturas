@@ -103,7 +103,7 @@ export function telaJogar(el, caminho, escolhida) {
       mudarTreino({ a: prefs.treino.a, v: todas.filter(c => c !== geral && c.checked).map(c => c.value) });
     };
   }
-  const caminhoDe = () => hist.map(x => x.h ||= hashPos(x.fen)), chegou = () => { const hs = caminhoDe(); return treino.alvos.some(v => falta(mapaDoLivro(), v, hs) === 0); };
+  const chegou = () => { const hs = caminhoDe(); return treino.alvos.some(v => falta(mapaDoLivro(), v, hs) === 0); };
   // Na vez do computador, antes de a variante aparecer: devolve o lance que leva até ela, ou { fora } com os que você deveria ter jogado.
   function conduzir() {
     if (!treino || treino.livre || chegou()) return null;
@@ -149,6 +149,7 @@ export function telaJogar(el, caminho, escolhida) {
     else if (!abrindo) salvarPref('jogo', null);
     pintarRelogio(); desenhar(retomar ? `Partida retomada de onde você parou.${ritmo ? ' O relógio volta a andar depois do seu próximo lance.' : ''}` : ''); vez(true);
   }
+  const caminhoDe = () => hist.map(x => x.h ||= hashPos(x.fen)); // identificadores das posições da partida
   const ultimo = () => hist.at(-1), novos = () => hist.slice(1 + inicio.length).map(x => x.uci);
   const guardar = () => salvarPref('jogo', novos().length && !fimDeJogo() ? { c: caminho, v: voce, u: novos().join('-'), d: dicas, t: voltas, ...(treino && { x: { a: treino.a.id, v: treino.alvos[0] === treino.a ? [] : treino.alvos.map(v => v.nome), s: treino.s, l: treino.livre } }), ...(ritmo && { r: { c: ritmo, w: resta('w'), b: resta('b') } }) } : null);
 
@@ -210,7 +211,7 @@ export function telaJogar(el, caminho, escolhida) {
     // Os adversários do Meu Jogo têm preferência; fora do que eles já jogaram, seguem os lances do livro e depois o motor.
     const adv = !guia && abertura() === 'adv' && minhas ? doAdversario() : null, livro = guia?.uci || adv?.lan || abertura() !== 'motor' && doLivro(fen);
     const r = livro ? { melhor: livro } : await analista.avaliar(fen, n.prof, linhasDe(n)).catch(() => null);
-    if (r && !livro && n.erro !== undefined) r.melhor = escolher(fen, r.lances, n, { destino: ultimo().para }) || r.melhor;
+    if (r && !livro && n.erro !== undefined) r.melhor = escolher(fen, r.lances, n, { destino: ultimo().para, vistas: new Set(caminhoDe()) }) || r.melhor;
     await new Promise(ok => setTimeout(ok, Math.max(0, 450 - (Date.now() - t0))));
     if (!vivo || g !== geracao || ultimo().fen !== fen) return;
     pensando = false;
