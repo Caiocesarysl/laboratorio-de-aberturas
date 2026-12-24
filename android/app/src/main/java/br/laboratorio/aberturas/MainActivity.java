@@ -3,7 +3,11 @@ package br.laboratorio.aberturas;
 import android.app.Activity;
 import android.content.Intent;
 import android.net.Uri;
+import android.os.Build;
 import android.os.Bundle;
+import android.view.View;
+import android.view.WindowManager;
+import android.webkit.JavascriptInterface;
 import android.webkit.WebChromeClient;
 import android.webkit.WebResourceRequest;
 import android.webkit.WebResourceResponse;
@@ -17,6 +21,7 @@ import androidx.webkit.WebViewAssetLoader;
 public class MainActivity extends Activity {
     private static final String HOST = "appassets.androidplatform.net";
     private WebView web;
+    private boolean cheia;
 
     @Override
     protected void onCreate(Bundle estado) {
@@ -29,6 +34,7 @@ public class MainActivity extends Activity {
         WebSettings s = web.getSettings();
         s.setJavaScriptEnabled(true);
         s.setDomStorageEnabled(true);
+        web.addJavascriptInterface(new Ponte(), "AppAndroid");
         web.setWebChromeClient(new WebChromeClient());
         web.setWebViewClient(new WebViewClient() {
             @Override
@@ -48,6 +54,36 @@ public class MainActivity extends Activity {
         else web.loadUrl("https://" + HOST + "/assets/laboratorio.html");
     }
 
+    // A página avisa quando o tabuleiro entra ou sai da tela cheia (src/telacheia.js).
+    private class Ponte {
+        @JavascriptInterface
+        public void telaCheia(final boolean on) {
+            runOnUiThread(() -> { cheia = on; barras(); });
+        }
+    }
+
+    // Em tela cheia somem a barra de status e a de navegação; deslizar da borda mostra as duas por um instante.
+    @SuppressWarnings("deprecation")
+    private void barras() {
+        if (Build.VERSION.SDK_INT >= 28) {
+            // Usa também a faixa da câmera, que de outro modo ficaria preta. O CSS afasta o tabuleiro dela.
+            WindowManager.LayoutParams p = getWindow().getAttributes();
+            p.layoutInDisplayCutoutMode = cheia ? WindowManager.LayoutParams.LAYOUT_IN_DISPLAY_CUTOUT_MODE_SHORT_EDGES
+                : WindowManager.LayoutParams.LAYOUT_IN_DISPLAY_CUTOUT_MODE_DEFAULT;
+            getWindow().setAttributes(p);
+        }
+        getWindow().getDecorView().setSystemUiVisibility(cheia
+            ? View.SYSTEM_UI_FLAG_FULLSCREEN | View.SYSTEM_UI_FLAG_HIDE_NAVIGATION | View.SYSTEM_UI_FLAG_IMMERSIVE_STICKY
+            : View.SYSTEM_UI_FLAG_VISIBLE);
+    }
+
+    // O teclado e a troca de app trazem as barras de volta.
+    @Override
+    public void onWindowFocusChanged(boolean foco) {
+        super.onWindowFocusChanged(foco);
+        if (foco && cheia) barras();
+    }
+
     @Override
     protected void onSaveInstanceState(Bundle estado) {
         super.onSaveInstanceState(estado);
@@ -56,6 +92,7 @@ public class MainActivity extends Activity {
 
     @Override
     public void onBackPressed() {
-        if (web.canGoBack()) web.goBack(); else super.onBackPressed();
+        if (cheia) web.evaluateJavascript("dispatchEvent(new Event('voltar-do-app'))", null);
+        else if (web.canGoBack()) web.goBack(); else super.onBackPressed();
     }
 }
