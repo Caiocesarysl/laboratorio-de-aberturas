@@ -5,7 +5,9 @@ import android.content.Intent;
 import android.net.Uri;
 import android.os.Build;
 import android.os.Bundle;
+import android.view.DisplayCutout;
 import android.view.View;
+import android.view.WindowInsets;
 import android.view.WindowManager;
 import android.webkit.JavascriptInterface;
 import android.webkit.WebChromeClient;
@@ -14,6 +16,7 @@ import android.webkit.WebResourceResponse;
 import android.webkit.WebSettings;
 import android.webkit.WebView;
 import android.webkit.WebViewClient;
+import android.widget.FrameLayout;
 import androidx.webkit.WebViewAssetLoader;
 
 // Abre o laboratorio.html embutido num endereço https local (appassets), para o Stockfish e o
@@ -21,6 +24,7 @@ import androidx.webkit.WebViewAssetLoader;
 public class MainActivity extends Activity {
     private static final String HOST = "appassets.androidplatform.net";
     private WebView web;
+    private FrameLayout caixa;
     private boolean cheia;
 
     @Override
@@ -34,6 +38,8 @@ public class MainActivity extends Activity {
         WebSettings s = web.getSettings();
         s.setJavaScriptEnabled(true);
         s.setDomStorageEnabled(true);
+        // Sem isto o Android aumenta só as letras, e elas saem dos botões. A página lê a escala e cresce por inteiro.
+        s.setTextZoom(100);
         web.addJavascriptInterface(new Ponte(), "AppAndroid");
         web.setWebChromeClient(new WebChromeClient());
         web.setWebViewClient(new WebViewClient() {
@@ -49,7 +55,11 @@ public class MainActivity extends Activity {
                 return true;
             }
         });
-        setContentView(web);
+        caixa = new FrameLayout(this);
+        caixa.setBackgroundColor(0xFF23291F);
+        caixa.addView(web);
+        caixa.setOnApplyWindowInsetsListener((v, i) -> { afastarDaCamera(i); return i.consumeSystemWindowInsets(); });
+        setContentView(caixa);
         if (estado != null) web.restoreState(estado);
         else web.loadUrl("https://" + HOST + "/assets/laboratorio.html");
     }
@@ -58,7 +68,13 @@ public class MainActivity extends Activity {
     private class Ponte {
         @JavascriptInterface
         public void telaCheia(final boolean on) {
-            runOnUiThread(() -> { cheia = on; barras(); });
+            runOnUiThread(() -> { if (cheia != on) { cheia = on; barras(); } });
+        }
+
+        // Tamanho de letra escolhido nos ajustes do Android (1 é o padrão).
+        @JavascriptInterface
+        public float escalaDoTexto() {
+            return getResources().getConfiguration().fontScale;
         }
     }
 
@@ -66,7 +82,7 @@ public class MainActivity extends Activity {
     @SuppressWarnings("deprecation")
     private void barras() {
         if (Build.VERSION.SDK_INT >= 28) {
-            // Usa também a faixa da câmera, que de outro modo ficaria preta. O CSS afasta o tabuleiro dela.
+            // Usa também a faixa da câmera, que de outro modo ficaria preta. A margem vem de afastarDaCamera.
             WindowManager.LayoutParams p = getWindow().getAttributes();
             p.layoutInDisplayCutoutMode = cheia ? WindowManager.LayoutParams.LAYOUT_IN_DISPLAY_CUTOUT_MODE_SHORT_EDGES
                 : WindowManager.LayoutParams.LAYOUT_IN_DISPLAY_CUTOUT_MODE_DEFAULT;
@@ -75,6 +91,16 @@ public class MainActivity extends Activity {
         getWindow().getDecorView().setSystemUiVisibility(cheia
             ? View.SYSTEM_UI_FLAG_FULLSCREEN | View.SYSTEM_UI_FLAG_HIDE_NAVIGATION | View.SYSTEM_UI_FLAG_IMMERSIVE_STICKY
             : View.SYSTEM_UI_FLAG_VISIBLE);
+        caixa.requestApplyInsets();
+    }
+
+    // Em tela cheia a página ocupa a faixa da câmera; a margem impede que a câmera cubra o tabuleiro.
+    private void afastarDaCamera(WindowInsets i) {
+        if (Build.VERSION.SDK_INT < 28) return;
+        WindowInsets raiz = getWindow().getDecorView().getRootWindowInsets();
+        DisplayCutout c = (raiz != null ? raiz : i).getDisplayCutout();
+        if (cheia && c != null) caixa.setPadding(c.getSafeInsetLeft(), c.getSafeInsetTop(), c.getSafeInsetRight(), c.getSafeInsetBottom());
+        else caixa.setPadding(0, 0, 0, 0);
     }
 
     // O teclado e a troca de app trazem as barras de volta.

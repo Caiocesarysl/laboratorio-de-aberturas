@@ -158,11 +158,10 @@ h1{font-size:clamp(2rem,4.2vw,3.25rem);max-width:24ch;letter-spacing:-.01em}
 .ferramentas button:hover{border-color:var(--fraco)}
 .ferramentas button[aria-pressed=true]{background:var(--marfim);color:var(--tinta)}
 .ferramentas svg{width:1.4rem;height:1.4rem;display:block;margin:auto;fill:currentColor;stroke:currentColor;stroke-width:2.5;stroke-linejoin:round;stroke-linecap:round}
-.ferramentas [data-virar] svg,.ferramentas [data-cheia] svg,.nav svg{fill:none}
-[data-cheia] svg+svg,.cheia [data-cheia] svg:first-child{display:none}
-.cheia [data-cheia] svg+svg{display:block}
+.ferramentas [data-virar] svg,.nav svg{fill:none}
+.sair-cheia{display:none}
 .ferramentas [data-virar] svg{stroke-width:2}
-.analise{min-height:13rem;padding-bottom:.6rem;border-bottom:1px solid var(--borda)}
+.analise{min-height:7rem;padding-bottom:.6rem;border-bottom:1px solid var(--borda)}
 .pv{padding:.1rem 0 .5rem}
 .pv+.pv{padding-top:.5rem;border-top:1px solid var(--borda)}
 .pv-topo{display:flex;align-items:center;gap:.6rem}
@@ -180,6 +179,14 @@ h1{font-size:clamp(2rem,4.2vw,3.25rem);max-width:24ch;letter-spacing:-.01em}
 .pv [data-k].ativo{background:var(--lance);color:var(--tinta);outline:0}
 .pv [data-k].ativo em{color:var(--tinta)}
 .pv-nota{font-size:var(--t1);margin-top:.5rem}
+.pv-mais{flex:none;padding:.3rem .65rem;border:1px solid var(--borda);border-radius:4px;color:var(--fraco);font-size:var(--t1);font-weight:700;white-space:nowrap}
+.pv-mais:hover{color:var(--marfim);border-color:var(--fraco)}
+/* Resumida, a continuação ocupa uma linha só: os lances que não cabem ficam para "Mais". */
+.resumida .pv-cont{height:1.9rem;overflow:hidden;align-items:center}
+.pv-outras{display:flex;align-items:center;gap:.4rem;font-size:var(--t2)}
+.pv-outras span{color:var(--fraco)}
+.pv-outras button{padding:.2rem .55rem;border-radius:4px;background:var(--mesa);font-weight:700;white-space:nowrap}
+.pv-outras em{font-style:normal;font-weight:500;color:var(--fraco)}
 .jogo.previa .tabuleiro{outline:3px solid var(--lance);outline-offset:2px}
 
 .roteiro{min-width:0}
@@ -257,25 +264,36 @@ progress::-moz-progress-bar{background:var(--lance)}
   .roteiro nav a{flex:0 0 auto;max-width:15rem;border-left:0;border-bottom:4px solid var(--borda)}
   .achados{max-height:12rem}
 }
-@media(max-width:50rem){
+/* Celular em pé e janelas estreitas. O celular deitado tem regra própria, logo abaixo. */
+@media(max-width:36rem),(max-width:50rem) and (min-height:32.01rem){
   .mesa,.mesa.com-motor{grid-template-columns:minmax(0,1fr)}
   .campo{width:100%;min-width:0}
   .licao,.fala{min-height:0}
   .ferramentas,.nav{gap:.35rem}
-  .ferramentas button{padding:0 .35rem;min-width:2.35rem}
-  .nav [data-nav=ant],.nav [data-nav=prox]{flex-grow:1.7}
-  .analise{min-height:11rem}
+  /* Todos os botões da barra dividem a largura por igual; "Análise" ocupa o tamanho da palavra. */
+  .nav{flex:4}
+  .ferramentas>button{flex:1}
+  .espaco~button{flex:0 0 3.5rem}
+  .ferramentas button{padding:0;min-width:0}
+  .ferramentas [data-motor]{flex:none;padding:0 .6rem;font-size:var(--t2)}
+  /* A barra de avaliação vira um fio ao lado do tabuleiro: o número já está logo abaixo. */
+  .jogo{gap:.35rem}
+  .barra{width:.6rem}
+  .barra span{display:none}
+  .com-mesa .marca span span{display:none}
   /* Celular: o menu vira uma barra embaixo, ao alcance do polegar. */
   :root{--barra:calc(3.6rem + env(safe-area-inset-bottom,0px))}
   body{padding-bottom:var(--barra)}
   .topo{padding-block:.15rem;column-gap:.5rem}
-  .marca{font-size:clamp(1rem,4.7vw,1.25rem)}
+  .marca{font-size:min(4.7vw,1.25rem)}
   .topo nav{position:fixed;inset:auto 0 0;z-index:20;height:var(--barra);padding-bottom:env(safe-area-inset-bottom,0px);margin:0;gap:0;background:var(--mesa);border-top:1px solid var(--borda)}
   .topo nav a{flex:1;min-width:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.1rem;padding:0;border:0;color:var(--fraco);font-size:var(--t1)}
   .topo nav a[aria-current]{color:var(--lance)}
   .topo nav svg{display:block}
   .volta+h2{display:inline;margin-left:.75rem}
-  .roteiro nav{margin-top:.5rem}
+  .roteiro nav{margin-top:.35rem}
+  .roteiro nav a{max-width:13rem;padding:.3rem .75rem}
+  .roteiro nav b,.roteiro nav small{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
   .mesa{padding-top:.75rem;gap:1rem}
   .aula{grid-template-columns:7rem 1fr}
   .hoje{grid-template-columns:7rem 1fr;padding:1rem}
@@ -284,10 +302,28 @@ progress::-moz-progress-bar{background:var(--lance)}
   .filtros .busca{flex-basis:100%}
   .filtros select,.filtros .bt{flex:1 1 9rem;min-width:0;width:0;max-width:none}
 }
-@media(max-width:24.500rem){
-  .ferramentas,.nav{gap:.25rem}
-  .ferramentas button{min-width:2rem;padding:0 .1rem}
-  .ferramentas [data-motor]{flex:0 0 3.300rem;font-size:var(--t1)}
+@media(max-width:24.500rem){.ferramentas,.nav{gap:.25rem}}
+/* Celular deitado: tabuleiro da altura da tela, botões em coluna ao lado dele, menu na barra de cima. */
+@media(min-width:36.01rem) and (max-width:64rem) and (max-height:32rem){
+  .topo{padding-block:0}
+  .topo nav{gap:1rem}
+  .topo nav a{font-size:var(--t2)}
+  .marca>span{display:none}
+  .com-mesa main{min-height:calc(100dvh - 2.8rem)}
+  .mesa,.mesa.com-motor{--lado:calc(100dvh - 3.9rem - var(--extra));grid-template-columns:auto minmax(0,1fr);gap:.75rem;padding:.5rem .75rem}
+  .mesa .roteiro{order:3}
+  .campo{width:calc(var(--lado) + 3.35rem);min-width:0;display:grid;grid-template-columns:minmax(0,1fr) 3rem;gap:0 .35rem}
+  .relogios{grid-column:1/-1}
+  .jogo{gap:.35rem}
+  .barra{width:.6rem}
+  .barra span{display:none}
+  .ferramentas,.nav{flex-direction:column;gap:.25rem;margin:0;min-width:0}
+  .ferramentas button{min-height:0;flex:1 1 0;padding:0;overflow:hidden}
+  .ferramentas .nav{flex:4}
+  .ferramentas .espaco{flex:0}
+  .ferramentas .espaco~button{flex:none;min-height:2.875rem}
+  .ferramentas [data-motor]{font-size:.8rem}
+  .licao,.fala{min-height:0}
 }
 @media(pointer:coarse){
   .planilha button,.resumo-rv button,.seguintes button{min-height:2.5rem;min-width:2.5rem}
@@ -301,21 +337,24 @@ progress::-moz-progress-bar{background:var(--lance)}
 .cheia,.cheia body{overflow:hidden}
 .cheia body{padding:0}
 .cheia .topo,.cheia .roteiro,.cheia .baixar-app{display:none}
-.cheia .mesa,.cheia .mesa.com-motor{--lado:min(calc(100dvh - 5.75rem - var(--extra)),calc(100vw - 25rem));position:fixed;inset:0;z-index:30;background:var(--feltro);overflow:auto;grid-template-columns:auto minmax(19rem,34rem);align-content:center;padding:.75rem 1.25rem}
+.cheia .sair-cheia{display:grid;position:fixed;top:.4rem;right:.5rem;z-index:31;background:var(--mesa);border:1px solid var(--borda);color:var(--marfim)}
+.sair-cheia svg{width:1.5rem;height:1.5rem;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linejoin:round;stroke-linecap:round}
+.cheia .mesa,.cheia .mesa.com-motor{--lado:min(calc(100dvh - 5.75rem - var(--extra)),calc(100vw - 28rem));position:fixed;inset:0;z-index:30;background:var(--feltro);overflow:auto;grid-template-columns:auto minmax(19rem,34rem);align-content:center;padding:.75rem 4rem .75rem 1.25rem}
 .cheia .campo{width:var(--lado)}
 .cheia .lateral{max-height:calc(100dvh - 1.5rem);overflow:auto;overscroll-behavior:contain;padding:.25rem}
 .cheia .lateral>*{flex:none}
 @media(max-width:50rem) and (orientation:portrait),(max-aspect-ratio:1/1){
-  .cheia .mesa,.cheia .mesa.com-motor{--lado:min(calc(100vw - 1rem),calc(100dvh - 9rem - var(--extra)));grid-template-columns:minmax(0,1fr);justify-items:center;align-content:start;gap:.75rem;padding:max(.5rem,env(safe-area-inset-top)) .5rem .5rem}
+  .cheia .mesa,.cheia .mesa.com-motor{--lado:min(calc(100vw - 1rem),calc(100dvh - 12rem - var(--extra)));grid-template-columns:minmax(0,1fr);justify-items:center;align-content:start;gap:.75rem;padding:3.6rem .5rem .5rem}
   .cheia .lateral{width:100%;max-width:44rem;max-height:none;overflow:visible;padding:0 .5rem 1rem}
 }
 /* Celular deitado: a altura vale ouro, e os botões vão para o lado do tabuleiro. */
 @media(max-height:32rem) and (orientation:landscape){
-  .cheia .mesa,.cheia .mesa.com-motor{--lado:calc(100dvh - 1rem - var(--extra));grid-template-columns:auto minmax(0,1fr);gap:.75rem;padding:.5rem max(.5rem,env(safe-area-inset-right)) .5rem max(.5rem,env(safe-area-inset-left))}
+  .cheia .mesa,.cheia .mesa.com-motor{--lado:calc(100dvh - 1rem - var(--extra));grid-template-columns:auto minmax(0,1fr);gap:.75rem;padding:.5rem 3.75rem .5rem .5rem}
   .cheia .campo{width:calc(var(--lado) + 3.35rem);display:grid;grid-template-columns:minmax(0,1fr) 3rem;gap:0 .35rem}
   .cheia .relogios{grid-column:1/-1}
   .cheia .ferramentas,.cheia .nav{flex-direction:column;gap:.25rem;margin:0;min-width:0}
-  .cheia .ferramentas button{min-height:0;flex:1 1 0;padding:0;font-size:var(--t1);overflow:hidden}
+  .cheia .ferramentas button{min-height:0;flex:1 1 0;padding:0;overflow:hidden}
+  .cheia .ferramentas [data-motor]{font-size:.8rem}
   .cheia .ferramentas .nav{flex:4}
   .cheia .ferramentas .espaco{flex:0}
   .cheia .lateral{max-height:calc(100dvh - 1rem)}
