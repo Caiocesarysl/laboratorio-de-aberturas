@@ -1,0 +1,237 @@
+// Aberturas e variantes que dá para escolher antes de jogar contra o computador (tela Jogar).
+// # id | Nome | Grupo | lances até a posição que define a abertura
+// Nome da variante | lances até a posição que define a variante
+// Uma abertura pode ter mais de uma posição de entrada, separadas por ";". Linhas com "+" só ensinam ao mapa outra
+// ordem de lances que a base de nomes não traz.
+// Lances em inglês, sem numeração. A posição é o que vale: chegar nela por outra ordem de lances também conta.
+// O id e os nomes ficam guardados na escolha do usuário: mudar um deles desfaz a escolha.
+
+# gambito-da-dama | Gambito da Dama | Peão da dama | d4 d5 c4
+Aceito | d4 d5 c4 dxc4
+Recusado | d4 d5 c4 e6
+Recusado, Variante das Trocas | d4 d5 c4 e6 Nc3 Nf6 cxd5
+Recusado, com Bg5 e ...Be7 | d4 d5 c4 e6 Nc3 Nf6 Bg5 Be7
+Defesa Tarrasch | d4 d5 c4 e6 Nc3 c5
+Defesa Eslava | d4 d5 c4 c6
+Semi-Eslava | d4 d5 c4 c6 Nf3 Nf6 Nc3 e6
+Contragambito Albin | d4 d5 c4 e5
+Defesa Chigorin | d4 d5 c4 Nc6
+
+# eslava | Defesa Eslava | Peão da dama | d4 d5 c4 c6
+Variante Tcheca (...dxc4 e ...Bf5) | d4 d5 c4 c6 Nf3 Nf6 Nc3 dxc4 a4 Bf5
+Semi-Eslava | d4 d5 c4 c6 Nf3 Nf6 Nc3 e6
+Semi-Eslava, Merano | d4 d5 c4 c6 Nf3 Nf6 Nc3 e6 e3 Nbd7 Bd3 dxc4 Bxc4 b5
+Variante das Trocas | d4 d5 c4 c6 cxd5
+Eslava com ...a6 | d4 d5 c4 c6 Nf3 Nf6 Nc3 a6
+
+# londres | Sistema Londres | Peão da dama | d4 d5 Bf4 ; d4 Nf6 Bf4 ; d4 Nf6 Nf3 g6 Bf4 ; d4 Nf6 Nf3 e6 Bf4
+Contra ...d5 e ...c5 | d4 d5 Bf4 Nf6 Nf3 c5
+Contra ...d5 e ...e6 | d4 d5 Bf4 Nf6 Nf3 e6
+Contra a Índia do Rei (...g6) | d4 Nf6 Bf4 g6 Nf3
++ d4 d5 Bf4 Nf6 e3 c5 Nf3
++ d4 d5 Bf4 Nf6 e3 e6 Nf3
++ d4 d5 Bf4 c5 e3 Nf6 Nf3
++ d4 d5 Bf4 e6 e3 Nf6 Nf3
+
+# jobava | Jobava-Londres e Veresov | Peão da dama | d4 d5 Nc3 ; d4 Nf6 Nc3 d5
+Jobava-Londres (3.Bf4) | d4 d5 Nc3 Nf6 Bf4
+Jobava contra ...e6 | d4 d5 Nc3 Nf6 Bf4 e6
+Jobava contra ...c5 | d4 d5 Nc3 Nf6 Bf4 c5
+Jobava contra ...g6 | d4 d5 Nc3 Nf6 Bf4 g6
+Ataque Veresov (3.Bg5) | d4 d5 Nc3 Nf6 Bg5
+
+# catala | Abertura Catalã | Peão da dama | d4 Nf6 c4 e6 g3
+Aberta (...dxc4) | d4 Nf6 c4 e6 g3 d5 Bg2 dxc4
+Fechada (...Be7) | d4 Nf6 c4 e6 g3 d5 Bg2 Be7 Nf3 O-O O-O Nbd7
+
+# holandesa | Defesa Holandesa | Peão da dama | d4 f5
+Stonewall | d4 f5 c4 Nf6 g3 e6 Bg2 Be7 Nf3 O-O O-O d5
+Leningrado | d4 f5 c4 Nf6 g3 g6
+Clássica | d4 f5 c4 Nf6 g3 e6 Bg2 Be7 Nf3 O-O O-O d6
+Gambito Staunton | d4 f5 e4
+
+# trompowsky | Ataque Trompowsky | Defesas índias | d4 Nf6 Bg5
+Com 2...Ce4 | d4 Nf6 Bg5 Ne4
+Com 2...e6 | d4 Nf6 Bg5 e6
+Com 2...d5 | d4 Nf6 Bg5 d5
+Com 2...c5 | d4 Nf6 Bg5 c5
+
+# nimzo-india | Defesa Nimzo-Índia | Defesas índias | d4 Nf6 c4 e6 Nc3 Bb4
+Rubinstein (4.e3) | d4 Nf6 c4 e6 Nc3 Bb4 e3
+Clássica (4.Qc2) | d4 Nf6 c4 e6 Nc3 Bb4 Qc2
+Sämisch (4.a3) | d4 Nf6 c4 e6 Nc3 Bb4 a3
+Três Cavalos (4.Nf3) | d4 Nf6 c4 e6 Nc3 Bb4 Nf3
+
+# india-da-dama | Índia da Dama | Defesas índias | d4 Nf6 c4 e6 Nf3 b6
+Fianqueto com ...Ba6 | d4 Nf6 c4 e6 Nf3 b6 g3 Ba6
+Fianqueto com ...Bb7 | d4 Nf6 c4 e6 Nf3 b6 g3 Bb7
+Petrosian (4.a3) | d4 Nf6 c4 e6 Nf3 b6 a3
+
+# india-do-rei | Índia do Rei | Defesas índias | d4 Nf6 c4 g6 Nc3 Bg7
+Clássica | d4 Nf6 c4 g6 Nc3 Bg7 e4 d6 Nf3 O-O Be2 e5
+Sämisch | d4 Nf6 c4 g6 Nc3 Bg7 e4 d6 f3
+Quatro Peões | d4 Nf6 c4 g6 Nc3 Bg7 e4 d6 f4
+Fianqueto | d4 Nf6 c4 g6 Nc3 Bg7 Nf3 d6 g3
+Averbakh | d4 Nf6 c4 g6 Nc3 Bg7 e4 d6 Be2 O-O Bg5
+
+# grunfeld | Defesa Grünfeld | Defesas índias | d4 Nf6 c4 g6 Nc3 d5
+Variante das Trocas | d4 Nf6 c4 g6 Nc3 d5 cxd5 Nxd5 e4
+Sistema Russo | d4 Nf6 c4 g6 Nc3 d5 Nf3 Bg7 Qb3
+Com 4.Bf4 | d4 Nf6 c4 g6 Nc3 d5 Bf4
+
+# benoni-benko | Benoni e Gambito Benko | Defesas índias | d4 Nf6 c4 c5
+Benoni Moderna | d4 Nf6 c4 c5 d5 e6 Nc3 exd5 cxd5 d6
+Gambito Benko | d4 Nf6 c4 c5 d5 b5
+Gambito Benko Aceito | d4 Nf6 c4 c5 d5 b5 cxb5 a6 bxa6
+Benoni Tcheca | d4 Nf6 c4 c5 d5 e5
+
+# budapeste | Gambito Budapeste | Gambitos | d4 Nf6 c4 e5
+Principal (3...Ng4) | d4 Nf6 c4 e5 dxe5 Ng4
+Rubinstein (4.Bf4) | d4 Nf6 c4 e5 dxe5 Ng4 Bf4
+Fajarowicz (3...Ne4) | d4 Nf6 c4 e5 dxe5 Ne4
+
+# blackmar-diemer | Gambito Blackmar-Diemer | Gambitos | d4 d5 e4
+Aceito | d4 d5 e4 dxe4 Nc3 Nf6 f3 exf3
+Defesa Bogoljubow | d4 d5 e4 dxe4 Nc3 Nf6 f3 exf3 Nxf3 g6
+Defesa Teichmann | d4 d5 e4 dxe4 Nc3 Nf6 f3 exf3 Nxf3 Bg4
+Defesa Euwe | d4 d5 e4 dxe4 Nc3 Nf6 f3 exf3 Nxf3 e6
+
+# siciliana | Defesa Siciliana | Jogos semiabertos | e4 c5
+Najdorf | e4 c5 Nf3 d6 d4 cxd4 Nxd4 Nf6 Nc3 a6
+Dragão | e4 c5 Nf3 d6 d4 cxd4 Nxd4 Nf6 Nc3 g6
+Clássica | e4 c5 Nf3 d6 d4 cxd4 Nxd4 Nf6 Nc3 Nc6
+Scheveningen | e4 c5 Nf3 d6 d4 cxd4 Nxd4 Nf6 Nc3 e6
+Sveshnikov | e4 c5 Nf3 Nc6 d4 cxd4 Nxd4 Nf6 Nc3 e5
+Dragão Acelerado | e4 c5 Nf3 Nc6 d4 cxd4 Nxd4 g6
+Taimanov | e4 c5 Nf3 e6 d4 cxd4 Nxd4 Nc6
+Kan | e4 c5 Nf3 e6 d4 cxd4 Nxd4 a6
+Alapin (2.c3) | e4 c5 c3
+Fechada (2.Nc3) | e4 c5 Nc3
+Gambito Smith-Morra | e4 c5 d4 cxd4 c3
+Rossolimo | e4 c5 Nf3 Nc6 Bb5
+Moscou | e4 c5 Nf3 d6 Bb5+
+Com 2.Bc4 | e4 c5 Bc4
+Grand Prix (2.Cc3 e f4) | e4 c5 Nc3 Nc6 f4 ; e4 c5 Nc3 d6 f4 ; e4 c5 Nc3 e6 f4 ; e4 c5 Nc3 g6 f4
+Com 2.f4 | e4 c5 f4
+
+# francesa | Defesa Francesa | Jogos semiabertos | e4 e6 d4 d5
+Avanço | e4 e6 d4 d5 e5
+Trocas | e4 e6 d4 d5 exd5
+Winawer | e4 e6 d4 d5 Nc3 Bb4
+Clássica | e4 e6 d4 d5 Nc3 Nf6
+Rubinstein | e4 e6 d4 d5 Nc3 dxe4
+Tarrasch | e4 e6 d4 d5 Nd2
+
+# caro-kann | Defesa Caro-Kann | Jogos semiabertos | e4 c6 d4 d5
+Clássica (4...Bf5) | e4 c6 d4 d5 Nc3 dxe4 Nxe4 Bf5
+Karpov (4...Nd7) | e4 c6 d4 d5 Nc3 dxe4 Nxe4 Nd7
+Avanço | e4 c6 d4 d5 e5
+Trocas | e4 c6 d4 d5 exd5 cxd5
+Ataque Panov | e4 c6 d4 d5 exd5 cxd5 c4
+Fantasia (3.f3) | e4 c6 d4 d5 f3
+
+# escandinava | Defesa Escandinava | Jogos semiabertos | e4 d5
+Com 3...Qa5 | e4 d5 exd5 Qxd5 Nc3 Qa5
+Com 3...Qd6 | e4 d5 exd5 Qxd5 Nc3 Qd6
+Com 3...Qd8 | e4 d5 exd5 Qxd5 Nc3 Qd8
+Moderna (2...Nf6) | e4 d5 exd5 Nf6
+
+# pirc | Defesa Pirc | Jogos semiabertos | e4 d6 d4 Nf6 Nc3 g6
+Ataque Austríaco | e4 d6 d4 Nf6 Nc3 g6 f4
+Clássica | e4 d6 d4 Nf6 Nc3 g6 Nf3
+Com 4.Be3 | e4 d6 d4 Nf6 Nc3 g6 Be3
+
+# moderna | Defesa Moderna | Jogos semiabertos | e4 g6
+Com ...a6 contra Be3 | e4 g6 d4 Bg7 Nc3 d6 Be3 a6
+Contra o Ataque Austríaco (4.f4) | e4 g6 d4 Bg7 Nc3 d6 f4
+Com ...c6 e ...d5 | e4 g6 d4 Bg7 Nc3 c6
+Contra 3.c4 | e4 g6 d4 Bg7 c4
+
+# alekhine | Defesa Alekhine | Jogos semiabertos | e4 Nf6
+Moderna | e4 Nf6 e5 Nd5 d4 d6 Nf3
+Trocas | e4 Nf6 e5 Nd5 d4 d6 c4 Nb6 exd6
+Quatro Peões | e4 Nf6 e5 Nd5 d4 d6 c4 Nb6 f4
+
+# owen | Defesa Owen | Jogos semiabertos | e4 b6
+Com 3.Bd3 | e4 b6 d4 Bb7 Bd3
+Com 3.Cc3 | e4 b6 d4 Bb7 Nc3
+
+# nimzowitsch | Defesa Nimzowitsch | Jogos semiabertos | e4 Nc6
+Com ...d5 | e4 Nc6 d4 d5
+Com ...e5 | e4 Nc6 d4 e5
+
+# italiana | Abertura Italiana | Jogos abertos | e4 e5 Nf3 Nc6 Bc4
+Giuoco Piano (3...Bc5) | e4 e5 Nf3 Nc6 Bc4 Bc5
+Giuoco Pianissimo | e4 e5 Nf3 Nc6 Bc4 Bc5 d3
+Gambito Evans | e4 e5 Nf3 Nc6 Bc4 Bc5 b4
+Dois Cavalos (3...Nf6) | e4 e5 Nf3 Nc6 Bc4 Nf6
+Dois Cavalos com 4.Ng5 | e4 e5 Nf3 Nc6 Bc4 Nf6 Ng5
+Ataque Fígado Frito | e4 e5 Nf3 Nc6 Bc4 Nf6 Ng5 d5 exd5 Nxd5 Nxf7
+
+# ruy-lopez | Ruy López (Espanhola) | Jogos abertos | e4 e5 Nf3 Nc6 Bb5
+Fechada | e4 e5 Nf3 Nc6 Bb5 a6 Ba4 Nf6 O-O Be7
+Aberta (...Nxe4) | e4 e5 Nf3 Nc6 Bb5 a6 Ba4 Nf6 O-O Nxe4
+Berlinense | e4 e5 Nf3 Nc6 Bb5 Nf6
+Trocas | e4 e5 Nf3 Nc6 Bb5 a6 Bxc6
+Ataque Marshall | e4 e5 Nf3 Nc6 Bb5 a6 Ba4 Nf6 O-O Be7 Re1 b5 Bb3 O-O c3 d5
+Steinitz (3...d6) | e4 e5 Nf3 Nc6 Bb5 d6
+Schliemann (3...f5) | e4 e5 Nf3 Nc6 Bb5 f5
+
+# escocesa | Abertura Escocesa | Jogos abertos | e4 e5 Nf3 Nc6 d4
+Clássica (4...Bc5) | e4 e5 Nf3 Nc6 d4 exd4 Nxd4 Bc5
+Schmidt (4...Nf6) | e4 e5 Nf3 Nc6 d4 exd4 Nxd4 Nf6
+Mieses | e4 e5 Nf3 Nc6 d4 exd4 Nxd4 Nf6 Nxc6 bxc6 e5
+Gambito Escocês (4.Bc4) | e4 e5 Nf3 Nc6 d4 exd4 Bc4
+
+# quatro-cavalos | Quatro Cavalos | Jogos abertos | e4 e5 Nf3 Nc6 Nc3 Nf6
+Espanhola (4.Bb5) | e4 e5 Nf3 Nc6 Nc3 Nf6 Bb5
+Escocesa (4.d4) | e4 e5 Nf3 Nc6 Nc3 Nf6 d4
+Gambito Halloween | e4 e5 Nf3 Nc6 Nc3 Nf6 Nxe5
+
+# petroff | Defesa Petroff (Russa) | Jogos abertos | e4 e5 Nf3 Nf6
+Clássica (3.Nxe5 d6) | e4 e5 Nf3 Nf6 Nxe5 d6
+Ataque Steinitz (3.d4) | e4 e5 Nf3 Nf6 d4
+Gambito Stafford | e4 e5 Nf3 Nf6 Nxe5 Nc6
+
+# philidor | Defesa Philidor | Jogos abertos | e4 e5 Nf3 d6
+Hanham | e4 e5 Nf3 d6 d4 Nd7
+Trocas | e4 e5 Nf3 d6 d4 exd4
+Com 3...Nf6 | e4 e5 Nf3 d6 d4 Nf6
+
+# viena | Abertura Vienense | Jogos abertos | e4 e5 Nc3
+Gambito Vienense | e4 e5 Nc3 Nf6 f4
+Com 3.Bc4 | e4 e5 Nc3 Nf6 Bc4
+Frankenstein-Drácula | e4 e5 Nc3 Nf6 Bc4 Nxe4 Qh5 Nd6 Bb3 Nc6
+
+# bispo | Abertura do Bispo | Jogos abertos | e4 e5 Bc4
+Defesa Berlim (2...Cf6) | e4 e5 Bc4 Nf6
+Lenta, com d3 | e4 e5 Bc4 Nf6 d3
+Gambito Urusov | e4 e5 Bc4 Nf6 d4 exd4 Nf3
+Clássica (2...Bc5) | e4 e5 Bc4 Bc5
+
+# gambito-do-rei | Gambito do Rei | Gambitos | e4 e5 f4
+Aceito | e4 e5 f4 exf4
+Aceito, Kieseritzky | e4 e5 f4 exf4 Nf3 g5 h4 g4 Ne5
+Defesa Moderna (3...d5) | e4 e5 f4 exf4 Nf3 d5
+Gambito do Bispo | e4 e5 f4 exf4 Bc4
+Recusado (2...Bc5) | e4 e5 f4 Bc5
+Contragambito Falkbeer | e4 e5 f4 d5
+
+# gambito-dinamarques | Gambito Dinamarquês | Gambitos | e4 e5 d4 exd4 c3
+Aceito | e4 e5 d4 exd4 c3 dxc3 Bc4
+Recusado (3...d5) | e4 e5 d4 exd4 c3 d5
+
+# inglesa | Abertura Inglesa | Aberturas de flanco | c4
+Siciliana Invertida (1...e5) | c4 e5
+Quatro Cavalos | c4 e5 Nc3 Nf6 Nf3 Nc6
+Simétrica (1...c5) | c4 c5
+Com 1...Nf6 | c4 Nf6
+
+# reti | Réti | Aberturas de flanco | Nf3 d5
+Gambito Réti (2.c4) | Nf3 d5 c4
+Gambito Réti Aceito | Nf3 d5 c4 dxc4
+Ataque Índio do Rei | Nf3 d5 g3
+
+# bird | Abertura Bird | Aberturas de flanco | f4
+Holandesa Invertida (1...d5) | f4 d5
+Gambito From | f4 e5

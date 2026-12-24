@@ -1,14 +1,18 @@
 // Monta taticas/taticas.json: golpes curtos da base de quebra-cabeças do Lichess (domínio público, CC0) que nasceram
 // das aberturas das aulas, entre o 4º e o 11º lance. Lê a cópia que o próprio Lichess publica no Hugging Face.
 // Só precisa rodar de novo para trocar a seleção. As respostas ficam em .cache/taticas/ e não são pedidas duas vezes.
-//   node scripts/buscar-taticas.mjs [por aula]
+// As aulas que já têm golpes ficam como estão, porque o progresso do usuário está preso a eles; "tudo" escolhe todos de novo.
+//   node scripts/buscar-taticas.mjs [por aula] [tudo]
 import fs from 'node:fs';
 import { Chess } from 'chess.js';
 import { lerAulas } from './ler-aulas.mjs';
 
 const POR_AULA = +process.argv[2] || 20, LANCES = [4, 5, 6, 7, 8, 9, 10, 11], POR_VEZ = 4;
+const atuais = process.argv[3] === 'tudo' ? [] : JSON.parse(fs.readFileSync('taticas/taticas.json', 'utf8')), usados = new Set(atuais.map(t => t.id));
 // Quais nomes de abertura (na forma do Lichess) pertencem a cada aula. A primeira aula que casar fica com o golpe.
 const DE = [
+  ['siciliana-bispo-f4', /^Sicilian_Defense_(Grand_Prix|McDonnell|Bowdler)/], ['moderna', /^Modern_Defense/], ['bispo', /^Bishops_Opening/], ['owen-nimzowitsch', /^(Owen_Defense|Nimzowitsch_Defense)/],
+  ['jobava', /^(Rapport-Jobava_System|Queens_Pawn_Game_(Chigorin|Veresov|Levitsky)|Richter-Veresov)/], ['trompowsky', /^Trompowsky_Attack/],
   ['anti-siciliana', /^Sicilian_Defense_(Alapin|Smith-Morra|Closed|Grand_Prix|McDonnell|Moscow|Bowdler|Wing_Gambit|Mongoose)/], ['siciliana', /^Sicilian_Defense/],
   ['petroff', /^Russian_Game/], ['philidor', /^Philidor_Defense/], ['letao', /^(Latvian_Gambit|Kings_Knight_Opening_Latvian)/], ['italiana', /^Italian_Game/], ['ruy-lopez', /^Ruy_Lopez/], ['escocesa', /^Scotch_Game/],
   ['quatro-cavalos', /^(Four_Knights_Game|Three_Knights)/], ['viena', /^Vienna_Game/], ['gambito-do-rei', /^Kings_Gambit/], ['gambito-dinamarques', /^(Danish_Gambit|Center_Game)/],
@@ -45,6 +49,7 @@ console.log(`${todos.length} quebra-cabeças lidos.`);
 const GOLPES = ['smotheredMate', 'mateIn1', 'mateIn2', 'mateIn3', 'fork', 'discoveredAttack', 'discoveredCheck', 'doubleCheck', 'pin', 'skewer', 'trappedPiece', 'deflection', 'attraction', 'capturingDefender', 'intermezzo', 'xRayAttack', 'clearance', 'interference', 'sacrifice', 'attackingF2F7', 'hangingPiece', 'exposedKing', 'kingsideAttack', 'advancedPawn', 'promotion', 'defensiveMove', 'quietMove'];
 const por = new Map(aulas.map(a => [a.id, new Map()]));
 for (const p of todos) {
+  if (usados.has(p.id)) continue;
   const aula = DE.find(([, r]) => p.ab.some(t => r.test(t)))?.[0], ucis = p.s.split(' '); if (!aula || ucis.length > 6) continue;
   const golpes = GOLPES.filter(g => p.temas.includes(g)); if (!golpes.length) continue;
   const j = new Chess(p.f); try { ucis.forEach(u => j.move({ from: u.slice(0, 2), to: u.slice(2, 4), promotion: u[4] })); } catch { continue; }
@@ -52,6 +57,7 @@ for (const p of todos) {
 }
 const saida = [];
 for (const a of aulas) {
+  const tem = atuais.filter(t => t.a === a.id); if (tem.length) { saida.push(...tem); continue; }
   // Prefere os que nascem cedo e são do lado estudado, sem repetir demais o mesmo golpe.
   const nota = x => (x.vez === a.lado ? 6 : 0) - x.cedo + x.gosto / 10 + Math.log10(x.vezes), fila = [...por.get(a.id).values()].sort((x, y) => nota(y) - nota(x) || (x.id < y.id ? -1 : 1));
   const escolhidos = [], conta = {}, finais = new Set();

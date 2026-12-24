@@ -6,7 +6,7 @@ import { Mesa, centrar } from './mesa.js';
 import { lance, numero, esc } from '../notacao.js';
 import { CATEGORIAS, CATEGORIA } from '../revisao.mjs';
 import { carregar, guardar, revisarPartida, idRota, REVISAO } from '../meujogo.js';
-import { NIVEIS } from './jogar.js';
+import { NIVEIS } from '../niveis.mjs';
 
 const RES = { '1-0': '1\u2060–\u20600', '0-1': '0\u2060–\u20601', '1/2-1/2': '½\u2060–\u2060½' }; // o \u2060 impede o resultado de se partir entre duas linhas
 const NOTAVEL = 'BEIRPC', ERROS = 'IRPC';

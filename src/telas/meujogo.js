@@ -28,7 +28,7 @@ export function telaMeuJogo(el) {
       <p>Importe suas partidas do Lichess ou do Chess.com. O app mostra em que lance você sai das linhas das aulas, onde os adversários tiram você da teoria e como você vai em cada abertura.</p></div></header>
       <form class="importar"><fieldset><legend>Onde você joga</legend>
         <label><input type="radio" name="site" value="lichess" checked> Lichess</label><label><input type="radio" name="site" value="chesscom"> Chess.com</label></fieldset>
-        <label>Seu nome de usuário <input name="usuario" required autocomplete="username" spellcheck="false" value="${esc(anterior.usuario || '')}"></label>
+        <label>Seu nome de usuário <input name="usuario" required autocomplete="username" autocapitalize="none" autocorrect="off" spellcheck="false" placeholder="Como aparece no seu perfil" value="${esc(anterior.usuario || '')}"></label>
         <label>Quantas partidas recentes <select name="max"><option>100</option><option selected>200</option><option>500</option><option>1000</option></select></label>
         <button class="bt forte">Importar partidas</button>
         <p class="recado erro-texto" role="alert">${esc(erro)}</p>

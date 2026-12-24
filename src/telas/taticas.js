@@ -3,9 +3,11 @@ import { Chess } from 'chess.js';
 import { aulas, taticas, idTatica } from '../livro.js';
 import { miniatura } from '../tabuleiro.js';
 import { Mesa } from './mesa.js';
-import { lance, numero, esc, caminhoFen } from '../notacao.js';
+import { lance, numero, esc, limpo, caminhoFen } from '../notacao.js';
 import { registro, concluir, vencida, dominada, emDias } from '../progresso.js';
 import { repertorio } from '../repertorio.js';
+import { tocar } from '../som.js';
+import { caixa, termos, combina } from '../busca.js';
 
 const POR_SESSAO = 10;
 // Cada golpe em uma frase. Os nomes são os da base do Lichess.
@@ -55,10 +57,13 @@ function lista(el) {
   el.innerHTML = `<div class="catalogo"><header class="abre"><div><h1>Táticas das aberturas</h1>
       <p>${taticas.length} golpes curtos de partidas reais, separados pela abertura de onde nasceram. ${feitas ? `Você já fez ${feitas}.` : 'Escolha a abertura que você joga e aprenda a reconhecê-los.'}</p></div>
       <div class="retomar">${hoje ? `<a class="bt forte" href="#/taticas/hoje">Revisar ${hoje} de hoje</a>` : ''}${rep ? `<a class="bt ${hoje ? '' : 'forte'}" href="#/taticas/repertorio">Do meu repertório</a>` : ''}<a class="bt ${hoje || rep ? '' : 'forte'}" href="#/taticas/todas">Misturar todas</a></div></header>
+    <form class="filtros" role="search">${caixa({ dica: 'Buscar abertura', rotulo: 'Buscar táticas de uma abertura' })}</form>
     <div class="grade taticas">${aulas.filter(a => de(a).length).map(a => {
       const v = de(a), n = v.length - novas(v).length, dom = v.filter(t => dominada(idTatica(t))).length, h = paraHoje(v).length;
       return `<a class="aula" data-id="${a.id}" href="#/taticas/${a.id}">${miniatura(a.fen, a.lado)}<div><h3>${a.nome}</h3><p>${plural(v.length, 'golpe', 'golpes')}${n ? `, ${n} ${n === 1 ? 'feito' : 'feitos'}` : ''}</p><small>${h ? `${h} para revisar hoje` : dom ? plural(dom, 'dominado', 'dominados') : `Dificuldade de ${v[0].n} a ${v.at(-1).n}`}</small>
-        <span class="fileira" aria-hidden="true">${v.map(t => { const k = idTatica(t); return `<i class="${vencida(k) ? 'rever' : dominada(k) ? 'dominada' : registro(k)?.etapa ? 'treinada' : ''}"></i>`; }).join('')}</span></div></a>`; }).join('')}</div></div>`;
+        <span class="fileira" aria-hidden="true">${v.map(t => { const k = idTatica(t); return `<i class="${vencida(k) ? 'rever' : dominada(k) ? 'dominada' : registro(k)?.etapa ? 'treinada' : ''}"></i>`; }).join('')}</span></div></a>`; }).join('')}</div><p class="vazio" hidden>Nenhuma abertura com esse nome tem táticas.</p></div>`;
+  const f = el.querySelector('form'); f.onsubmit = e => e.preventDefault();
+  f.oninput = () => { const ts = termos(f.busca.value); let n = 0; el.querySelectorAll('.taticas .aula').forEach(c => { c.hidden = !combina(limpo(c.querySelector('h3').textContent), ts); n += !c.hidden; }); el.querySelector('.vazio').hidden = n > 0; };
 }
 
 function sessao(el, qual, a, grupo) {
@@ -113,7 +118,7 @@ function sessao(el, qual, a, grupo) {
     quadro(`Jogue ${lance(new Chess(jogo.fen()).move(deUci(m[k])).san)}`, `${antes} Faça o lance da seta para continuar.`, 'dica');
   }
   function acertou(r) {
-    const primeira = !erros && !ajuda, dias = concluir(idTatica(t), primeira); if (primeira) acertos++; n++; roteiro();
+    const primeira = !erros && !ajuda, dias = concluir(idTatica(t), primeira); if (primeira) acertos++; n++; roteiro(); setTimeout(() => { if (vivo) tocar('certo'); }, 220);
     const j = new Chess(t.f), base = (+t.f.split(' ')[5] - 1) * 2 + (t.f.split(' ')[1] === 'w' ? 0 : 1);
     const linha = m.map((u, i) => { const s = j.move(deUci(u)).san; return `${(base + i) % 2 === 0 || !i ? `${numero(base + i)} ` : ''}${lance(s)}`; }).join(' ');
     const nomes = t.g.map(g => GOLPES[g]).filter(Boolean), aula = aulas.find(x => x.id === t.a), pos = new Chess(t.f); pos.move(deUci(m[0]));

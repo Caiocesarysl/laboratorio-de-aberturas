@@ -7,6 +7,7 @@ import { Mesa, planilha, centrar } from './mesa.js';
 import { rota, animarCartoes } from './catalogo.js';
 import { blocoNota, ligarNotas } from './anotacoes.js';
 import { lance, texto, numero, casas, rotas, esc, limpo } from '../notacao.js';
+import { caixa, termos, combina, realcar } from '../busca.js';
 import { idPartida, registro, concluir, vencida, marcarPartida, emDias } from '../progresso.js';
 
 const filtro = { busca: '', grupo: '', jogador: '', tipo: '' }, PAGINA = 48;
@@ -59,7 +60,7 @@ export function listaPartidas(el, jogador) {
   el.innerHTML = `<div class="catalogo"><header class="abre inicio"><div><h1>Estude as partidas que fizeram história</h1>
       <p>${partidas.length.toLocaleString('pt-BR')} partidas dos grandes enxadristas, de ${Math.min(...partidas.map(p => p.ano))} a ${Math.max(...partidas.map(p => p.ano))}. ${comentadas} delas têm contexto, ideia central e os momentos decisivos comentados; as outras formam o acervo, para rever lance a lance com o Stockfish e jogar no modo adivinhe.</p></div>
       ${retomar}</header>
-    <form class="filtros" role="search"><input type="search" name="busca" placeholder="Buscar jogador, ano, torneio ou abertura" aria-label="Buscar partida" value="${esc(filtro.busca)}">
+    <form class="filtros" role="search">${caixa({ dica: 'Buscar jogador, ano, torneio ou abertura', rotulo: 'Buscar partida', valor: filtro.busca })}
       <select name="jogador" aria-label="Enxadrista"><option value="">Todos os enxadristas</option>${enxadristas.map(([n, c]) => `<option value="${esc(n)}">${esc(n)} (${c})</option>`).join('')}</select>
       <select name="grupo" aria-label="Época"><option value="">Todas as épocas</option>${grupos.map(g => `<option>${esc(g)}</option>`).join('')}</select>
       <select name="tipo" aria-label="Tipo"><option value="">Comentadas e acervo</option><option value="c">Só as comentadas</option><option value="a">Só o acervo</option><option value="j">Já jogadas no adivinhe</option><option value="n">Ainda não jogadas</option></select><button type="button" class="bt" data-sortear>Sortear uma</button></form>
@@ -69,20 +70,22 @@ export function listaPartidas(el, jogador) {
   let limite = PAGINA, achadas = [];
   f.querySelector('[data-sortear]').onclick = () => { if (achadas.length) location.hash = `#/partida/${achadas[Math.floor(Math.random() * achadas.length)].id}`; };
   f.oninput = () => { Object.assign(filtro, { grupo: f.grupo.value, busca: f.busca.value, jogador: f.jogador.value, tipo: f.tipo.value }); limite = PAGINA; listar(); };
+  cont.onclick = e => { if (e.target.closest('[data-tudo]')) { f.busca.value = f.grupo.value = f.jogador.value = f.tipo.value = ''; f.oninput(); f.busca.focus({ preventScroll: true }); } };
   alvo.onclick = e => { if (e.target.closest('[data-mais]')) { limite += PAGINA; listar(); } };
   function listar() {
-    const b = limpo(filtro.busca.trim()).split(/\s+/).filter(Boolean);
+    const b = termos(filtro.busca);
     achadas = partidas.filter(p => {
       if (filtro.grupo && p.grupo !== filtro.grupo || filtro.jogador && p.brancas !== filtro.jogador && p.negras !== filtro.jogador) return false;
       if (filtro.tipo === 'c' && !p.comentada || filtro.tipo === 'a' && p.comentada) return false;
       if ('jn'.includes(filtro.tipo || '-') && (registro(id(p))?.melhor !== undefined) !== (filtro.tipo === 'j')) return false;
       const tudo = limpo([p.titulo, p.brancas, p.negras, p.evento, p.ano, p.abertura?.[0], p.abertura?.[1], p.abertura?.[2]].join(' '));
-      return b.every(x => tudo.includes(x));
+      return combina(tudo, b);
     }).sort((x, y) => grupos.indexOf(x.grupo) - grupos.indexOf(y.grupo) || y.comentada - x.comentada || x.ano - y.ano);
-    cont.textContent = achadas.length ? `${achadas.length.toLocaleString('pt-BR')} ${achadas.length === 1 ? 'partida' : 'partidas'}${filtro.jogador ? ` de ${filtro.jogador}` : ''}` : '';
+    const filtrado = b.length || filtro.grupo || filtro.jogador || filtro.tipo;
+    cont.innerHTML = `${achadas.length.toLocaleString('pt-BR')} ${achadas.length === 1 ? 'partida' : 'partidas'}${filtro.jogador ? ` de ${esc(filtro.jogador)}` : ''}${filtrado ? ' <button class="link" data-tudo>Limpar filtros</button>' : ''}`;
     const sec = new Map();
     for (const p of achadas.slice(0, limite)) sec.set(p.grupo, [...(sec.get(p.grupo) || []), p]);
-    alvo.innerHTML = ([...sec].map(([n, ps]) => `<section><h2>${esc(n)}</h2><div class="grade">${ps.map(cartao).join('')}</div></section>`).join('')
+    alvo.innerHTML = ([...sec].map(([n, ps]) => `<section><h2>${esc(n)}</h2><div class="grade">${ps.map(p => cartao(p, b)).join('')}</div></section>`).join('')
       + (achadas.length > limite ? `<p class="mais"><button class="bt" data-mais>Mostrar mais ${Math.min(PAGINA, achadas.length - limite)} de ${achadas.length - limite} restantes</button></p>` : ''))
       || '<p class="vazio">Nenhuma partida encontrada. Tente o sobrenome de um jogador, um ano ou o nome de uma abertura.</p>';
     f.querySelector('[data-sortear]').disabled = !achadas.length;
@@ -92,10 +95,10 @@ export function listaPartidas(el, jogador) {
   return animarCartoes(alvo, pid => { const p = achar(pid); return { pos: p.pos.slice(-8), orient: p.lado }; });
 }
 
-function cartao(p) {
+function cartao(p, ts = []) {
   const r = registro(idPartida(p)), fim = p.fim;
   const estado = r?.melhor !== undefined ? ` Sua melhor nota: ${r.melhor}.` : '';
-  return `<a class="aula partida" data-id="${p.id}" href="#/partida/${p.id}">${miniatura(fim, p.lado)}<div><h3>${esc(p.titulo)}${p.comentada ? ' <span class="selo">Comentada</span>' : ''}</h3><p>${ficha(p)}</p>
+  return `<a class="aula partida" data-id="${p.id}" href="#/partida/${p.id}">${miniatura(fim, p.lado)}<div><h3>${realcar(p.titulo, ts)}${p.comentada ? ' <span class="selo">Comentada</span>' : ''}</h3><p>${ficha(p)}</p>
     <small>${p.evento ? `${esc(p.evento)}, ` : ''}${p.ano}.${p.abertura ? ` ${esc(p.abertura[1])}.` : ''}${estado}</small></div></a>`;
 }
 

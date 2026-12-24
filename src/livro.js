@@ -1,8 +1,12 @@
 import { Chess } from 'chess.js';
 import { hashPos } from './hash.mjs';
+import { criarMapa } from './alvos.mjs';
 const dados = JSON.parse(document.getElementById('dados').textContent);
 export const { aulas, nomes, linhas: totalLinhas } = dados;
 const livro = new Map(dados.livro.split('\n').map(l => { const [h, n, m] = l.split('|'); return [h, [n, m]]; }));
+// Aberturas e variantes para escolher antes de jogar (dados/variantes.txt) e o mapa que leva até elas.
+export const variantes = dados.variantes || [];
+let mapa; export const mapaDoLivro = () => mapa ||= criarMapa(dados.livro, dados.ligacoes);
 export function consultar(fen) {
   const r = livro.get(hashPos(fen)); if (!r) return null;
   return { nome: r[0] === '' ? null : nomes[r[0]], lances: r[1] ? r[1].split(' ').map(x => { const i = x.lastIndexOf(':'); return { san: x.slice(0, i), n: +x.slice(i + 1) }; }) : [] };

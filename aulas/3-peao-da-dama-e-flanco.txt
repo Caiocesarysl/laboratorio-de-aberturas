@@ -210,3 +210,41 @@ cuidado: A diagonal e1-h4 fica exposta: contra o From, desenvolva primeiro o cav
 1. f4 {Controla e5.} d5 2. Nf3 Nf6 3. e3 g6 {O fianqueto é a melhor reação ao controle de e5.} 4. Be2 Bg7 5. O-O O-O 6. d3 c5 {As Brancas jogam [Qe1] e e4. As Negras têm espaço no centro.}
 == armadilha | Gambito From: mate em seis | b
 1. f4 e5!? {Aproveita a diagonal aberta.} 2. fxe5 d6 3. exd6 Bxd6 {Ameaça real: ...Qh4+.} 4. Nc3?? {Desenvolve a peça errada. Era preciso [Nf3].} Qh4+ 5. g3 Qxg3+! {Sacrifica a dama.} 6. hxg3 Bxg3# {Mate com o bispo.}
+
+# jobava | Jobava-Londres e Veresov | D00 | w | Peão da dama | Intermediário
+resumo: O Sistema Londres com o cavalo em c3: menos sólido, muito mais agressivo. O salto a b5 aparece já no quarto lance.
+ideia: Com [Nc3] as Brancas abrem mão de c4 em troca de velocidade. O cavalo e o bispo de f4 miram c7, o roque grande fica disponível, e os avanços h4 ou g4 vêm cedo. Na prima Veresov, o bispo vai a g5 para lutar por e4.
+brancas: Atacar c7 com [Nb5] e o bispo de f4 | Rocar grande e avançar os peões do lado do rei | Na Veresov, forçar e4
+negras: Golpear com ...c5 enquanto o peão c branco está bloqueado | Defender c7 com ...Ca6 sem pressa | Trocar o bispo de f4
+cuidado: Com o cavalo em c3 não há c4 nem c3 para segurar o centro | Se o ataque parar, a posição fica sem plano
+== principal | Contra ...e6: o salto a b5
+1. d4 d5 2. Nc3 {Bloqueia o próprio peão c, mas ganha tempo de desenvolvimento.} Nf6 3. Bf4 {A marca do sistema: bispo e cavalo vão mirar c7.} e6 {Sólido, mas fecha o bispo de c8.} 4. Nb5 {Ataque duplo a c7.} Na6 {A defesa correta. O cavalo fica mal colocado por um tempo.} 5. e3 Be7 6. Nf3 O-O 7. Be2 {Desenvolvimento simples. O cavalo de b5 volta a c3 quando ...c6 vier.} c6 8. Nc3 {O salto valeu: o cavalo negro continua fora do jogo em a6.}
+== variante | Contra ...c5
+1. d4 d5 2. Nc3 Nf6 3. Bf4 c5 {O golpe mais lógico: o peão c branco está preso.} 4. e3 {Mantém o centro e ameaça [Nb5].} cxd4 5. exd4 a6 {Gasta um tempo para tirar b5 do cavalo.} 6. Nf3 Nc6 7. Bd3 {Controla f5, a casa natural do bispo negro.} Bg4 {O bispo sai antes de ...e6.} 8. Be2 {Desfaz a cravada ao custo de um tempo. O plano é [Ne5], com jogo ativo na ala do rei.}
+== variante | Contra ...g6: o avanço h4
+1. d4 d5 2. Nc3 Nf6 3. Bf4 g6 4. e3 Bg7 5. h4 {O roque negro ainda nem aconteceu e o ataque já começou.} h5 {Trava o peão e cede g5.} 6. Nf3 O-O 7. Be2 c5 {Contrajogo no centro, como sempre se responde a um ataque de lado.} 8. Ne5 {Posto forte. A casa g5 e o roque grande dão planos às Brancas.}
+== variante | Contra ...Bf5: f3 e g4
+1. d4 d5 2. Nc3 Nf6 3. Bf4 Bf5 {Desenvolve por simetria, mas vira alvo.} 4. f3 {Prepara g4 e, mais tarde, e4.} e6 5. g4 {Ganha tempo sobre o bispo.} Bg6 6. h4 {Ameaça prender o bispo com h5.} h5 7. g5 Nfd7 {As Brancas têm espaço na ala do rei; as Negras respondem com ...c5.}
+== variante | Ataque Veresov (3.Bg5)
+1. d4 d5 2. Nc3 Nf6 3. Bg5 {Ataca o cavalo que controla e4.} Nbd7 {Evita peões dobrados.} 4. Nf3 h6 5. Bh4 e6 6. e4 {O avanço que dá sentido à abertura.} g5 {A única tentativa de punir: desfaz a cravada e ataca e4.} 7. Bg3 Nxe4 8. Nxe4 dxe4 9. Ne5 {Pelo peão, as Brancas têm o cavalo em e5 e a ala do rei negra enfraquecida. O motor prefere um pouco as Negras; na prática, é difícil defender.}
+== armadilha | c7 sem defesa
+1. d4 d5 2. Nc3 Nf6 3. Bf4 e6 4. Nb5 Be7?? {Desenvolve sem notar a ameaça.} 5. Nxc7+ {O cavalo está protegido pelo bispo de f4: a dama não pode tomar.} Kf8 6. Nxa8 {Torre e peão ganhos. O cavalo talvez não saia do canto, mas a conta já fecha.}
+
+# trompowsky | Ataque Trompowsky | A45 | w | Defesas índias | Intermediário
+resumo: Contra 1...Cf6, o bispo vai a g5 no segundo lance. Tira as Negras das defesas índias e da teoria delas.
+ideia: As Brancas ameaçam trocar em f6 e dobrar os peões. Se as Negras evitam com ...Ce4, perdem tempos com o cavalo; se aceitam, ficam com os dois bispos e uma estrutura pior. O nome homenageia o brasileiro Octávio Trompowsky, campeão nacional em 1939.
+brancas: Trocar em f6 quando isso estragar os peões negros | Ganhar tempo sobre o cavalo de e4 com f3 | Construir o centro com e4
+negras: Atacar b2 com ...c5 e ...Db6 | Saltar a e4 | Usar os dois bispos se houver troca em f6
+cuidado: O bispo em g5 deixa b2 sem defesa | O xeque da dama em a5 pode ganhar o bispo de g5
+== principal | 2...Ce4 e ...c5
+1. d4 Nf6 2. Bg5 {Provoca uma decisão já no segundo lance.} Ne4 {A mais jogada: foge da troca e ataca o bispo.} 3. Bf4 {Recua para uma boa diagonal. O cavalo de e4 será expulso.} c5 {Ataca d4 e abre caminho para a dama.} 4. f3 {Expulsa o cavalo e prepara e4.} Qa5+ {Xeque antes de recuar.} 5. c3 Nf6 6. d5 {Ganha espaço em vez de defender d4.} Qb6 {Ataca b2, o ponto fraco do sistema.} 7. Bc1 {Parece estranho, mas as Negras também gastaram tempos, e o centro branco fica.} e6 8. c4 {Espaço para as Brancas; jogo contra o centro para as Negras.}
+== variante | 2...Ce4 e ...d5
+1. d4 Nf6 2. Bg5 Ne4 3. Bf4 d5 {Apoia o cavalo no centro.} 4. e3 c5 5. Bd3 {Desafia o cavalo de e4.} cxd4 6. Bxe4 {Troca antes que o cavalo recue.} dxe4 7. exd4 Nc6 8. Ne2 {O peão de e4 é alvo; os dois bispos negros são a compensação.}
+== variante | 2...e6 e os dois bispos
+1. d4 Nf6 2. Bg5 e6 {Aceita a cravada.} 3. e4 {Centro completo.} h6 {Obriga a decidir.} 4. Bxf6 Qxf6 {Centro branco contra par de bispos.} 5. Nc3 d6 6. Qd2 {Prepara o roque grande.} g5 {Segura f4 e abre g7 para o bispo.} 7. O-O-O Bg7 8. g3 {Prepara f4. O rei negro ainda não tem casa definida.}
+== variante | 2...d5 com troca em f6
+1. d4 Nf6 2. Bg5 d5 3. Bxf6 {A ideia principal: estragar a estrutura.} exf6 {Abre os bispos. Tomar com o peão g também é possível.} 4. e3 Bd6 5. c4 {Ataca d5, que perdeu o apoio do peão e.} dxc4 6. Bxc4 O-O 7. Nc3 {As Brancas têm a maioria de peões no centro; as Negras, os dois bispos.}
+== variante | 2...c5 e o ataque a b2
+1. d4 Nf6 2. Bg5 c5 3. Bxf6 {Dobra os peões antes de resolver d4.} gxf6 4. d5 {Fecha a diagonal do futuro bispo de b7 e ganha espaço.} Qb6 5. Qc1 {Defende b2 sem enfraquecer nada.} f5 {Abre g7 para o bispo e segura e4.} 6. c4 Bg7 {Os peões negros são feios, mas o bispo de g7 é uma força. Jogo desequilibrado.}
+== armadilha | A partida de três lances | b
+1. d4 Nf6 2. Bg5 c6 {Parece passivo, mas abre a diagonal da dama até a5.} 3. e3?? {O lance mais natural do mundo perde uma peça.} Qa5+ {Xeque e ataque ao bispo de g5 ao mesmo tempo.} 4. c3 Qxg5 {Uma partida entre mestres terminou assim em 1984, com abandono no terceiro lance.}

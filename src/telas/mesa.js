@@ -4,11 +4,13 @@ import { Chess } from 'chess.js';
 import { analisar, parar, rotulo, fracao, pvSan, veredito } from '../motor.js';
 import { prefs, salvarPref } from '../progresso.js';
 import { lance, numero, esc } from '../notacao.js';
+import { alternar, conferir } from '../telacheia.js';
 
 const IC = {
   ini: 'M6.500 5.500v13M17.500 5.500L11 12l6.500 6.500', ant: 'M15 5.500L8.500 12l6.500 6.500', prox: 'M9 5.500l6.500 6.500L9 18.500', fim: 'M17.500 5.500v13M6.500 5.500L13 12l-6.500 6.500',
   tocar: 'M8 5l10 7-10 7z', pausar: 'M8.500 6v12M15.500 6v12',
   virar: 'M7 4v14M3.5 14.5L7 18l3.5-3.5M17 20V6M13.500 9.500L17 6l3.500 3.500',
+  cheia: 'M4.500 9V4.500H9M15 4.500h4.500V9M19.500 15v4.500H15M9 19.500H4.500V15', sair: 'M9 4.500V9H4.500M19.500 9H15V4.500M15 19.500V15h4.500M4.500 15H9v4.500',
 };
 const ic = k => `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="${IC[k]}"/></svg>`;
 const NAV = `<div class="nav">
@@ -20,13 +22,14 @@ export class Mesa {
   constructor(el, { orient, aoJogar, navegar, motor = true, assistir = false, tabuleiroPrimeiro = false }) {
     el.innerHTML = `<div class="mesa${tabuleiroPrimeiro ? ' tabuleiro-primeiro' : ''}"><aside class="roteiro"></aside>
       <section class="campo"><div class="jogo"><div class="barra" hidden><i></i><span></span></div><div></div></div>
-        <div class="ferramentas">${navegar ? NAV : '<span class="espaco"></span>'}${assistir ? `<button data-assistir aria-pressed="false"></button>` : ''}<button data-virar aria-label="Virar tabuleiro" title="Virar tabuleiro (F)">${ic('virar')}</button>${motor ? '<button data-motor aria-pressed="false" title="Análise do Stockfish (A)">Análise</button>' : ''}</div></section>
+        <div class="ferramentas">${navegar ? NAV : '<span class="espaco"></span>'}${assistir ? `<button data-assistir aria-pressed="false"></button>` : ''}<button data-virar aria-label="Virar tabuleiro" title="Virar tabuleiro (F)">${ic('virar')}</button><button data-cheia aria-label="Tela cheia">${ic('cheia')}${ic('sair')}</button>${motor ? '<button data-motor aria-pressed="false" title="Análise do Stockfish (A)">Análise</button>' : ''}</div></section>
       <section class="lateral"><div class="analise" hidden></div><div class="painel"></div></section></div>`;
     const q = s => el.querySelector(s);
     this.moldura = q('.mesa'); this.navegar = navegar; this.btAssistir = q('[data-assistir]');
     this.jogo = q('.jogo'); this.roteiro = q('.roteiro'); this.painel = q('.painel'); this.barra = q('.barra'); this.analise = q('.analise'); this.bt = q('[data-motor]');
     this.tab = new Tabuleiro(q('.jogo').lastElementChild, { orient, aoJogar });
     const virar = q('[data-virar]').onclick = () => { this.tab.virar(); this.pintarBarra(); };
+    q('[data-cheia]').onclick = alternar; conferir();
     if (navegar) {
       q('.nav').onclick = e => { const b = e.target.closest('[data-nav]'); if (b) { this.assistir(false); navegar(b.dataset.nav); } };
       this.painelClique = () => this.assistir(false);
@@ -40,6 +43,7 @@ export class Mesa {
       if (e.key === ' ' && this.btAssistir && !/BUTTON|A|SUMMARY/.test(e.target.tagName)) { e.preventDefault(); this.assistir(!this.assistindo); }
       else if (e.key.toLowerCase() === 'f') virar();
       else if (e.key.toLowerCase() === 'a') this.bt?.click();
+      else if (e.key.toLowerCase() === 't') alternar();
     };
     addEventListener('keydown', this.tecla);
     // Prévia das linhas: passar o mouse (ou tocar) num lance mostra a posição a que ele leva.
