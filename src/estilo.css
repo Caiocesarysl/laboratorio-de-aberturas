@@ -140,8 +140,8 @@ h1{font-size:clamp(2rem,4.2vw,3.25rem);max-width:24ch;letter-spacing:-.01em}
 
 /* Mesa: roteiro, tabuleiro, painel */
 .mesa{--extra:0rem;--lado:min(calc(100dvh - 9.5rem - var(--extra)),calc(100vw - 43rem),52rem);display:grid;grid-template-columns:16rem auto minmax(19rem,30rem);gap:clamp(1.25rem,2.2vw,2.25rem);justify-content:center;align-items:start;padding:1.25rem clamp(1rem,2vw,2rem) 2rem}
-/* Com a análise ligada, o tabuleiro cede um pouco de largura para as linhas do motor caberem ao lado. */
-.mesa.com-motor{--lado:min(calc(100dvh - 9.5rem - var(--extra)),calc(100vw - 48rem),52rem)}
+/* Com a análise ligada, o campo cresce a largura da barra de avaliação (1.75rem e o vão), e o tabuleiro fica do mesmo tamanho. */
+.mesa.com-motor{--lado:min(calc(100dvh - 7.25rem - var(--extra)),calc(100vw - 43rem),54.25rem)}
 .lateral{display:flex;flex-direction:column;gap:1.1rem;min-width:0}
 .campo{width:max(var(--lado),20rem)}
 .jogo{display:flex;gap:.5rem}
@@ -258,11 +258,21 @@ progress::-moz-progress-bar{background:var(--lance)}
   .hoje{max-width:36rem}
   .mesa.tabuleiro-primeiro .roteiro{order:3}
   .mesa,.mesa.com-motor{--lado:min(calc(100dvh - 19rem - var(--extra)),calc(100vw - 24rem));grid-template-columns:auto minmax(18rem,1fr)}
+  .mesa.com-motor{--lado:min(calc(100dvh - 16.75rem - var(--extra)),calc(100vw - 24rem))}
   .roteiro{grid-column:1/-1}
   .roteiro h2{margin:.25rem 0 .5rem}
   .roteiro nav{display:flex;overflow-x:auto;gap:.25rem}
   .roteiro nav a{flex:0 0 auto;max-width:15rem;border-left:0;border-bottom:4px solid var(--borda)}
   .achados{max-height:12rem}
+}
+/* Janela média: no laboratório, a busca e as opções dividem uma linha, para o tabuleiro caber inteiro. */
+@media(min-width:50.01rem) and (max-width:74rem){
+  .procura{display:flex;flex-wrap:wrap;align-items:center;gap:0 1.5rem}
+  .procura h2,.procura .achados,.procura details[open]{flex:1 0 100%}
+  .procura .busca{flex:1 1 20rem}
+  .procura .achados{order:1;margin-bottom:0}
+  .procura details[open]{order:2}
+  .procura details:not([open]) summary{margin:0}
 }
 /* Celular em pé e janelas estreitas. O celular deitado tem regra própria, logo abaixo. */
 @media(max-width:36rem),(max-width:50rem) and (min-height:32.01rem){
