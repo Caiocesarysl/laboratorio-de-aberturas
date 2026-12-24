@@ -10,7 +10,6 @@ const IC = {
   ini: 'M6.500 5.500v13M17.500 5.500L11 12l6.500 6.500', ant: 'M15 5.500L8.500 12l6.500 6.500', prox: 'M9 5.500l6.500 6.500L9 18.500', fim: 'M17.500 5.500v13M6.500 5.500L13 12l-6.500 6.500',
   tocar: 'M8 5l10 7-10 7z', pausar: 'M8.500 6v12M15.500 6v12',
   virar: 'M7 4v14M3.5 14.5L7 18l3.5-3.5M17 20V6M13.500 9.500L17 6l3.500 3.500',
-  cheia: 'M4.500 9V4.500H9M15 4.500h4.500V9M19.500 15v4.500H15M9 19.500H4.500V15', sair: 'M9 4.500V9H4.500M19.500 9H15V4.500M15 19.500V15h4.500M4.500 15H9v4.500',
 };
 const ic = k => `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="${IC[k]}"/></svg>`;
 const NAV = `<div class="nav">
@@ -22,14 +21,14 @@ export class Mesa {
   constructor(el, { orient, aoJogar, navegar, motor = true, assistir = false, tabuleiroPrimeiro = false }) {
     el.innerHTML = `<div class="mesa${tabuleiroPrimeiro ? ' tabuleiro-primeiro' : ''}"><aside class="roteiro"></aside>
       <section class="campo"><div class="jogo"><div class="barra" hidden><i></i><span></span></div><div></div></div>
-        <div class="ferramentas">${navegar ? NAV : '<span class="espaco"></span>'}${assistir ? `<button data-assistir aria-pressed="false"></button>` : ''}<button data-virar aria-label="Virar tabuleiro" title="Virar tabuleiro (F)">${ic('virar')}</button><button data-cheia aria-label="Tela cheia">${ic('cheia')}${ic('sair')}</button>${motor ? '<button data-motor aria-pressed="false" title="Análise do Stockfish (A)">Análise</button>' : ''}</div></section>
+        <div class="ferramentas">${navegar ? NAV : '<span class="espaco"></span>'}${assistir ? `<button data-assistir aria-pressed="false"></button>` : ''}<button data-virar aria-label="Virar tabuleiro" title="Virar tabuleiro (F)">${ic('virar')}</button>${motor ? '<button data-motor aria-pressed="false" title="Análise do Stockfish (A)">Análise</button>' : ''}</div></section>
       <section class="lateral"><div class="analise" hidden></div><div class="painel"></div></section></div>`;
     const q = s => el.querySelector(s);
     this.moldura = q('.mesa'); this.navegar = navegar; this.btAssistir = q('[data-assistir]');
     this.jogo = q('.jogo'); this.roteiro = q('.roteiro'); this.painel = q('.painel'); this.barra = q('.barra'); this.analise = q('.analise'); this.bt = q('[data-motor]');
     this.tab = new Tabuleiro(q('.jogo').lastElementChild, { orient, aoJogar });
     const virar = q('[data-virar]').onclick = () => { this.tab.virar(); this.pintarBarra(); };
-    q('[data-cheia]').onclick = alternar; conferir();
+    conferir();
     if (navegar) {
       q('.nav').onclick = e => { const b = e.target.closest('[data-nav]'); if (b) { this.assistir(false); navegar(b.dataset.nav); } };
       this.painelClique = () => this.assistir(false);
@@ -51,7 +50,8 @@ export class Mesa {
     this.analise.addEventListener('pointerover', e => { const b = k(e); if (b && e.pointerType === 'mouse' && !this.fixo) this.previa(b); });
     this.analise.addEventListener('pointerleave', e => { if (e.pointerType === 'mouse' && !this.fixo) this.voltar(); });
     this.analise.addEventListener('click', e => {
-      const b = k(e); if (!b || b.dataset.uci) return;
+      if (e.target.closest('[data-linhas]')) { salvarPref('linhas', !prefs.linhas); this.voltar(); if (this.ultimo) this.desenharLinhas(this.ultimo); return; }
+      const b = k(e); if (!b || b.dataset.uci && this.analise.onclick) return;   // no laboratório, tocar no lance sugerido joga
       if (this.fixo === b.dataset.id) this.voltar(); else { this.previa(b); this.fixo = b.dataset.id; }
     });
     q('.jogo').addEventListener('pointerdown', () => { this.assistir(false); this.voltar(); }, true);
@@ -102,12 +102,16 @@ export class Mesa {
       this.tab.apontar([...this.setasBase, seta]);
     });
   }
+  // Resumo: o melhor lance, a continuação em uma linha e as outras opções. "Mais" abre as três completas.
   // Cada linha: avaliação, o lance sugerido em destaque e o veredito em palavras; embaixo, a continuação em pares de lances.
   desenharLinhas(r) {
+    this.ultimo = r; const tudo = !!prefs.linhas;
     const fen = r.fen, [, vez, , , , num] = fen.split(' '), n0 = (num - 1) * 2 + (vez === 'w' ? 0 : 1);
     this.linhas = r.linhas.map(l => ({ l, sans: pvSan(fen, l.pv, 9) }));
     const lanceEm = (i, j, s) => `<i data-k="${j}" data-id="${i}:${j}" title="Ver a posição depois de ${numero(n0 + j)} ${esc(lance(s))}">${lance(s)}</i>`;
-    this.analise.innerHTML = this.linhas.map(({ l, sans }, i) => {
+    const troca = `<button class="pv-mais" data-linhas aria-expanded="${tudo}">${tudo ? 'Menos' : 'Mais'}</button>`;
+    const outras = this.linhas.slice(1).filter(x => x.sans.length);
+    this.analise.innerHTML = (tudo ? this.linhas : this.linhas.slice(0, 1)).map(({ l, sans }, i) => {
       if (!sans.length) return '';
       let cont = '';
       for (let j = 1; j < sans.length; j++) {
@@ -118,10 +122,12 @@ export class Mesa {
       const lado = l.v > 0 ? 'b' : l.v < 0 ? 'p' : 'n';
       return `<div class="pv"><div class="pv-topo"><b class="aval ${lado}" title="Vantagem em peões">${rotulo(l)}</b>`
         + `<button class="pv-lance" data-uci="${l.pv[0]}" data-k="0" data-id="${i}:0"><em>${numero(n0)}</em>${lance(sans[0])}</button>`
-        + `<span class="pv-diz">${i ? `${i + 1}ª opção · ` : ''}${veredito(l)}</span></div>`
+        + `<span class="pv-diz">${veredito(l)}</span>${i ? '' : troca}</div>`
         + (cont ? `<div class="pv-cont">${cont}</span></div>` : '') + '</div>';
     }).join('')
-      + `<p class="fraco pv-nota">Stockfish, profundidade ${r.linhas[0].prof}. O número é a vantagem em peões: + favorece as Brancas, − as Negras. Passe o mouse ou toque num lance para ver a posição.</p>`;
+      + (tudo ? `<p class="fraco pv-nota">Vantagem em peões: + para as Brancas, − para as Negras. Toque num lance para ver a posição. Profundidade ${r.linhas[0].prof}.</p>`
+        : outras.length ? `<p class="pv-outras"><span>Outras</span>${outras.map(({ l, sans }, i) => `<button data-uci="${l.pv[0]}" data-k="0" data-id="${i + 1}:0">${lance(sans[0])} <em>${rotulo(l)}</em></button>`).join('')}</p>` : '');
+    this.analise.classList.toggle('resumida', !tudo);
   }
   previa(b) {
     const [i, j] = b.dataset.id.split(':').map(Number), L = this.linhas?.[i]; if (!L) return;

@@ -13,7 +13,7 @@ import { telaFinais } from './telas/finais.js';
 import { abrirAjustes, aplicarTema } from './telas/ajustes.js';
 import { prefs, salvarPref } from './progresso.js';
 import { tocar } from './som.js';
-import { conferir } from './telacheia.js';
+import { alternar, conferir } from './telacheia.js';
 
 // Menu: cada seção tem um desenho, usado na barra de baixo do celular.
 const SECOES = [
@@ -23,10 +23,15 @@ const SECOES = [
   ['partidas', '#/partidas', 'Partidas', 'M4 8l4 4 4-7 4 7 4-4-1.500 9h-13zM5.500 20.500h13'],
   ['meu-jogo', '#/meu-jogo', 'Meu Jogo', 'M4 4v16h16M7.500 15.500l4-4.500 3 2.500 5-6.500'],
 ];
+const desenho = d => `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="${d}"/></svg>`;
+// O app Android informa o tamanho de letra do sistema. Aplicado na raiz, botões e margens crescem junto com o texto.
+const letra = window.AppAndroid?.escalaDoTexto?.();
+if (letra > 1) document.documentElement.style.fontSize = `${Math.min(letra, 1.15) * 100}%`;
 const app = document.getElementById('app');
-app.innerHTML = `<header class="topo"><a class="marca" href="#/"><i class="p-wN"></i>Laboratório de Aberturas</a>
+app.innerHTML = `<header class="topo"><a class="marca" href="#/"><i class="p-wN"></i><span><span>Laboratório de </span>Aberturas</span></a>
   <nav aria-label="Seções">${SECOES.map(([r, h, n, p]) => `<a href="${h}" data-r="${r}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="${p}"/></svg><span>${n}</span></a>`).join('')}</nav>
-  <div class="topo-acoes"><button id="som" class="icone"></button><button id="ajustes" class="icone" aria-label="Ajustes" title="Ajustes"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h9M19 7h1M4 17h1M11 17h9"/><circle cx="16" cy="7" r="2.600"/><circle cx="8" cy="17" r="2.600"/></svg></button></div></header><main></main>`;
+  <div class="topo-acoes"><button class="icone" data-cheia hidden>${desenho('M4.500 9V4.500H9M15 4.500h4.500V9M19.500 15v4.500H15M9 19.500H4.500V15')}</button><button id="som" class="icone"></button><button id="ajustes" class="icone" aria-label="Ajustes" title="Ajustes"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h9M19 7h1M4 17h1M11 17h9"/><circle cx="16" cy="7" r="2.600"/><circle cx="8" cy="17" r="2.600"/></svg></button></div></header><main></main><button class="icone sair-cheia" data-cheia hidden>${desenho('M9 4.500V9H4.500M19.500 9H15V4.500M15 19.500V15h4.500M4.500 15H9v4.500')}</button>`;
+app.querySelectorAll('[data-cheia]').forEach(b => { b.onclick = alternar; });
 // No site, aberto num celular Android: oferece o app instalável.
 if (/Android/i.test(navigator.userAgent) && location.hostname.endsWith('github.io')) {
   const aviso = document.createElement('a'); aviso.className = 'baixar-app'; aviso.textContent = 'Baixar o app para Android';
