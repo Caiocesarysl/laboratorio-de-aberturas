@@ -90,7 +90,7 @@ const fonte = (fam, pac, peso) => `@font-face{font-family:'${fam}';font-weight:$
 const pecas = fs.readdirSync('dados/pecas').map(f => `.p-${f.slice(0, 2)}{background-image:url(data:image/svg+xml;base64,${b64(`dados/pecas/${f}`)})}`).join('\n');
 const css = [fonte('Alegreya', 'alegreya', 400), fonte('Alegreya', 'alegreya', 700), fonte('Alegreya Sans', 'alegreya-sans', 400), fonte('Alegreya Sans', 'alegreya-sans', 500), fonte('Alegreya Sans', 'alegreya-sans', 700), pecas, fs.readFileSync('src/estilo.css', 'utf8')].join('\n');
 
-const js = (await build({ entryPoints: ['src/main.js'], bundle: true, minify: true, write: false, format: 'iife', target: 'es2021', charset: 'utf8' })).outputFiles[0].text;
+const js = (await build({ entryPoints: ['src/main.js'], bundle: true, minify: true, write: false, format: 'iife', target: 'es2021', charset: 'utf8', loader: { '.wav': 'base64' } })).outputFiles[0].text;
 const seguro = s => s.replace(/<\/(script)/gi, '<\\/$1').replace(/<!--/g, '<\\!--');
 const html = `<!DOCTYPE html>
 <html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">

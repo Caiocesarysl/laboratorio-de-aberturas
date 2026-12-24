@@ -1,6 +1,6 @@
 // Ajustes do app: som, notação, cores do tabuleiro, treino, progresso em outro aparelho e atalhos do teclado.
 import { prefs, salvarPref, gerarCodigo, lerCodigo } from '../progresso.js';
-import { tocar } from '../som.js';
+import { tocar, volume } from '../som.js';
 import { esc } from '../notacao.js';
 
 export const TEMAS = [['verde', 'Verde'], ['madeira', 'Madeira'], ['azul', 'Azul'], ['grafite', 'Grafite']];
@@ -20,20 +20,22 @@ export function abrirAjustes({ aoMudar }) {
     <section><h3>Tabuleiro</h3><div class="temas" role="radiogroup" aria-label="Cores do tabuleiro">${TEMAS.map(([k, n]) => `<label data-tabuleiro="${k}"><input type="radio" name="tema" value="${k}" ${prefs.tema === k ? 'checked' : ''}><span class="amostra"><i class="p-wN"></i></span>${n}</label>`).join('')}</div>
       <label class="linha">Notação dos lances <select name="notacao"><option value="pt">Cf3 (português)</option><option value="en">Nf3 (inglês)</option><option value="fig">♞f3 (figuras)</option></select></label>
       <label class="linha chave"><input type="checkbox" name="som" ${prefs.som !== false ? 'checked' : ''}> Som das jogadas</label>
+      <label class="linha volume">Volume <input type="range" name="volume" min="10" max="100" step="5" value="${Math.round(volume() * 100)}" ${prefs.som === false ? 'disabled' : ''}></label>
       <label class="linha chave"><input type="checkbox" name="rapido" ${prefs.rapido ? 'checked' : ''}> No treino, avançar sozinho depois do lance certo</label></section>
     <section><h3>Progresso em outro aparelho</h3>
       <p class="fraco">O progresso, o repertório e as anotações ficam guardados em cada aparelho. Para levar daqui para outro, copie o código e cole lá. Os dois lados são somados: nada do que você treinou se perde.</p>
       <div class="acoes"><button class="bt" data-gerar>Copiar meu código</button><button class="bt" data-colar aria-expanded="false">Colar um código</button></div>
       <textarea class="codigo" rows="4" spellcheck="false" aria-label="Código de progresso" hidden></textarea>
       <div class="acoes"><button class="bt forte" data-juntar hidden>Juntar ao progresso daqui</button></div><p class="recado" role="status"></p></section>
-    <section class="atalhos"><h3>Atalhos do teclado</h3><dl><dt>← →</dt><dd>lance anterior e próximo</dd><dt>Espaço</dt><dd>assistir aos lances ou pausar</dd><dt>F</dt><dd>virar o tabuleiro</dd><dt>A</dt><dd>ligar a análise do Stockfish</dd><dt>Botão direito</dt><dd>marcar casas e desenhar setas</dd></dl></section>`;
+    <section class="atalhos"><h3>Atalhos do teclado</h3><dl><dt>← →</dt><dd>lance anterior e próximo</dd><dt>Espaço</dt><dd>assistir aos lances ou pausar</dd><dt>F</dt><dd>virar o tabuleiro</dd><dt>T</dt><dd>tela cheia (Esc também sai)</dd><dt>A</dt><dd>ligar a análise do Stockfish</dd><dt>/</dt><dd>ir para a busca</dd><dt>Botão direito</dt><dd>marcar casas e desenhar setas</dd></dl></section>`;
   const q = s => d.querySelector(s), campo = q('.codigo'), aviso = q('.recado'), juntar = q('[data-juntar]'), colar = q('[data-colar]');
   q('[name=notacao]').value = prefs.notacao;
   d.onchange = e => {
     const x = e.target;
     if (x.name === 'tema') { salvarPref('tema', x.value); aplicarTema(); }
     else if (x.name === 'notacao') { salvarPref('notacao', x.value); aoMudar(true); }
-    else if (x.name === 'som') { salvarPref('som', x.checked); aoMudar(false); if (x.checked) tocar('lance'); }
+    else if (x.name === 'som') { salvarPref('som', x.checked); q('[name=volume]').disabled = !x.checked; aoMudar(false); if (x.checked) tocar('lance'); }
+    else if (x.name === 'volume') { salvarPref('volume', x.value / 100); tocar('lance'); }
     else if (x.name === 'rapido') salvarPref('rapido', x.checked);
   };
   d.onclick = async e => {

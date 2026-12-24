@@ -1,0 +1,7 @@
+Gravações do SFX Kit (Wyzowl), em domínio público (CC0 1.0): https://github.com/wyzowl/sfx-kit
+Cortadas, niveladas e convertidas para WAV mono de 16 bits, 32 kHz.
+
+peca.wav     foley-wood-touch
+captura.wav  impact-light-firm
+estalo.wav   click-tap-soft
+erro.wav     notification-failure-knock

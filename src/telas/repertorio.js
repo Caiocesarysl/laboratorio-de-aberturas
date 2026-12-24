@@ -1,8 +1,9 @@
 // Tela Meu repertório: as linhas escolhidas de cada cor, o que falta cobrir e a escolha das linhas.
 import { aulas } from '../livro.js';
 import { rota } from './catalogo.js';
-import { lance, texto, esc } from '../notacao.js';
+import { lance, texto, esc, limpo } from '../notacao.js';
 import { idLinha, noRepertorio, mudarRepertorio, situacao, vencida, dominada, registro, prefs, salvarPref } from '../progresso.js';
+import { caixa, termos, combina } from '../busca.js';
 import { repertorio, paraTreinar, cobertura, PRONTOS, linhasDe } from '../repertorio.js';
 
 const id = l => idLinha(l.aula, l), LADO = { w: 'Brancas', b: 'Negras' };
@@ -12,10 +13,18 @@ export const treinar = l => `${rota('treino', l)}/repertorio`;
 export function telaRepertorio(el) {
   el.innerHTML = `<div class="catalogo repertorio"><div class="rep-topo"></div>
     <section class="bloco escolher"><h2>Escolher linhas</h2><p class="fraco">Abra uma aula e marque as linhas que você quer jogar. Uma abertura de Brancas e uma resposta para cada primeiro lance já dão um repertório completo.</p>
+      <form class="filtros" role="search">${caixa({ dica: 'Buscar abertura ou variante', rotulo: 'Buscar linha para o repertório' })}</form><p class="vazio" hidden>Nenhuma aula tem esse nome.</p>
       ${['w', 'b'].map(c => `<h3>Aulas de ${LADO[c]}</h3><div class="aulas-rep">${aulas.filter(a => a.lado === c).map(a => `<details data-aula="${a.id}"><summary>${a.nome} <small></small></summary>
         <button class="link" data-todas></button>${a.linhas.map((l, i) => `<label class="linha chave"><input type="checkbox" data-l="${i}"> <span>${texto(l.nome)}${l.lado !== a.lado ? ` <small>de ${LADO[l.lado]}</small>` : ''}</span></label>`).join('')}</details>`).join('')}</div>`).join('')}</section></div>`;
   const topo = el.querySelector('.rep-topo');
 
+  const f = el.querySelector('form'); f.onsubmit = e => e.preventDefault();
+  f.oninput = () => {
+    const ts = termos(f.busca.value); let n = 0;
+    el.querySelectorAll('[data-aula]').forEach(d => { d.hidden = !combina(limpo(d.textContent), ts); d.open = ts.length > 0 && !d.hidden && !combina(limpo(d.querySelector('summary').textContent), ts); n += !d.hidden; });
+    el.querySelectorAll('.aulas-rep').forEach(g => { g.hidden = g.previousElementSibling.hidden = !g.querySelector('[data-aula]:not([hidden])'); });
+    el.querySelector('.vazio').hidden = n > 0;
+  };
   function linhaDe(l) {
     const k = id(l), s = situacao(k), estado = vencida(k) ? 'rever' : dominada(k) ? 'dominada' : registro(k)?.etapa ? 'treinada' : '';
     return `<li><span class="fileira"><i class="${estado}"></i></span><a href="${rota('aula', l)}">${texto(l.nome)}</a><small>${s || 'ainda não treinada'}</small><button class="link" data-tirar="${esc(k)}" aria-label="Tirar do repertório: ${esc(l.nome.replace(/[[\]]/g, ''))}">Tirar</button></li>`;
@@ -54,6 +63,7 @@ export function telaRepertorio(el) {
     }
   }
   el.onchange = e => {
+    if (e.target.closest('form')) return;
     if (e.target.matches('[data-foco]')) return salvarPref('foco', e.target.checked);
     const d = e.target.closest('[data-aula]'); if (!d) return;
     mudarRepertorio(id(aulas.find(x => x.id === d.dataset.aula).linhas[+e.target.dataset.l]), e.target.checked); desenhar();

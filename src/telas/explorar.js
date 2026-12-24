@@ -6,8 +6,11 @@ import { lance, texto, esc, limpo, lerPgn, caminhoFen, lerCaminhoFen } from '../
 import { anotacoes } from '../progresso.js';
 import { blocoNota, ligarNotas } from './anotacoes.js';
 import { copiar } from './ajustes.js';
+import { caixa, termos, combina, realcar } from '../busca.js';
 
 let indice, busca = '';
+// Os últimos lances de cada resultado: são eles que distinguem duas variantes de nome parecido.
+const comLances = s => { const v = s.split(' '), i0 = Math.max(0, v.length - 4) & ~1; return (i0 ? '… ' : '') + v.slice(i0).map((x, k) => `${(i0 + k) % 2 ? '' : `${(i0 + k) / 2 + 1}. `}${lance(x)}`).join(' '); };
 const deUci = u => ({ from: u.slice(0, 2), to: u.slice(2, 4), promotion: u[4] });
 
 export function telaExplorar(el, ucis) {
@@ -29,17 +32,24 @@ export function telaExplorar(el, ucis) {
   const minhas = anotacoes();
   const mesa = new Mesa(el, { orient: 'w', navegar: ir, assistir: true, aoJogar: m => { jogar(m); desenhar(); } });
 
-  mesa.roteiro.innerHTML = `<h2>Encontrar abertura</h2><input type="search" placeholder="Nome ou código, como B90" aria-label="Encontrar abertura" value="${esc(busca)}"><div class="achados"></div>
+  mesa.roteiro.innerHTML = `<h2>Encontrar abertura</h2>${caixa({ dica: 'Nome ou código', rotulo: 'Encontrar abertura', valor: busca })}<div class="achados"></div>
     <details><summary>Colar partida ou posição</summary><textarea rows="4" aria-label="PGN ou FEN" placeholder="Cole um PGN ou FEN"></textarea><button class="bt" data-colar>Abrir no tabuleiro</button><p class="recado" role="status"></p></details>
     ${minhas.length ? `<details class="minhas-notas"><summary>Minhas anotações (${minhas.length})</summary>${minhas.map(x => `<a href="#/explorar${x.c ? `/${esc(x.c)}` : ''}">${esc(x.t.length > 90 ? `${x.t.slice(0, 90)}…` : x.t)}</a>`).join('')}</details>` : ''}`;
   const campo = mesa.roteiro.querySelector('input'), achados = mesa.roteiro.querySelector('.achados');
   function procurar() {
-    busca = campo.value; const t = limpo(busca).split(/\s+/).filter(Boolean);
-    if (!t.length) { achados.innerHTML = `<p class="fraco">${nomes.length.toLocaleString('pt-BR')} nomes na base. Busque em português ou inglês.</p>`; return; }
-    const r = nomes.map((_, k) => k).filter(k => t.every(x => indice[k].includes(x))).sort((a, b) => nomes[a][3].length - nomes[b][3].length);
-    achados.innerHTML = r.slice(0, 60).map(k => `<button data-n="${k}"><b>${esc(nomes[k][1])}</b><small>${nomes[k][0]}</small></button>`).join('')
+    busca = campo.value; const t = termos(busca);
+    if (!t.length) { achados.innerHTML = `<p class="fraco">${nomes.length.toLocaleString('pt-BR')} nomes na base. Busque em português, em inglês ou pelo código, como B90.</p>`; return; }
+    const r = nomes.map((_, k) => k).filter(k => combina(indice[k], t)).sort((a, b) => nomes[a][3].length - nomes[b][3].length);
+    achados.innerHTML = r.slice(0, 60).map(k => `<button data-n="${k}"><b>${realcar(nomes[k][1], t)}</b><small>${nomes[k][0]}</small><small class="lances">${comLances(nomes[k][3])}</small></button>`).join('')
       + (r.length > 60 ? `<p class="fraco">Mais ${r.length - 60} resultados. Digite mais uma palavra.</p>` : '') || '<p class="fraco">Nada encontrado. Tente o nome em inglês ou o código.</p>';
   }
+  // Seta para baixo sai da busca para os resultados; dali, as setas andam pela lista. Enter abre o primeiro.
+  mesa.roteiro.addEventListener('keydown', e => {
+    const bs = [...achados.querySelectorAll('[data-n]')], i = bs.indexOf(e.target); if (e.target !== campo && i < 0) return;
+    if (e.key === 'Enter' && e.target === campo) bs[0]?.click();
+    const passo = { ArrowDown: 1, ArrowUp: -1 }[e.key]; if (!passo) return;
+    e.preventDefault(); (i + passo < 0 ? campo : bs[Math.min(bs.length - 1, i + passo)])?.focus();
+  });
   campo.oninput = procurar; procurar();
   achados.onclick = e => { const b = e.target.closest('[data-n]'); if (b) carregar(nomes[b.dataset.n][3].split(' ')); };
   mesa.roteiro.querySelector('[data-colar]').onclick = () => {

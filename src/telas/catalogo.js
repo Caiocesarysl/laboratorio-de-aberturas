@@ -5,6 +5,7 @@ import { repertorio, focado, paraTreinar } from '../repertorio.js';
 import { FINAIS, idFinal } from '../finais.mjs';
 import { carregar, exercicios } from '../meujogo.js';
 import { esc, texto, limpo } from '../notacao.js';
+import { caixa, termos, combina, realcar } from '../busca.js';
 
 const filtro = { lado: '', nivel: '', progresso: '', busca: '' };
 export const rota = (tela, l) => `#/${tela}/${l.aula.id}/${l.aula.linhas.indexOf(l)}`;
@@ -73,12 +74,13 @@ export function catalogo(el) {
       <p>${aulas.length} aulas guiadas com ${todas.length} linhas comentadas${dom ? `, ${dom} já ${dom === 1 ? 'dominada' : 'dominadas'} por você` : ''}. Além delas, o laboratório reconhece ${totalLinhas.toLocaleString('pt-BR')} variantes com nome.</p></div>
       ${quadroHoje(todas)}</header>
     ${outrosTreinos()}
-    <form class="filtros" role="search"><input type="search" name="busca" placeholder="Buscar aula, variante ou gambito" aria-label="Buscar aula" value="${esc(filtro.busca)}">
+    <form class="filtros" role="search">${caixa({ dica: 'Buscar abertura, variante ou código', rotulo: 'Buscar aula', valor: filtro.busca })}
       <select name="lado" aria-label="Cor"><option value="">Brancas e Negras</option><option value="w">Jogar de Brancas</option><option value="b">Jogar de Negras</option></select>
       <select name="nivel" aria-label="Nível"><option value="">Todos os níveis</option><option>Iniciante</option><option>Intermediário</option><option>Avançado</option></select>
       <select name="progresso" aria-label="Progresso"><option value="">Qualquer progresso</option><option value="repertorio">No meu repertório</option><option value="revisar">Para revisar hoje</option><option value="novas">Ainda não treinadas</option><option value="andamento">Em andamento</option><option value="dominadas">Dominadas</option></select></form>
+    <p class="contagem fraco" aria-live="polite"></p>
     <div class="grupos"></div></div>`;
-  const f = el.querySelector('form'), alvo = el.querySelector('.grupos');
+  const f = el.querySelector('form'), alvo = el.querySelector('.grupos'), cont = el.querySelector('.contagem');
   f.lado.value = filtro.lado; f.nivel.value = filtro.nivel; f.progresso.value = filtro.progresso; f.onsubmit = e => e.preventDefault();
   f.oninput = () => { filtro.lado = f.lado.value; filtro.nivel = f.nivel.value; filtro.progresso = f.progresso.value; filtro.busca = f.busca.value; listar(); };
   const passa = {
@@ -87,15 +89,18 @@ export function catalogo(el) {
     andamento: a => a.linhas.some(l => registro(idLinha(a, l))) && !a.linhas.every(l => dominada(idLinha(a, l))), dominadas: a => a.linhas.every(l => dominada(idLinha(a, l))),
   };
   function listar() {
-    const b = limpo(filtro.busca.trim()), grupos = new Map();
+    const ts = termos(filtro.busca), grupos = new Map(); let n = 0;
     for (const a of aulas) {
       if (filtro.lado && a.lado !== filtro.lado || filtro.nivel && a.nivel !== filtro.nivel || filtro.progresso && !passa[filtro.progresso](a)) continue;
-      if (b && !limpo([a.nome, a.resumo, a.eco, ...a.linhas.map(l => l.nome)].join(' ')).includes(b)) continue;
-      grupos.set(a.grupo, [...(grupos.get(a.grupo) || []), a]);
+      if (ts.length && !combina(limpo([a.nome, a.grupo, a.resumo, a.eco, ...a.linhas.map(l => limpoTexto(l.nome))].join(' ')), ts)) continue;
+      n++; grupos.set(a.grupo, [...(grupos.get(a.grupo) || []), a]);
     }
-    alvo.innerHTML = [...grupos].map(([n, as]) => `<section><h2>${n}${GRUPOS[n] ? ` <small>${texto(GRUPOS[n])}</small>` : ''}</h2><div class="grade">${as.map(cartao).join('')}</div></section>`).join('')
-      || `<p class="vazio">Nenhuma aula com esses filtros. <a href="#/explorar">Procure no laboratório</a>, que tem ${nomes.length.toLocaleString('pt-BR')} nomes de aberturas.</p>`;
+    alvo.innerHTML = [...grupos].map(([n, as]) => `<section><h2>${n}${GRUPOS[n] ? ` <small>${texto(GRUPOS[n])}</small>` : ''}</h2><div class="grade">${as.map(a => cartao(a, ts)).join('')}</div></section>`).join('')
+      || `<p class="vazio">Nenhuma aula com ${ts.length ? `“${esc(filtro.busca.trim())}”` : 'esses filtros'}. <a href="#/explorar">Procure no laboratório</a>, que tem ${nomes.length.toLocaleString('pt-BR')} nomes de aberturas.</p>`;
+    const filtrado = ts.length || filtro.lado || filtro.nivel || filtro.progresso;
+    cont.innerHTML = filtrado ? `${plural(n, 'aula', 'aulas')} de ${aulas.length} <button class="link" data-tudo>Limpar filtros</button>` : '';
   }
+  cont.onclick = e => { if (e.target.closest('[data-tudo]')) { f.busca.value = f.lado.value = f.nivel.value = f.progresso.value = ''; f.oninput(); f.busca.focus({ preventScroll: true }); } };
   listar();
   return animarCartoes(alvo, id => { const a = aulas.find(x => x.id === id), l = a.linhas[0]; return { pos: l.pos.slice(0, Math.min(l.pos.length - 1, 8) + 1), orient: a.lado }; });
 }
@@ -114,12 +119,14 @@ export function animarCartoes(alvo, dados) {
   return largar;
 }
 
-function cartao(a) {
+function cartao(a, ts = []) {
+  // A busca acertou o nome de uma linha, e não o da aula: diz qual.
+  const achou = ts.length && !combina(limpo(a.nome), ts) ? a.linhas.map(l => limpoTexto(l.nome)).filter(x => combina(limpo(`${a.nome} ${x}`), ts)).slice(0, 2) : [];
   const n = a.linhas.filter(x => registro(idLinha(a, x))?.etapa > 0).length;
   const rep = a.linhas.filter(x => noRepertorio(idLinha(a, x))).length;
   const qtd = n ? `${n} de ${a.linhas.length} linhas treinadas` : plural(a.linhas.length, 'linha', 'linhas');
   // Uma casa por linha da aula: acende quando a linha é treinada e fica amarela quando é dominada.
   const fileira = a.linhas.map(l => { const id = idLinha(a, l), s = situacao(id); return `<i class="${vencida(id) ? 'rever' : dominada(id) ? 'dominada' : registro(id)?.etapa ? 'treinada' : ''}" title="${esc(limpoTexto(l.nome))}${s ? `: ${s}` : ''}"></i>`; }).join('');
-  return `<a class="aula" data-id="${a.id}" href="#/aula/${a.id}">${miniatura(a.fen, a.lado)}<div><h3>${a.nome}</h3><p>${texto(a.resumo)}</p><small>${a.lado === 'w' ? 'Brancas' : 'Negras'}, ${a.nivel.toLowerCase()}. ${qtd}${rep ? `, ${rep} no repertório` : ''}</small><span class="fileira" aria-hidden="true">${fileira}</span></div></a>`;
+  return `<a class="aula" data-id="${a.id}" href="#/aula/${a.id}">${miniatura(a.fen, a.lado)}<div><h3>${realcar(a.nome, ts)}</h3><p>${texto(a.resumo)}</p>${achou.length ? `<p class="achou">Tem ${achou.map(x => realcar(x, ts)).join(' e ')}</p>` : ''}<small>${a.lado === 'w' ? 'Brancas' : 'Negras'}, ${a.nivel.toLowerCase()}. ${qtd}${rep ? `, ${rep} no repertório` : ''}</small><span class="fileira" aria-hidden="true">${fileira}</span></div></a>`;
 }
 const limpoTexto = s => s.replace(/[[\]]/g, '');

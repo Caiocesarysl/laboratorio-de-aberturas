@@ -20,8 +20,10 @@ Use online em https://caiocesarysl.github.io/laboratorio-de-aberturas/ (no celul
 - **Momentos críticos**: todas as partidas do Estudo de Partidas foram analisadas pelo Stockfish (profundidade 14, dois melhores lances por posição; numa amostra de 79 momentos conferida em profundidade 18, 78 se confirmaram; recapturas e fugas óbvias de peças atacadas não contam como decisivas). No lance a lance, a planilha marca com "!" os lances decisivos (o melhor valia 12+ pontos de chance de vitória a mais que o segundo, ou 6+ logo depois de um erro do adversário, e quem joga ainda tinha 30%+ de chance) e com "?" ou "??" os erros (queda de 15 ou 30+ pontos), cada um com a explicação do motor. No Adivinhe, dá para jogar só os momentos críticos de um lado.
 - **Assistir aos lances**: aulas, partidas, laboratório e revisão passam os lances sozinhos, no tempo de ler cada explicação.
 - **Ajustes**: cores do tabuleiro (verde, madeira, azul e grafite), notação, som e o código para levar o progresso, o repertório e as anotações a outro aparelho, que soma os dois lados sem apagar nada.
-- **Atalhos**: setas passam os lances, espaço assiste, F vira o tabuleiro, A liga a análise e o botão direito marca casas e desenha setas.
-- **Som das jogadas**: "toc" de madeira no lance, estalo na captura, dois toques no roque, sininho no xeque e acorde no fim da partida, em todas as telas, com botão para ligar e desligar. Os sons são sintetizados pelo próprio app (Web Audio), sem arquivos de áudio.
+- **Atalhos**: setas passam os lances, espaço assiste, F vira o tabuleiro, T abre a tela cheia (Esc sai), A liga a análise, / vai para a busca e o botão direito marca casas e desenha setas.
+- **Tela cheia**: o botão ao lado de "virar" (ou a tecla T) deixa só o tabuleiro e o painel de explicação. Continua ligada ao passar de uma linha para outra, e funciona também no iPhone e no app Android, onde o tabuleiro ocupa toda a página.
+- **Busca**: em Aulas, Laboratório, Partidas, Táticas e Repertório, sem depender de acento nem da ordem das palavras, com o trecho encontrado em destaque.
+- **Som das jogadas**: gravações reais de peças de madeira, com pequenas variações para nenhum lance soar igual ao outro, dois toques no roque e notas de marimba no xeque, na promoção, na linha concluída e no fim da partida. O volume fica em Ajustes, e o botão do topo liga e desliga.
 - **Revisão da partida**: no estilo do Chess.com, para as partidas históricas (análise feita no build) e para as suas partidas importadas (analisadas no navegador em alguns segundos e guardadas). Cada lance recebe uma categoria (Brilhante, Excelente, Melhor, Ótimo, Bom, Livro, Imprecisão, Erro, Chance perdida, Capivarada), com a precisão de cada lado pela fórmula do Lichess, o gráfico da chance de vitória e a explicação de cada lance. Os limites de perda seguem o Lichess (5, 10 e 15 pontos de chance); o lance que o próprio motor indicou nunca conta como erro. "Traiçoeiro" ficou de fora porque o Chess.com não divulga o critério.
 
 ## Como mudar ou criar aulas
@@ -117,6 +119,7 @@ Gera `Laboratório de Aberturas.exe` na área de trabalho a partir do `laborator
 - Táticas: base de quebra-cabeças do Lichess (CC0). Finais: conferidos na base exata de finais do Lichess; as explicações foram escritas para este projeto.
 - Peças: cburnett, de Colin M.L. Burnett, via Lichess (GPLv2+)
 - Stockfish.js 19 (GPLv3, texto em `motor/LICENCA-GPL3.txt`) e chess.js (BSD-2)
+- Sons de madeira do SFX Kit, de Wyzowl (CC0 1.0, detalhes em `dados/sons/LEIAME.txt`)
 - Fontes Alegreya e Alegreya Sans (OFL)
 
 Este projeto é distribuído sob a GPLv3 (veja `LICENSE`), como exige o Stockfish.

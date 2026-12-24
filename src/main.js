@@ -13,6 +13,7 @@ import { telaFinais } from './telas/finais.js';
 import { abrirAjustes, aplicarTema } from './telas/ajustes.js';
 import { prefs, salvarPref } from './progresso.js';
 import { tocar } from './som.js';
+import { conferir } from './telacheia.js';
 
 // Menu: cada seção tem um desenho, usado na barra de baixo do celular.
 const SECOES = [
@@ -46,7 +47,7 @@ function abrir(topo = true) {
   sair = r === 'aula' ? telaAula(main, ...p) : r === 'treino' ? telaTreino(main, ...p) : r === 'explorar' ? telaExplorar(main, p[0])
     : r === 'partidas' ? listaPartidas(main, p[0]) : r === 'partida' ? telaPartida(main, ...p) : r === 'adivinhe' ? telaAdivinhe(main, p[0], p[1], p[2]) : r === 'meu-jogo' ? telaMeuJogo(main) : r === 'exercicios' ? telaExercicios(main) : r === 'jogar' ? telaJogar(main, p[0], p[1]) : r === 'revisao' ? telaRevisao(main, p[0], p[1], p[2])
       : r === 'repertorio' ? telaRepertorio(main) : r === 'taticas' ? telaTaticas(main, p[0]) : r === 'finais' ? telaFinais(main, p[0]) : catalogo(main);
-  if (topo) scrollTo(0, 0);
+  conferir(); if (topo) scrollTo(0, 0);
 }
 const botaoSom = app.querySelector('#som');
 const pintarSom = () => {

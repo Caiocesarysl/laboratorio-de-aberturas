@@ -7,6 +7,7 @@ import { idLinha, concluir, prefs, salvarPref, emDias } from '../progresso.js';
 import { pendencias } from './catalogo.js';
 import { paraTreinar } from '../repertorio.js';
 import { suaNota } from './anotacoes.js';
+import { tocar } from '../som.js';
 
 // modo 'repertorio': ao terminar, segue para a próxima linha do seu repertório.
 export function telaTreino(el, id, idx, modo) {
@@ -67,7 +68,7 @@ export function telaTreino(el, id, idx, modo) {
     const limpa = !falhas, dias = concluir(idLinha(a, linha), limpa), prox = a.linhas[+idx + 1];
     const rep = modo === 'repertorio', fila = rep ? paraTreinar().filter(l => l !== linha) : [];
     const restam = pendencias().linhas.filter(l => l !== linha), rev = restam[0];
-    por(); mesa.tab.livre = false; mesa.roteiro.innerHTML = roteiro(a, +idx, 'treino');
+    por(); mesa.tab.livre = false; mesa.roteiro.innerHTML = roteiro(a, +idx, 'treino'); setTimeout(() => { if (vivo) tocar('certo'); }, 220);
     const seguir = rep ? `<a class="bt ${limpa ? 'forte' : ''}" href="${fila.length ? `${rota('treino', fila[0])}/repertorio` : '#/repertorio'}">${fila.length ? `Próxima do repertório (${fila.length === 1 ? 'falta 1' : `faltam ${fila.length}`})` : 'Repertório em dia'}</a>`
       : rev ? `<a class="bt ${limpa ? 'forte' : ''}" href="${rota('treino', rev)}">Próxima revisão (${restam.length === 1 ? 'falta 1' : `faltam ${restam.length}`})</a>`
       : prox ? `<a class="bt ${limpa ? 'forte' : ''}" href="${rota('aula', prox)}">Estudar ${texto(prox.nome)}</a>` : `<a class="bt ${limpa ? 'forte' : ''}" href="#/">Escolher outra aula</a>`;
