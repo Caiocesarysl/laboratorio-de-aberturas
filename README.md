@@ -4,7 +4,7 @@ Use online em https://caiocesarysl.github.io/laboratorio-de-aberturas/ (no celul
 
 ## O que tem dentro
 
-- **Aulas**: 34 aberturas e gambitos, 115 linhas, com plano dos dois lados e explicação lance a lance.
+- **Aulas**: 40 aberturas e gambitos, 149 linhas, com plano dos dois lados e explicação lance a lance.
 - **Treino**: você joga um lado de memória e o app responde. Linhas sem erro voltam em 1, 3, 7, 16 e 35 dias; repetir antes do dia marcado não adianta a revisão. A ajuda vem em dois passos (primeiro a peça, depois o lance), e no fim aparecem os lances que pediram ajuda. Dá para avançar sozinho depois do lance certo.
 - **Meu repertório**: você escolhe as linhas que joga de Brancas e de Negras (ou começa por um conjunto pronto), e as revisões do dia mostram só elas. A tela avisa contra quais primeiros lances ainda falta uma resposta, e o treino segue de uma linha para a outra.
 - **Anotações**: um texto seu em qualquer posição das aulas, das partidas ou do laboratório. A anotação aparece também no treino, e o laboratório lista todas.
@@ -16,7 +16,7 @@ Use online em https://caiocesarysl.github.io/laboratorio-de-aberturas/ (no celul
 - **Meu Jogo**: importa suas partidas públicas do Lichess ou do Chess.com (só o nome de usuário, sem login) e compara com as aulas: em que lance você sai das linhas estudadas, onde os adversários tiram você da teoria, seu resultado em cada abertura e links para rever na aula, treinar a linha ou analisar no laboratório. As partidas ficam guardadas só no aparelho; atualizar soma as novas às antigas, sem perder análises, e um gráfico mostra a evolução do rating. Esta é a única parte do app que precisa de internet, e só na hora de importar.
 - **Seus erros viram exercícios**: dentro do Meu Jogo, o Stockfish revisa as partidas importadas (cerca de um segundo por partida) e marca os lances em que sua chance de vitória caiu 10 pontos ou mais (15+ é erro grave). Cada suspeito, achado em profundidade 10, é confirmado em profundidade 14. Cada erro vira um exercício: você volta à posição e procura o lance certo; o motor aceita qualquer lance que mantenha a chance de vitória, mostra a refutação dos lances que não servem e a linha correta. Os exercícios entram na mesma revisão espaçada das aulas.
 - **Jogar contra o computador**: de qualquer posição (linha de aula, partida histórica, laboratório ou exercício), com 8 níveis de força (de Iniciante a Máximo, cada um com a sua frequência de erros), escolha de cor, dica, voltar lance, relógio e revisão da partida com a sua precisão ao final. A partida pela metade fica guardada, com o relógio parado. O computador abre com lances do livro, só com o motor ou com os lances que os seus adversários mais jogam contra você no Meu Jogo, na mesma proporção.
-- **Treinar uma variante contra o computador**: na partida desde o início, você escolhe a abertura (30, com 130 variantes) e o computador conduz o lado dele até ela, mesmo por outra ordem de lances. Marcando várias variantes, ele sorteia uma sem avisar. Se um lance seu sai do caminho, o app avisa e deixa voltar ou seguir. Até o 8º lance o computador joga com firmeza; depois, no nível escolhido.
+- **Treinar uma variante contra o computador**: na partida desde o início, você escolhe a abertura (36, com 154 variantes) e o computador conduz o lado dele até ela, mesmo por outra ordem de lances. Marcando várias variantes, ele sorteia uma sem avisar. Se um lance seu sai do caminho, o app avisa e deixa voltar ou seguir. Até o 8º lance o computador joga com firmeza; depois, no nível escolhido.
 - **Momentos críticos**: todas as partidas do Estudo de Partidas foram analisadas pelo Stockfish (profundidade 14, dois melhores lances por posição; numa amostra de 79 momentos conferida em profundidade 18, 78 se confirmaram; recapturas e fugas óbvias de peças atacadas não contam como decisivas). No lance a lance, a planilha marca com "!" os lances decisivos (o melhor valia 12+ pontos de chance de vitória a mais que o segundo, ou 6+ logo depois de um erro do adversário, e quem joga ainda tinha 30%+ de chance) e com "?" ou "??" os erros (queda de 15 ou 30+ pontos), cada um com a explicação do motor. No Adivinhe, dá para jogar só os momentos críticos de um lado.
 - **Assistir aos lances**: aulas, partidas, laboratório e revisão passam os lances sozinhos, no tempo de ler cada explicação.
 - **Ajustes**: cores do tabuleiro (verde, madeira, azul e grafite), notação, som e o código para levar o progresso, o repertório e as anotações a outro aparelho, que soma os dois lados sem apagar nada.
@@ -80,9 +80,9 @@ Gera `partidas/criticos.json` e `partidas/revisao.json`, que o `npm run build` j
 
 ## Táticas e finais
 
-    node scripts/buscar-taticas.mjs [quantas por aula]
+    node scripts/buscar-taticas.mjs [quantas por aula] [tudo]
 
-Refaz `taticas/taticas.json` a partir da base de quebra-cabeças do Lichess (na cópia que o Lichess publica no Hugging Face): só golpes de até três lances, do 4º ao 11º lance da partida, com boa avaliação de quem já resolveu. A ligação de cada abertura com a aula fica no início do script.
+Completa `taticas/taticas.json` com golpes para as aulas que ainda não têm nenhum (com "tudo", escolhe todos de novo), a partir da base de quebra-cabeças do Lichess (na cópia que o Lichess publica no Hugging Face): só golpes de até três lances, do 4º ao 11º lance da partida, com boa avaliação de quem já resolveu. A ligação de cada abertura com a aula fica no início do script.
 
     node scripts/conferir-finais.mjs
 

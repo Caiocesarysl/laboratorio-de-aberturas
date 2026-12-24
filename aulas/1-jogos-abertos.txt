@@ -141,3 +141,20 @@ negras: Atacar com a coluna f aberta | Dama em g6 pressionando g2 | Rocar grande
 cuidado: A diagonal h5-e8 fica aberta: confira sempre o xeque em h5
 == principal | Aceito com 3.Cxe5
 1. e4 e5 2. Nf3 f5?! {Ataca e4 com o peão f.} 3. Nxe5 {A resposta crítica.} Qf6 {Ataca o cavalo.} 4. d4 d6 5. Nc4 fxe4 6. Nc3 {Pressiona e4 com ganho de tempo.} Qg6 {Defende e4 e mira g2.} 7. f3 {Desfaz o peão avançado. As Brancas têm vantagem de desenvolvimento.}
+
+# bispo | Abertura do Bispo | C23 | w | Jogos abertos | Iniciante
+resumo: O bispo sai antes do cavalo. Evita a Petroff e a Philidor e leva a posições parecidas com as da Italiana, com o peão f livre para avançar.
+ideia: Com 2.Bc4 as Brancas miram f7 e controlam d5, mas não bloqueiam o peão f com o cavalo. Daí saem dois caminhos: o calmo, com d3 e transposição para a Italiana, e o agudo, com d4 em gambito.
+brancas: Manter o bispo na diagonal a2-g8 | Escolher entre d3 (jogo lento) e d4 (Gambito Urusov) | Usar f4 quando o cavalo ainda não estiver em f3
+negras: Atacar e4 com ...Cf6 | Preparar ...d5 com ...c6 | Não deixar as Brancas jogarem f4 de graça
+cuidado: O bispo em c4 pode virar alvo de ...d5 com ganho de tempo | No Urusov, o peão entregue só vale com desenvolvimento rápido
+== principal | As Negras buscam ...d5 (3.d3 c6)
+1. e4 e5 2. Bc4 {Mira f7 e controla d5 já no segundo lance.} Nf6 {A resposta mais ativa: ataca e4.} 3. d3 {Protege e4 e abre o bispo de c1.} c6 {Prepara ...d5, para ganhar tempo sobre o bispo.} 4. Nf3 {Ataca e5 antes que o centro negro se firme.} d5 5. Bb3 {Sai da mira do peão e mantém a pressão em d5.} Bd6 {Protege e5.} 6. Nc3 {Ataca d5 mais uma vez e obriga as Negras a decidir.} dxe4 7. Ng5 {Antes de recuperar o peão, mira f7.} O-O 8. Ncxe4 Nxe4 9. Nxe4 {Material igual, e o bispo de b3 continua apontado para f7.} Bf5 10. Qf3 {Defende o cavalo, ataca f5 e deixa o roque grande à mão. Posição fácil de jogar.}
+== variante | De volta à Italiana (3...Cc6)
+1. e4 e5 2. Bc4 Nf6 3. d3 Nc6 4. Nf3 {Chegamos à Italiana lenta sem passar pela Petroff, e já com e4 protegido.} Bc5 5. c3 {Prepara d4 e abre c2 para o bispo.} d6 6. O-O O-O 7. Re1 {Reforça e4 e libera f1 para a manobra do cavalo por d2.} a6 {Dá ao bispo a casa a7.} 8. Bb3 {Mesmo plano da aula da Italiana: [Nbd2], [Nf1] e [Ng3].}
+== variante | Contra 2...Bc5, o plano com f4
+1. e4 e5 2. Bc4 Bc5 {As Negras copiam. Falta ainda atacar e4.} 3. Nc3 Nf6 4. d3 d6 5. f4 {A vantagem de não ter posto o cavalo em f3: o peão avança.} Nc6 6. Nf3 {Agora sim. O plano é [f5] ou trocar em e5 e usar a coluna f.} O-O 7. f5 {Prende o bispo de c8 e prepara [Bg5]. As Brancas atacam na ala do rei; as Negras respondem no centro com [Nd4]. Equilíbrio com jogo para os dois.}
+== gambito | Gambito Urusov
+1. e4 e5 2. Bc4 Nf6 3. d4 {Entrega o peão de e4 por linhas abertas.} exd4 4. Nf3 {Não recupera em d4: desenvolver vale mais.} Nxe4 {Aceita. [Nc6] leva à Defesa dos Dois Cavalos.} 5. Qxd4 {A dama no centro ataca e4 e g7. Se [Nc6], as Brancas tomam o cavalo com [Qxe4+].} Nf6 6. Bg5 {Crava o cavalo.} Be7 7. Nc3 {Três peças ativas e o roque grande a caminho.} c6 {Prepara ...d5 para fechar a diagonal.} 8. O-O-O d5 9. Rhe1 {Todas as peças brancas jogam. Pelo peão, o rei negro ainda está no centro.}
+== armadilha | O garfo da dama em d5
+1. e4 e5 2. Bc4 Nf6 3. d4 Nxe4 {Aceitar assim é jogável, mas pede cuidado no próximo lance.} 4. dxe5 {O cavalo de e4 perdeu a casa f6.} Bc5?? {Parece mirar f2 com força. Era preciso [c6] ou [Nc5].} 5. Qd5! {Ameaça mate em f7 e ataca o cavalo e o bispo ao mesmo tempo.} Bxf2+ {A reação mais comum: leva um peão com xeque. [Qh4] resistia mais, mas as Brancas também ficam bem melhor.} 6. Kf1 O-O 7. Qxe4 {As Brancas ficam com uma peça a mais, e o bispo de f2 ainda está solto.}

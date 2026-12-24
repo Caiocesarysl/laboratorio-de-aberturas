@@ -33,6 +33,13 @@ Contra a Índia do Rei (...g6) | d4 Nf6 Bf4 g6 Nf3
 + d4 d5 Bf4 c5 e3 Nf6 Nf3
 + d4 d5 Bf4 e6 e3 Nf6 Nf3
 
+# jobava | Jobava-Londres e Veresov | Peão da dama | d4 d5 Nc3 ; d4 Nf6 Nc3 d5
+Jobava-Londres (3.Bf4) | d4 d5 Nc3 Nf6 Bf4
+Jobava contra ...e6 | d4 d5 Nc3 Nf6 Bf4 e6
+Jobava contra ...c5 | d4 d5 Nc3 Nf6 Bf4 c5
+Jobava contra ...g6 | d4 d5 Nc3 Nf6 Bf4 g6
+Ataque Veresov (3.Bg5) | d4 d5 Nc3 Nf6 Bg5
+
 # catala | Abertura Catalã | Peão da dama | d4 Nf6 c4 e6 g3
 Aberta (...dxc4) | d4 Nf6 c4 e6 g3 d5 Bg2 dxc4
 Fechada (...Be7) | d4 Nf6 c4 e6 g3 d5 Bg2 Be7 Nf3 O-O O-O Nbd7
@@ -42,6 +49,12 @@ Stonewall | d4 f5 c4 Nf6 g3 e6 Bg2 Be7 Nf3 O-O O-O d5
 Leningrado | d4 f5 c4 Nf6 g3 g6
 Clássica | d4 f5 c4 Nf6 g3 e6 Bg2 Be7 Nf3 O-O O-O d6
 Gambito Staunton | d4 f5 e4
+
+# trompowsky | Ataque Trompowsky | Defesas índias | d4 Nf6 Bg5
+Com 2...Ce4 | d4 Nf6 Bg5 Ne4
+Com 2...e6 | d4 Nf6 Bg5 e6
+Com 2...d5 | d4 Nf6 Bg5 d5
+Com 2...c5 | d4 Nf6 Bg5 c5
 
 # nimzo-india | Defesa Nimzo-Índia | Defesas índias | d4 Nf6 c4 e6 Nc3 Bb4
 Rubinstein (4.e3) | d4 Nf6 c4 e6 Nc3 Bb4 e3
@@ -97,6 +110,9 @@ Fechada (2.Nc3) | e4 c5 Nc3
 Gambito Smith-Morra | e4 c5 d4 cxd4 c3
 Rossolimo | e4 c5 Nf3 Nc6 Bb5
 Moscou | e4 c5 Nf3 d6 Bb5+
+Com 2.Bc4 | e4 c5 Bc4
+Grand Prix (2.Cc3 e f4) | e4 c5 Nc3 Nc6 f4 ; e4 c5 Nc3 d6 f4 ; e4 c5 Nc3 e6 f4 ; e4 c5 Nc3 g6 f4
+Com 2.f4 | e4 c5 f4
 
 # francesa | Defesa Francesa | Jogos semiabertos | e4 e6 d4 d5
 Avanço | e4 e6 d4 d5 e5
@@ -125,10 +141,24 @@ Ataque Austríaco | e4 d6 d4 Nf6 Nc3 g6 f4
 Clássica | e4 d6 d4 Nf6 Nc3 g6 Nf3
 Com 4.Be3 | e4 d6 d4 Nf6 Nc3 g6 Be3
 
+# moderna | Defesa Moderna | Jogos semiabertos | e4 g6
+Com ...a6 contra Be3 | e4 g6 d4 Bg7 Nc3 d6 Be3 a6
+Contra o Ataque Austríaco (4.f4) | e4 g6 d4 Bg7 Nc3 d6 f4
+Com ...c6 e ...d5 | e4 g6 d4 Bg7 Nc3 c6
+Contra 3.c4 | e4 g6 d4 Bg7 c4
+
 # alekhine | Defesa Alekhine | Jogos semiabertos | e4 Nf6
 Moderna | e4 Nf6 e5 Nd5 d4 d6 Nf3
 Trocas | e4 Nf6 e5 Nd5 d4 d6 c4 Nb6 exd6
 Quatro Peões | e4 Nf6 e5 Nd5 d4 d6 c4 Nb6 f4
+
+# owen | Defesa Owen | Jogos semiabertos | e4 b6
+Com 3.Bd3 | e4 b6 d4 Bb7 Bd3
+Com 3.Cc3 | e4 b6 d4 Bb7 Nc3
+
+# nimzowitsch | Defesa Nimzowitsch | Jogos semiabertos | e4 Nc6
+Com ...d5 | e4 Nc6 d4 d5
+Com ...e5 | e4 Nc6 d4 e5
 
 # italiana | Abertura Italiana | Jogos abertos | e4 e5 Nf3 Nc6 Bc4
 Giuoco Piano (3...Bc5) | e4 e5 Nf3 Nc6 Bc4 Bc5
@@ -172,6 +202,12 @@ Com 3...Nf6 | e4 e5 Nf3 d6 d4 Nf6
 Gambito Vienense | e4 e5 Nc3 Nf6 f4
 Com 3.Bc4 | e4 e5 Nc3 Nf6 Bc4
 Frankenstein-Drácula | e4 e5 Nc3 Nf6 Bc4 Nxe4 Qh5 Nd6 Bb3 Nc6
+
+# bispo | Abertura do Bispo | Jogos abertos | e4 e5 Bc4
+Defesa Berlim (2...Cf6) | e4 e5 Bc4 Nf6
+Lenta, com d3 | e4 e5 Bc4 Nf6 d3
+Gambito Urusov | e4 e5 Bc4 Nf6 d4 exd4 Nf3
+Clássica (2...Bc5) | e4 e5 Bc4 Bc5
 
 # gambito-do-rei | Gambito do Rei | Gambitos | e4 e5 f4
 Aceito | e4 e5 f4 exf4

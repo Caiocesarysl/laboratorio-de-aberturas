@@ -108,3 +108,58 @@ cuidado: Não deixe as Brancas consolidarem d4-e5 sem pressão
 1. e4 Nf6 {Convida o peão a avançar.} 2. e5 Nd5 3. d4 d6 {Começa a minar.} 4. Nf3 Bg4 {Pressiona o defensor de d4 e e5.} 5. Be2 e6 6. O-O Be7 7. c4 Nb6 {As Brancas têm espaço, as Negras não têm fraquezas.}
 == variante | Ataque dos Quatro Peões
 1. e4 Nf6 2. e5 Nd5 3. d4 d6 4. c4 Nb6 5. f4 {Máxima ambição.} dxe5 6. fxe5 Nc6 {Ataca d4.} 7. Be3 Bf5 8. Nc3 e6 9. Nf3 Be7 {O centro branco é enorme e precisa de cuidado constante. As Negras preparam ...O-O e ...f6.}
+
+# moderna | Defesa Moderna | B06 | b | Jogos semiabertos | Intermediário
+resumo: As Negras põem o bispo em g7 antes de tudo e só depois decidem onde atacar o centro.
+ideia: Irmã da Pirc, mas sem ...Cf6 cedo. Assim o avanço e5 não ganha tempo, e as Negras escolhem entre ...a6 e ...b5, ...c6 e ...d5 ou ...e5. O preço é o espaço: as Brancas ficam com o centro.
+brancas: Ocupar o centro com d4 e f4 ou montar [Be3] e [Qd2] | Atacar com h4 antes de o rei negro se definir | Trocar o bispo de g7
+negras: Expandir com ...a6 e ...b5 | Golpear o centro com ...c5 ou ...e5 | Adiar o cavalo de g8 até ver o plano branco
+cuidado: Com o bispo branco em c4, ...Cd7 pode perder para o sacrifício em f7 | Esperar demais deixa o centro branco esmagar você
+== principal | Com ...a6 e ...b5 contra Be3
+1. e4 g6 {Primeiro o bispo. O centro fica para depois.} 2. d4 Bg7 3. Nc3 d6 4. Be3 {Prepara [Qd2] e [Bh6].} a6 {Sem ...Cf6, o plano é ganhar espaço na ala da dama.} 5. Qd2 b5 {Ameaça expulsar o cavalo e apoia o bispo em b7.} 6. f3 {Segura e4 e prepara g4.} Nd7 {Apoia ...c5 e deixa a diagonal do bispo de b7 livre.} 7. h4 {A ideia típica: abrir a coluna h antes do roque negro.} h5 {Trava o avanço. O rei negro pode esperar no centro.} 8. Nh3 {Vai a g5.} Bb7 9. Ng5 {As Brancas têm espaço; as Negras, o golpe ...c5 pronto e uma estrutura firme.}
+== variante | Contra o Ataque Austríaco (4.f4)
+1. e4 g6 2. d4 Bg7 3. Nc3 d6 4. f4 {Três peões no centro: o teste mais direto.} a6 5. Nf3 b5 6. Bd3 Bb7 7. e5 {Fecha a diagonal do bispo de g7 e ganha espaço.} Nd7 {Não troca em e5: primeiro prepara o golpe na base.} 8. O-O c5 {Ataca d4, que sustenta toda a cadeia. Se o centro branco cair, os dois bispos negros acordam.}
+== variante | Fortaleza com ...c6 e ...d5 (Gurgenidze)
+1. e4 g6 2. d4 Bg7 3. Nc3 c6 {Prepara ...d5, no espírito da Caro-Kann.} 4. f4 d5 5. e5 {O centro fecha, e o bispo de g7 fica olhando para uma parede.} h5 {Segura g4 e garante a casa f5 para o cavalo.} 6. Nf3 Bg4 {O bispo que ficaria ruim sai para ser trocado.} 7. h3 Bxf3 8. Qxf3 e6 {Posição fechada e sem alvos. O plano é [Nh6], [Nf5] e ...c5.} 9. g3 {Consolida antes de avançar g4. As Brancas têm espaço e os dois bispos.}
+== variante | Contra 3.c4, o golpe ...e5
+1. e4 g6 2. d4 Bg7 3. c4 {Mais espaço ainda, mas d4 perdeu o apoio de um peão.} d6 4. Nc3 Nc6 {Pressiona d4 junto com o bispo de g7.} 5. Be3 e5 {Obriga as Brancas a resolver o centro.} 6. d5 Nce7 {O cavalo vai para a ala do rei, onde será o jogo.} 7. Be2 f5 {Como na Índia do Rei, com uma diferença boa: o cavalo de g8 não está no caminho do peão f.}
+== variante | Contra o desenvolvimento simples (3.Cf3)
+1. e4 g6 2. d4 Bg7 3. Nf3 d6 4. Be2 {Sem pressa e sem ataque.} Nf6 {Contra um esquema calmo, voltar à Pirc é a melhor escolha.} 5. Nc3 O-O 6. O-O c6 {Controla d5 e prepara ...b5. A posição é a mesma da Pirc Clássica.}
+== armadilha | O sacrifício em f7 | w
+1. e4 g6 2. d4 Bg7 3. Nf3 d6 4. Bc4 Nd7?? {Natural em outras linhas, fatal com o bispo em c4: tira a casa d7 do rei e a defesa de e6.} 5. Bxf7+! Kxf7 6. Ng5+ {O cavalo mira e6, e a dama vem por f3.} Kf6 {[Ke8] e [Kf8] perdem a dama para [Ne6].} 7. Qf3# {Mate no sétimo lance, no meio do tabuleiro.}
+
+# owen-nimzowitsch | Contra 1...b6 e 1...Cc6 | B00 | w | Jogos semiabertos | Iniciante
+resumo: Duas respostas raras que confundem muita gente. A receita é a mesma: ocupar o centro, desenvolver e não se assustar.
+ideia: Na Owen (1...b6) as Negras atacam e4 de longe com o bispo; na Nimzowitsch (1...Cc6), pressionam d4 com o cavalo. Nos dois casos entregam o centro. Com e4 e d4 bem defendidos, as Brancas jogam melhor sem decorar quase nada.
+brancas: Ocupar o centro com e4 e d4 | Proteger e4 com o bispo em d3 | Avançar d5 ou e5 quando o cavalo negro perder tempo
+negras: Pressionar e4 com ...Bb7, ...e6 e ...Cf6 | Atacar d4 com ...c5 | Na Nimzowitsch, abrir com ...d5 ou ...e5
+cuidado: Não deixe e4 cair de graça para o bispo de b7 | Não avance os peões do centro sem peças atrás deles
+== principal | Owen: centro com c3 e De2
+1. e4 b6 {O bispo vai a b7 para mirar e4.} 2. d4 {Se deixam o centro, ocupe.} Bb7 3. Bd3 {Protege e4 sem bloquear o peão c.} e6 4. Nf3 c5 {A melhor forma de disputar o centro.} 5. c3 {Se trocarem em d4, o peão c retoma e o centro continua inteiro.} Nf6 {Ataca e4 de novo.} 6. Qe2 {Defende e4 e deixa [e5] no ar.} Be7 7. O-O Nc6 8. a3 {Tira b4 do cavalo e prepara b4. O bispo de d3 continua apontado para h7.}
+== variante | Owen com ...Bb4
+1. e4 b6 2. d4 Bb7 3. Nc3 {Também é bom, mas permite a cravada.} e6 4. Nf3 Bb4 {Crava o cavalo que defende e4.} 5. Bd3 Nf6 6. Bg5 {Crava de volta: o cavalo de f6 é quem ataca e4.} h6 7. Bxf6 {Elimina o atacante de e4.} Bxc3+ 8. bxc3 Qxf6 9. O-O {Centro firme e desenvolvimento adiantado. Os peões dobrados ajudam a segurar d4.}
+== variante | Nimzowitsch com ...d5
+1. e4 Nc6 {Convida as Brancas a avançar d5 cedo demais.} 2. d4 d5 {A linha principal: abre o centro de imediato.} 3. Nc3 {Desenvolve e mantém a tensão.} dxe4 4. d5 {Agora sim, com ganho de tempo sobre o cavalo.} Ne5 5. Qd4 {Ataca o cavalo e o peão de e4 ao mesmo tempo.} Ng6 6. Qxe4 {Peão recuperado, com mais espaço.} Nf6 7. Qa4+ {Sai do ataque com xeque.} Bd7 8. Qb3 {Olha para b7 e apoia d5. As Brancas têm espaço e desenvolvimento simples.}
+== variante | Nimzowitsch com ...e5
+1. e4 Nc6 2. d4 e5 {Provoca d5.} 3. d5 {Aceite: o cavalo vai perder tempo.} Nce7 4. Nf3 {Ataca e5.} Ng6 5. h4! {Aproveita a casa ruim do cavalo: ameaça [h5].} h5 6. Bg5 {Ganha mais um tempo e dificulta ...Be7.} Nf6 7. Nc3 {Espaço, desenvolvimento e nenhum risco.}
+== armadilha | Owen: a ganância em g2
+1. e4 b6 2. d4 Bb7 3. Bd3 f5? {Ataca e4 à força e abre a diagonal do próprio rei.} 4. exf5! {Deixa g2 de propósito.} Bxg2 5. Qh5+ g6 6. fxg6 Nf6?? {Ataca a dama, mas perde na hora. [Bg7] resistia.} 7. gxh7+! {Descobre o bispo de d3 e entrega a dama.} Nxh5 8. Bg6# {Mate com bispo e peão. O golpe tem mais de 400 anos.}
+
+# siciliana-bispo-f4 | Siciliana contra 2.Bc4 e Grand Prix | B21 | b | Jogos semiabertos | Iniciante
+resumo: Dois ataques muito comuns contra a Siciliana nos níveis de clube: o bispo cedo em c4 e o peão em f4. A resposta passa quase sempre por ...e6 e ...d5.
+ideia: O bispo em c4 e o ataque com f4-f5 só assustam se a diagonal até f7 estiver aberta. Com ...e6 as Negras a fecham e preparam ...d5, que ganha tempo sobre o bispo e abre o centro antes do ataque.
+brancas: Atacar f7 com o bispo e o avanço f5 | Trazer a dama para h4 e o cavalo para g5 | Trocar o bispo por um cavalo em c6
+negras: Fechar a diagonal com ...e6 | Jogar ...d5 com ganho de tempo | Usar o bispo em g7 contra o centro aberto
+cuidado: Não jogue ...d6 e ...g6 no automático contra o Grand Prix com bispo em c4 | Contra f5, resolva o centro antes de capturar
+== principal | Contra 2.Bc4, ...e6 e ...d5
+1. e4 c5 2. Bc4 {Natural contra 1...e5; contra a Siciliana, o bispo vira alvo.} e6! {Fecha a diagonal e prepara ...d5.} 3. Nf3 d5 {Ganha um tempo e abre o centro.} 4. exd5 exd5 5. Bb5+ {O bispo já se moveu duas vezes.} Bd7 {Oferece a troca e desenvolve.} 6. Bxd7+ Qxd7 7. O-O Nc6 8. d4 {As Brancas também precisam do centro.} Nf6 {Desenvolvimento fácil. As Negras praticamente igualaram em oito lances.}
+== variante | 2.Bc4 com d3 e f4
+1. e4 c5 2. Bc4 e6 3. Nc3 {Segura ...d5 por um lance.} Nc6 4. d3 Nf6 5. f4 {Monta o ataque.} d5 {Chega a tempo: o centro abre antes do ataque.} 6. exd5?! {Ajuda as Negras a abrir o centro. Cravar com [Bb5] era melhor.} exd5 7. Bb3 {Mira d5, mas o cavalo e a dama a seguram bem.} Be7 8. Nf3 O-O 9. O-O {O bispo de b3 bate numa parede. As Negras têm mais espaço no centro.}
+== variante | Grand Prix com Bc4
+1. e4 c5 2. Nc3 Nc6 3. f4 {O Grand Prix: o ataque quer f5, a dama em h4 e o cavalo em g5.} g6 4. Nf3 Bg7 5. Bc4 e6! {O lance que tira o veneno do bispo.} 6. f5 {Sacrifica um peão para reabrir a diagonal.} Nge7! {Não captura: desenvolve e apoia ...d5.} 7. fxe6 fxe6 {Agora o centro é das Negras.} 8. O-O d5 {Ganha tempo sobre o bispo. O ataque branco acabou antes de começar.} 9. exd5?! {Abre linhas para os bispos negros. [Be2] cedia menos.} exd5 10. Bb3 {As Negras podem expandir com ...c4 ou ...b5.}
+== variante | Grand Prix com Bb5
+1. e4 c5 2. Nc3 Nc6 3. f4 g6 4. Nf3 Bg7 5. Bb5 {A versão melhor: troca em c6 e dobra os peões.} Nd4 {Foge da troca e ocupa o centro.} 6. O-O Nxb5 {Fica com o par de bispos.} 7. Nxb5 d5! {Abre o centro para os bispos, mesmo ao custo de um peão por alguns lances.} 8. exd5 a6 {Expulsa o cavalo antes de recuperar o peão.} 9. Nc3 Nf6 {As Negras vão recuperar d5 e têm os dois bispos.}
+== gambito | Contra 2.f4, o Gambito Tal
+1. e4 c5 2. f4 {Quer o Grand Prix sem [Nc3].} d5! {Pune a ordem: sem o cavalo em c3, o golpe no centro sai de graça.} 3. exd5 Nf6! {O gambito: desenvolver vale mais que retomar.} 4. Bb5+ Bd7 5. Bxd7+ Qxd7 6. c4 {Segura o peão a mais.} e6! {Abre a coluna e contra o rei ainda no centro.} 7. Qe2 {Se tomar em e6, a dama negra retoma com xeque.} Bd6 {As Negras rocam e pressionam pela coluna e. Boa compensação.}
+== armadilha | A arca de Noé na Siciliana
+1. e4 c5 2. Bc4 e6 3. Nc3 a6 {Prepara ...b5 e arma a gaiola.} 4. Nf3 {Desenvolve, mas não dá saída ao bispo. O avanço a4 evitava o problema.} b5 5. Bb3?? {O recuo automático. Era hora de [Be2] ou [Bd3].} c4! {O bispo não tem casa: a2 e c2 são dos próprios peões.} 6. Bxc4 bxc4 {Uma peça por um peão. O truque é conhecido como arca de Noé.}

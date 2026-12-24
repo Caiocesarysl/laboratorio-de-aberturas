@@ -1,10 +1,11 @@
-// Uso: node scripts/conferir-com-stockfish.mjs <caminho do stockfish-lite-single.js> [profundidade]
+// Uso: node scripts/conferir-com-stockfish.mjs <caminho do stockfish-lite-single.js> [profundidade] [aulas, separadas por vírgula]
 // Aponta lances das aulas que perdem muita avaliação sem estarem marcados com "?".
 import { spawn } from 'node:child_process';
+import os from 'node:os';
 import { Chess } from 'chess.js';
 import { lerAulas } from './ler-aulas.mjs';
-const [, , motor, prof = 18] = process.argv;
-const { aulas } = lerAulas();
+const [, , motor, prof = 18, so] = process.argv;
+const aulas = lerAulas().aulas.filter(a => !so || so.split(',').includes(a.id));
 const fens = new Map();
 for (const a of aulas) for (const l of a.linhas) {
   const j = new Chess(); l.fens = [j.fen()];
@@ -26,7 +27,7 @@ async function trabalhador() {
   }
   p.kill();
 }
-await Promise.all(Array.from({ length: 9 }, trabalhador));
+await Promise.all(Array.from({ length: Math.max(2, os.cpus().length) }, trabalhador));
 for (const a of aulas) for (const l of a.linhas) {
   const av = l.fens.map(f => fens.get(f)); const avisos = [];
   l.lances.forEach((m, i) => { const s = i % 2 ? -1 : 1, perda = s * (av[i].cp - av[i + 1].cp);
