@@ -32,6 +32,7 @@ export function telaExplorar(el, ucis) {
   const minhas = anotacoes();
   const mesa = new Mesa(el, { orient: 'w', navegar: ir, assistir: true, aoJogar: m => { jogar(m); desenhar(); } });
 
+  mesa.roteiro.classList.add('procura');
   mesa.roteiro.innerHTML = `<h2>Encontrar abertura</h2>${caixa({ dica: 'Nome ou código', rotulo: 'Encontrar abertura', valor: busca })}<div class="achados"></div>
     <details><summary>Colar partida ou posição</summary><textarea rows="4" aria-label="PGN ou FEN" placeholder="Cole um PGN ou FEN"></textarea><button class="bt" data-colar>Abrir no tabuleiro</button><p class="recado" role="status"></p></details>
     ${minhas.length ? `<details class="minhas-notas"><summary>Minhas anotações (${minhas.length})</summary>${minhas.map(x => `<a href="#/explorar${x.c ? `/${esc(x.c)}` : ''}">${esc(x.t.length > 90 ? `${x.t.slice(0, 90)}…` : x.t)}</a>`).join('')}</details>` : ''}`;
