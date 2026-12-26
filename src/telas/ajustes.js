@@ -21,7 +21,8 @@ export function abrirAjustes({ aoMudar }) {
       <label class="linha">Notação dos lances <select name="notacao"><option value="pt">Cf3 (português)</option><option value="en">Nf3 (inglês)</option><option value="fig">♞f3 (figuras)</option></select></label>
       <label class="linha chave"><input type="checkbox" name="som" ${prefs.som !== false ? 'checked' : ''}> Som das jogadas</label>
       <label class="linha volume">Volume <input type="range" name="volume" min="10" max="100" step="5" value="${Math.round(volume() * 100)}" ${prefs.som === false ? 'disabled' : ''}></label>
-      <label class="linha chave"><input type="checkbox" name="rapido" ${prefs.rapido ? 'checked' : ''}> No treino, avançar sozinho depois do lance certo</label></section>
+      <label class="linha chave"><input type="checkbox" name="rapido" ${prefs.rapido ? 'checked' : ''}> No treino, avançar sozinho depois do lance certo</label>
+      <label class="linha chave"><input type="checkbox" name="buscar" ${prefs.buscar !== false ? 'checked' : ''}> Ao abrir, buscar minhas partidas novas no Lichess ou no Chess.com</label></section>
     <section><h3>Progresso em outro aparelho</h3>
       <p class="fraco">O progresso, o repertório e as anotações ficam guardados em cada aparelho. Para levar daqui para outro, copie o código e cole lá. Os dois lados são somados: nada do que você treinou se perde.</p>
       <div class="acoes"><button class="bt" data-gerar>Copiar meu código</button><button class="bt" data-colar aria-expanded="false">Colar um código</button></div>
@@ -36,6 +37,7 @@ export function abrirAjustes({ aoMudar }) {
     else if (x.name === 'notacao') { salvarPref('notacao', x.value); aoMudar(true); }
     else if (x.name === 'som') { salvarPref('som', x.checked); q('[name=volume]').disabled = !x.checked; aoMudar(false); if (x.checked) tocar('lance'); }
     else if (x.name === 'volume') { salvarPref('volume', x.value / 100); tocar('lance'); }
+    else if (x.name === 'buscar') salvarPref('buscar', x.checked);
     else if (x.name === 'rapido') salvarPref('rapido', x.checked);
   };
   d.onclick = async e => {

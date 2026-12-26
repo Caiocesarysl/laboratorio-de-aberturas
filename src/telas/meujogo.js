@@ -2,7 +2,7 @@
 import { aulas } from '../livro.js';
 import { miniatura } from '../tabuleiro.js';
 import { lance, numero, esc } from '../notacao.js';
-import { carregar, guardar, guardarCabendo, juntar, placar, apagar, importar, atualizarAnalise, resumo, ucisCompletos, procurarErros, exercicios, fase, ANALISE, idRota, REVISAO } from '../meujogo.js';
+import { carregar, guardar, guardarCabendo, juntar, acrescentar, placar, apagar, importar, atualizarAnalise, resumo, ucisCompletos, procurarErros, exercicios, fase, ANALISE, idRota, REVISAO } from '../meujogo.js';
 import { minhaAula, minhaLinha } from '../minhas.js';
 import { Analista } from '../analista.js';
 import { registro, vencida, dominada, salvarPref } from '../progresso.js';
@@ -23,7 +23,10 @@ export function telaMeuJogo(el) {
   let dados = carregar();
   if (dados && atualizarAnalise(dados)) guardar(dados);
   dados ? painel() : formulario();
-  return () => { lote.parar = true; el.onclick = null; };
+  // A busca automática trouxe partidas com esta tela aberta: entram aqui também, sem parar a análise em andamento.
+  const chegaram = e => { if (!dados || !el.querySelector('.secao-erros')) return; const n = acrescentar(dados, e.detail); if (!n) return; guardarCabendo(dados); painel(); el.querySelector('.recado').textContent = `${n} ${n === 1 ? 'partida nova chegou' : 'partidas novas chegaram'}.`; };
+  addEventListener('partidas-novas', chegaram);
+  return () => { lote.parar = true; el.onclick = null; removeEventListener('partidas-novas', chegaram); };
 
   function formulario(erro = '', anterior = {}) {
     el.innerHTML = `<div class="catalogo meujogo"><header class="abre"><div><h1>Compare o que você estudou com o que você joga</h1>
@@ -34,7 +37,7 @@ export function telaMeuJogo(el) {
         <label>Quantas partidas recentes <select name="max"><option>100</option><option selected>200</option><option>500</option><option>1000</option></select></label>
         <button class="bt forte">Importar partidas</button>
         <p class="recado erro-texto" role="alert">${esc(erro)}</p>
-        <p class="fraco">Só são lidas partidas públicas, sem senha e sem login. Elas ficam guardadas apenas neste aparelho e não são enviadas a nenhum outro lugar.</p></form></div>`;
+        <p class="fraco">Só são lidas partidas públicas, sem senha e sem login. Elas ficam guardadas apenas neste aparelho e não são enviadas a nenhum outro lugar. Depois, ao abrir, o app busca sozinho as novas; dá para desligar em Ajustes.</p></form></div>`;
     const f = el.querySelector('form');
     if (anterior.site) f.site.value = anterior.site;
     f.onsubmit = async e => {

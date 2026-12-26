@@ -12,6 +12,7 @@ import { telaTaticas } from './telas/taticas.js';
 import { telaFinais } from './telas/finais.js';
 import { abrirAjustes, aplicarTema } from './telas/ajustes.js';
 import { prefs, salvarPref } from './progresso.js';
+import { procurarNovas } from './ultimas.js';
 import { tocar } from './som.js';
 import { alternar, conferir } from './telacheia.js';
 
@@ -65,3 +66,6 @@ pintarSom();
 app.querySelector('#ajustes').onclick = () => abrirAjustes({ aoMudar: redesenhar => { pintarSom(); if (redesenhar) abrir(false); } });
 addEventListener('hashchange', () => abrir());
 abrir();
+// Partidas novas do Meu Jogo: ao abrir o app e ao voltar para ele.
+setTimeout(procurarNovas, 300);
+document.addEventListener('visibilitychange', () => { if (!document.hidden) procurarNovas(); });

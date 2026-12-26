@@ -606,3 +606,14 @@ button:disabled{opacity:.45;cursor:default}
 .salvar-linha .lances-salvar{font:400 1.125rem/1.45 var(--texto);max-height:8rem;overflow:auto}
 .salvar-linha .nome-linha{display:grid;gap:.3rem}
 .salvar-linha .nome-linha input{width:100%}
+
+/* Início: partidas jogadas desde a última vez */
+.ultimas>header{display:flex;justify-content:space-between;align-items:start;gap:1rem;margin-bottom:.5rem}
+.ultimas>header h2{font-size:var(--t6)}
+.ultima{display:grid;grid-template-columns:8.5rem minmax(0,1fr);gap:1rem;padding:1rem 0;border-top:1px solid var(--borda);align-items:start}
+.ultima.sem-figura{grid-template-columns:minmax(0,1fr)}
+.ultima h3{font-size:var(--t4)}
+.ultima p{margin:.3rem 0 .7rem;max-width:65ch}
+@media(max-width:480px){.ultima{grid-template-columns:5.5rem minmax(0,1fr)}}
+.ultimas>header .bt,.ultima p b{white-space:nowrap}
+.ultimas>header .bt{flex:none}

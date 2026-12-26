@@ -61,9 +61,9 @@ function deChesscom(g, u) {
     res: eu.result === 'win' ? 'v' : EMPATE_CC.includes(eu.result) ? 'e' : 'd', sans };
 }
 
-async function lichess(usuario, max, aviso) {
+async function lichess(usuario, max, aviso, desde = 0) {
   const u = usuario.toLowerCase();
-  const r = await fetch(`https://lichess.org/api/games/user/${encodeURIComponent(u)}?max=${max}&moves=true&opening=false&clocks=false&evals=false`, { headers: { Accept: 'application/x-ndjson' } });
+  const r = await fetch(`https://lichess.org/api/games/user/${encodeURIComponent(u)}?max=${max}&moves=true&opening=false&clocks=false&evals=false${desde ? `&since=${desde}` : ''}`, { headers: { Accept: 'application/x-ndjson' } });
   if (r.status === 404) throw new Error(`Não existe usuário "${usuario}" no Lichess.`);
   if (r.status === 429) throw new Error('O Lichess pediu uma pausa. Espere um minuto e tente de novo.');
   if (!r.ok) throw new Error(`O Lichess respondeu com um erro (${r.status}). Tente de novo mais tarde.`);
@@ -93,6 +93,31 @@ async function chesscom(usuario, max, aviso) {
   return out;
 }
 
+// Só as partidas recentes de uma conta já importada. Volta dois dias antes da última guardada, para não perder as que
+// terminaram depois de outra mais nova.
+export async function buscarNovas(d) {
+  const ultima = Math.max(...d.partidas.map(g => g.data)), desde = ultima - 2 * 864e5, u = d.usuario.toLowerCase();
+  if (d.site === 'lichess') return lichess(d.usuario, d.max || 200, () => {}, desde);
+  const out = [], hoje = new Date(); let a = hoje.getUTCFullYear(), m = hoje.getUTCMonth();
+  // O Chess.com entrega um mês por vez: do atual para trás, até o da última partida (no máximo três).
+  for (let n = 0; n < 3 && Date.UTC(a, m + 1, 1) > desde; n++) {
+    const r = await fetch(`https://api.chess.com/pub/player/${encodeURIComponent(u)}/games/${a}/${String(m + 1).padStart(2, '0')}`, { cache: 'no-cache' });
+    if (r.ok) for (const g of (await r.json()).games) { const x = deChesscom(g, u); if (x && x.data >= desde) out.push(x); }
+    else if (r.status !== 404) throw new Error(`O Chess.com respondeu com um erro (${r.status}).`);
+    if (--m < 0) { m = 11; a--; }
+  }
+  return out;
+}
+// Põe na conta aberta as partidas que ainda não estavam nela e as marca como novas. Devolve quantas entraram.
+export function acrescentar(d, lista) {
+  const tem = new Set(d.partidas.map(g => g.id)), novas = lista.filter(g => !tem.has(g.id) && tem.add(g.id)); if (!novas.length) return 0;
+  atualizarAnalise(d);
+  d.partidas = [...novas.map(g => ({ ...g, d: analisar(g) })), ...d.partidas].sort((a, b) => b.data - a.data).slice(0, LIMITE_GUARDADAS);
+  d.novas = [...novas.map(g => g.id), ...(d.novas || [])]; return novas.length;
+}
+// Guarda a revisão de uma partida sem passar por cima do que mudou enquanto ela era analisada.
+export function guardarRevisao(g) { const d = carregar(), x = d?.partidas.find(y => y.id === g.id); if (x) { x.rv = g.rv; guardar(d); } }
+
 export async function importar(site, usuario, max, aviso = () => {}) {
   usuario = usuario.trim();
   if (!/^[A-Za-z0-9_-]{2,30}$/.test(usuario)) throw new Error('Esse nome de usuário não parece válido. Use só letras, números, - e _.');
@@ -106,10 +131,10 @@ export async function importar(site, usuario, max, aviso = () => {}) {
 // análise e a revisão já feitas não se perdem. Devolve quantas partidas são novas.
 const LIMITE_GUARDADAS = 2000;
 export function juntar(velho, novo) {
-  const antes = new Map(velho.partidas.map(g => [g.id, g])); let novas = 0;
-  for (const g of novo.partidas) { const v = antes.get(g.id); if (!v) { novas++; continue; } if (v.e) g.e = v.e; if (v.rv) g.rv = v.rv; antes.delete(g.id); }
+  const antes = new Map(velho.partidas.map(g => [g.id, g])), ids = []; let novas = 0;
+  for (const g of novo.partidas) { const v = antes.get(g.id); if (!v) { novas++; ids.push(g.id); continue; } if (v.e) g.e = v.e; if (v.rv) g.rv = v.rv; antes.delete(g.id); }
   novo.partidas = [...novo.partidas, ...antes.values()].sort((a, b) => b.data - a.data).slice(0, LIMITE_GUARDADAS);
-  return novas;
+  novo.novas = [...ids, ...(velho.novas || [])]; return novas;
 }
 // Guarda; se não couber no navegador, solta as partidas mais antigas até caber (sem passar do tamanho da importação).
 export function guardarCabendo(d) {

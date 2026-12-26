@@ -6,6 +6,7 @@ import { repertorio, focado, paraTreinar } from '../repertorio.js';
 import { FINAIS, idFinal } from '../finais.mjs';
 import { carregar, exercicios } from '../meujogo.js';
 import { esc, texto, limpo } from '../notacao.js';
+import { quadroUltimas } from './ultimas.js';
 import { caixa, termos, combina, realcar } from '../busca.js';
 
 const filtro = { lado: '', nivel: '', progresso: '', busca: '' };
@@ -75,6 +76,7 @@ export function catalogo(el) {
   el.innerHTML = `<div class="catalogo"><header class="abre inicio"><div><h1>Escolha uma abertura e entenda cada lance</h1>
       <p>${aulas.length} aulas guiadas com ${todas.length} linhas comentadas${dom ? `, ${dom} já ${dom === 1 ? 'dominada' : 'dominadas'} por você` : ''}. Além delas, o laboratório reconhece ${totalLinhas.toLocaleString('pt-BR')} variantes com nome.</p></div>
       ${quadroHoje(todas)}</header>
+    <div class="alvo-ultimas"></div>
     ${outrosTreinos()}
     <form class="filtros" role="search">${caixa({ dica: 'Buscar abertura, variante ou código', rotulo: 'Buscar aula', valor: filtro.busca })}
       <select name="lado" aria-label="Cor"><option value="">Brancas e Negras</option><option value="w">Jogar de Brancas</option><option value="b">Jogar de Negras</option></select>
@@ -104,7 +106,9 @@ export function catalogo(el) {
   }
   cont.onclick = e => { if (e.target.closest('[data-tudo]')) { f.busca.value = f.lado.value = f.nivel.value = f.progresso.value = ''; f.oninput(); f.busca.focus({ preventScroll: true }); } };
   listar();
-  return animarCartoes(alvo, id => { const a = aulas.find(x => x.id === id), l = a.linhas[0]; return { pos: l.pos.slice(0, Math.min(l.pos.length - 1, 8) + 1), orient: a.lado }; });
+  const ultimas = () => quadroUltimas(el.querySelector('.alvo-ultimas')); ultimas(); addEventListener('partidas-novas', ultimas);
+  const parar = animarCartoes(alvo, id => { const a = aulas.find(x => x.id === id), l = a.linhas[0]; return { pos: l.pos.slice(0, Math.min(l.pos.length - 1, 8) + 1), orient: a.lado }; });
+  return () => { parar(); removeEventListener('partidas-novas', ultimas); };
 }
 
 // Com o mouse sobre um cartão, a miniatura joga os lances dele. Devolve a função que encerra a animação.

@@ -5,7 +5,7 @@ import { partidas } from '../livro.js';
 import { Mesa, centrar } from './mesa.js';
 import { lance, numero, esc } from '../notacao.js';
 import { CATEGORIAS, CATEGORIA } from '../revisao.mjs';
-import { carregar, guardar, revisarPartida, idRota, REVISAO } from '../meujogo.js';
+import { carregar, guardarRevisao, revisarPartida, idRota, REVISAO } from '../meujogo.js';
 import { NIVEIS } from '../niveis.mjs';
 
 const RES = { '1-0': '1\u2060–\u20600', '0-1': '0\u2060–\u20601', '1/2-1/2': '½\u2060–\u2060½' }; // o \u2060 impede o resultado de se partir entre duas linhas
@@ -56,7 +56,7 @@ export function telaRevisao(el, origem, id, passo) {
     mesa.painel.innerHTML = `<div class="treino"><div class="fala"><p class="lance">Analisando a partida…</p><p class="nota">O Stockfish avalia cada posição, com os dois melhores lances, para classificar todos os lances e calcular a precisão. Isso leva alguns segundos${d.guardar ? '' : ' e fica guardado'}.</p></div>
       <progress max="${n + 1}" value="0" aria-label="Progresso da análise"></progress></div>`;
     revisarPartida(d.g, k => { const b = mesa.painel.querySelector('progress'); if (b) b.value = k; }, () => !vivo).then(rv => {
-      if (!vivo || !rv) return; if (d.guardar) d.guardar(rv); else guardar(d.dados); d.rv = rv; montar();
+      if (!vivo || !rv) return; if (d.guardar) d.guardar(rv); else guardarRevisao(d.g); d.rv = rv; montar();
     }).catch(() => { if (vivo) mesa.painel.innerHTML = '<p class="nota">Não foi possível analisar a partida agora. Tente de novo.</p>'; });
   } else montar();
 

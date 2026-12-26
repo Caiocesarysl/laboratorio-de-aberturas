@@ -114,7 +114,7 @@ assert.equal(lerPgnVar('isto não é uma partida', 'w').linhas.length, 0);
 
 // Suas linhas: guardar, treinar, comparar com as partidas e levar a outro aparelho
 loja.clear();
-const juntos = (await build({ stdin: { contents: "export * from './src/minhas.js'; export * as p from './src/progresso.js'; export * as r from './src/repertorio.js'; export * as mj from './src/meujogo.js';", resolveDir: '.' }, bundle: true, format: 'esm', write: false })).outputFiles[0].text;
+const juntos = (await build({ stdin: { contents: "export * from './src/minhas.js'; export * as p from './src/progresso.js'; export * as r from './src/repertorio.js'; export * as mj from './src/meujogo.js'; export * as ul from './src/ultimas.js';", resolveDir: '.' }, bundle: true, format: 'esm', write: false })).outputFiles[0].text;
 const abrirTudo = () => import(`data:text/javascript;base64,${Buffer.from(`${juntos}\n//${Math.random()}`).toString('base64')}`);
 let x = await abrirTudo();
 assert.equal(x.importarPgn(pgnVar, 'b').novas, 3); assert.equal(x.importarPgn(pgnVar, 'b').novas, 0, 'importar de novo não repete');
@@ -129,6 +129,26 @@ const jogo = sans => ({ cor: 'b', sans, data: 1, res: 'd' }), dd = { versao: '',
 assert.equal(x.mj.atualizarAnalise(dd), true); assert.deepEqual(dd.partidas.map(g => g.d.saida.tipo), ['adv', 'meu', 'fim']); assert.equal(dd.partidas[1].d.saida.esperado[0].san, 'Bf5');
 assert.equal(x.mj.atualizarAnalise(dd), false); x.salvar([{ nome: 'Troca', lado: 'b', sans: 'e4 c6 d4 d5 exd5 cxd5'.split(' ') }]);
 assert.equal(x.mj.atualizarAnalise(dd), true); assert.equal(dd.partidas[0].d.saida.tipo, 'fim', 'a resposta salva tira o lance da lista');
+// Partidas novas: quem saiu primeiro do repertório, e a busca que não repete, não apaga e não atropela
+const comp = x.ul.comparador(), oQue = (cor, sans) => { const r = comp({ cor, sans }); return r && [r.tipo, r.k, r.san, r.esperado?.map(e => e.san).join()]; };
+assert.deepEqual(oQue('b', 'e4 c6 d4 d5 e5 c5 Nf3'), ['meu', 5, 'c5', 'Bf5']); assert.deepEqual(oQue('b', 'd4 d5'), ['adv', 0, 'd4', 'e4']);
+assert.deepEqual(oQue('b', 'e4 c6 d4 d5 exd5 cxd5 Bd3'), ['fim', 6, undefined, undefined]); assert.deepEqual(oQue('w', 'd4 d5'), ['meu', 0, 'd4', 'e4']);
+const conta = { site: 'lichess', usuario: 'Eu', max: 200, versao: '', partidas: [{ ...jogo('e4 c6'), id: 'li-a', data: 1e12, e: { v: 2, erros: [] } }] };
+loja.set('laboratorio-meu-jogo', JSON.stringify(conta));
+const nd = (id, t) => JSON.stringify({ id, variant: 'standard', status: 'mate', speed: 'blitz', createdAt: t, moves: 'e4 c6 d4 d5 e5 c5', winner: 'white', players: { white: { user: { id: 'z', name: 'Z' } }, black: { user: { id: 'eu', name: 'Eu' } } } });
+const pedidos = [], eventos = [], fetchReal = globalThis.fetch; globalThis.dispatchEvent = e => { eventos.push(e.detail.length); return true; };
+globalThis.fetch = async u => { pedidos.push(String(u)); return new Response(`${nd('a', 1e12)}\n${nd('b', 1e12 + 5)}\n`); };
+const meuJogo = () => JSON.parse(loja.get('laboratorio-meu-jogo'));
+await x.ul.procurarNovas(); assert.match(pedidos[0], /since=999827200000/); assert.deepEqual(meuJogo().partidas.map(g => g.id), ['li-b', 'li-a']); assert.deepEqual(meuJogo().novas, ['li-b']); assert.ok(meuJogo().partidas[1].e, 'a análise antiga continua'); assert.deepEqual(eventos, [2]);
+await x.ul.procurarNovas(); assert.equal(pedidos.length, 1, 'não insiste antes de cinco minutos');
+loja.delete('laboratorio-busca'); x.p.prefs.buscar = false; await x.ul.procurarNovas(); assert.equal(pedidos.length, 1, 'desligado em Ajustes, não busca'); x.p.prefs.buscar = true;
+globalThis.fetch = async () => { throw new TypeError('sem internet'); }; await x.ul.procurarNovas(); assert.equal(meuJogo().partidas.length, 2);
+globalThis.fetch = async () => { loja.delete('laboratorio-meu-jogo'); return new Response(nd('c', 1e12 + 9) + '\n'); }; await x.ul.procurarNovas(); assert.equal(loja.has('laboratorio-meu-jogo'), false, 'dados apagados durante a busca não voltam');
+// Chess.com: mês a mês, sem repetir, e mês sem partidas não é erro
+const ccG = (id, t) => ({ rules: 'chess', uuid: id, url: '#', end_time: t / 1000, time_class: 'blitz', white: { username: 'Eu', rating: 1, result: 'win' }, black: { username: 'z', rating: 1, result: 'resigned' }, pgn: '[A "b"]\n\n1. e4 {[%clk 1]} 1... e5 1-0' });
+const agoraT = Date.now(); let nMes = 0; globalThis.fetch = async () => ++nMes === 1 ? new Response('{}', { status: 404 }) : new Response(JSON.stringify({ games: [ccG('q', agoraT - 40 * DIA), ccG('velha', agoraT - 300 * DIA)] }));
+const cc = await x.mj.buscarNovas({ site: 'chesscom', usuario: 'Eu', partidas: [{ data: agoraT - 45 * DIA }] }); assert.ok(nMes >= 2 && nMes <= 3); assert.ok(cc.length && cc.every(g => g.id === 'cc-q'));
+globalThis.fetch = fetchReal;
 const cm = await x.p.gerarCodigo(); await espera(); const apagada = x.minhas()[0].chave; x.tirarMinha(apagada); assert.equal(x.minhas().length, 4);
 await x.p.lerCodigo(cm); assert.equal(x.minhas().length, 4, 'um código antigo não traz de volta a linha apagada');
 loja.clear(); x = await abrirTudo(); await x.p.lerCodigo(cm); assert.equal(x.minhas().length, 5);
