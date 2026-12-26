@@ -133,6 +133,10 @@ assert.equal(x.mj.atualizarAnalise(dd), true); assert.equal(dd.partidas[0].d.sai
 const comp = x.ul.comparador(), oQue = (cor, sans) => { const r = comp({ cor, sans }); return r && [r.tipo, r.k, r.san, r.esperado?.map(e => e.san).join()]; };
 assert.deepEqual(oQue('b', 'e4 c6 d4 d5 e5 c5 Nf3'), ['meu', 5, 'c5', 'Bf5']); assert.deepEqual(oQue('b', 'd4 d5'), ['adv', 0, 'd4', 'e4']);
 assert.deepEqual(oQue('b', 'e4 c6 d4 d5 exd5 cxd5 Bd3'), ['fim', 6, undefined, undefined]); assert.deepEqual(oQue('w', 'd4 d5'), ['meu', 0, 'd4', 'e4']);
+// Lacunas: soma por posição, ordena pelos pontos perdidos e não conta outra ordem de lances que volta ao repertório
+const lg = (cor, sans, res) => ({ cor, sans, res }), lac = x.ul.lacunas([lg('b', 'd4 d5 c4', 'd'), lg('b', 'd4 d5', 'e'), lg('b', 'd4 Nf6', 'v'), lg('b', 'c4 c6', 'd'), lg('b', 'e4 c6 d4 d5 e5 c5', 'd')]);
+assert.deepEqual(lac.lista.map(l => [l.san, l.jogos.length, l.perdidos, l.resposta?.san, l.resposta?.n]), [['d4', 3, 1.5, 'd5', 2], ['c4', 1, 1, undefined, undefined]]);
+assert.equal(lac.comparadas, 5); assert.deepEqual(lac.sem, []);
 const conta = { site: 'lichess', usuario: 'Eu', max: 200, versao: '', partidas: [{ ...jogo('e4 c6'), id: 'li-a', data: 1e12, e: { v: 2, erros: [] } }] };
 loja.set('laboratorio-meu-jogo', JSON.stringify(conta));
 const nd = (id, t) => JSON.stringify({ id, variant: 'standard', status: 'mate', speed: 'blitz', createdAt: t, moves: 'e4 c6 d4 d5 e5 c5', winner: 'white', players: { white: { user: { id: 'z', name: 'Z' } }, black: { user: { id: 'eu', name: 'Eu' } } } });
@@ -178,4 +182,6 @@ for (const t of taticas) {
 }
 console.log(`${taticas.length} táticas em ${new Set(taticas.map(t => t.a)).size} aberturas e ${FINAIS.length} finais conferidos.`);
 
+loja.clear(); x = await abrirTudo(); x.salvar([{ nome: 'A', lado: 'b', sans: 'e4 c6 d4 d5 e5 Bf5'.split(' ') }, { nome: 'B', lado: 'b', sans: 'd4 c6 Nf3 d5'.split(' ') }]);
+const outraOrdem = x.ul.comparador()({ cor: 'b', sans: 'd4 c6 e4 d5 e5 c5' }); assert.deepEqual([outraOrdem.tipo, outraOrdem.k], ['meu', 5], 'outra ordem que volta ao repertório não é lacuna');
 console.log('Revisão espaçada, repertório, anotações, código de progresso, Meu Jogo, PGN em português e rotas: tudo certo.');

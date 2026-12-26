@@ -4,6 +4,8 @@ import { rota } from './catalogo.js';
 import { lance, texto, esc, limpo } from '../notacao.js';
 import { idLinha, noRepertorio, mudarRepertorio, situacao, vencida, dominada, registro, prefs, salvarPref } from '../progresso.js';
 import { caixa, termos, combina } from '../busca.js';
+import { carregar } from '../meujogo.js';
+import { quadroLacunas, porLinha } from './lacunas.js';
 import { minhas, tirarMinha, importarPgn, MAXIMO } from '../minhas.js';
 import { repertorio, paraTreinar, cobertura, PRONTOS, linhasDe } from '../repertorio.js';
 
@@ -25,7 +27,7 @@ export function telaRepertorio(el) {
       <form class="filtros" role="search">${caixa({ dica: 'Buscar abertura ou variante', rotulo: 'Buscar linha para o repertório' })}</form><p class="vazio" hidden>Nenhuma aula tem esse nome.</p>
       ${['w', 'b'].map(c => `<h3>Aulas de ${LADO[c]}</h3><div class="aulas-rep">${aulas.filter(a => a.lado === c).map(a => `<details data-aula="${a.id}"><summary>${a.nome} <small></small></summary>
         <button class="link" data-todas></button>${a.linhas.map((l, i) => `<label class="linha chave"><input type="checkbox" data-l="${i}"> <span>${texto(l.nome)}${l.lado !== a.lado ? ` <small>de ${LADO[l.lado]}</small>` : ''}</span></label>`).join('')}</details>`).join('')}</div>`).join('')}</section></div>`;
-  const topo = el.querySelector('.rep-topo');
+  const topo = el.querySelector('.rep-topo'), jogadas = carregar()?.partidas;
 
   const fp = el.querySelector('.importar-pgn');
   fp.onsubmit = async e => {
@@ -77,7 +79,7 @@ export function telaRepertorio(el) {
       ? `<header class="abre"><div><h1>Meu repertório</h1><p>${plural(r.length, 'linha escolhida', 'linhas escolhidas')}, ${hoje} para revisar hoje e ${novas} ${novas === 1 ? 'ainda não treinada' : 'ainda não treinadas'}.</p></div>
           <div class="retomar">${fila.length ? `<a class="bt forte" href="${treinar(fila[0])}">Treinar o repertório</a>` : '<span class="fraco">Repertório em dia. As linhas voltam nos dias marcados.</span>'}</div></header>
         <label class="chave foco"><input type="checkbox" data-foco ${prefs.foco !== false ? 'checked' : ''}> Nas revisões de hoje, mostrar só as linhas do meu repertório</label>
-        <div class="lados-rep">${cor('w')}${cor('b')}</div>`
+        <div class="lados-rep">${cor('w')}${cor('b')}</div>${jogadas ? quadroLacunas(jogadas, { max: 3, resto: '#/meu-jogo' }) : '<p class="fraco">Importe suas partidas em <a href="#/meu-jogo">Meu Jogo</a> para ver contra quais lances ainda falta resposta.</p>'}`
       : `<header class="abre"><div><h1>Monte o seu repertório</h1><p>Escolha as linhas que você quer jogar de Brancas e de Negras. As revisões passam a mostrar só elas, e o app avisa contra quais lances ainda falta uma resposta.</p></div></header>
         <section class="bloco"><h2>Comece por um conjunto pronto</h2><p class="fraco">Cada um tem uma abertura de Brancas e respostas para 1. e4 e 1. d4. Depois é só tirar ou acrescentar linhas.</p>
         <div class="prontos">${PRONTOS.map((p, i) => `<div><h3>${p.nome}</h3><p>${p.texto}</p><p class="fraco">${p.aulas.map(x => aulas.find(a => a.id === x).nome).join(', ')}</p><button class="bt" data-pronto="${i}">Usar este conjunto</button></div>`).join('')}</div></section>`;
@@ -95,6 +97,7 @@ export function telaRepertorio(el) {
     mudarRepertorio(id(aulas.find(x => x.id === d.dataset.aula).linhas[+e.target.dataset.l]), e.target.checked); desenhar();
   };
   el.onclick = e => {
+    if (porLinha(e)) return desenhar();
     const b = e.target.closest('button'); if (!b) return;
     if (b.dataset.tirar?.startsWith('minha/')) { if (!confirm('Apagar esta linha do seu repertório?')) return; tirarMinha(b.dataset.tirar.slice(6)); }
     else if (b.dataset.tirar) mudarRepertorio(b.dataset.tirar, false);

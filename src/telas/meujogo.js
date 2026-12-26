@@ -4,6 +4,8 @@ import { miniatura } from '../tabuleiro.js';
 import { lance, numero, esc } from '../notacao.js';
 import { carregar, guardar, guardarCabendo, juntar, acrescentar, placar, apagar, importar, atualizarAnalise, resumo, ucisCompletos, procurarErros, exercicios, fase, ANALISE, idRota, REVISAO } from '../meujogo.js';
 import { minhaAula, minhaLinha } from '../minhas.js';
+import { repertorio } from '../repertorio.js';
+import { quadroLacunas, porLinha } from './lacunas.js';
 import { Analista } from '../analista.js';
 import { registro, vencida, dominada, salvarPref } from '../progresso.js';
 
@@ -82,6 +84,7 @@ export function telaMeuJogo(el) {
       catch (x) { aviso.textContent = x.name === 'TypeError' ? 'Sem conexão com o site agora. Os dados antigos continuam aqui.' : x.message; bt.disabled = false; }
     };
     el.onclick = e => {
+      if (porLinha(e)) { painel(); el.querySelector('.recado').textContent = 'Linha no repertório. A lista já foi refeita.'; return; }
       const c = e.target.closest('[data-contra]'); if (c) { salvarPref('abre', 'adv'); location.hash = `#/jogar/inicio/${c.dataset.contra}`; return; }
       const a = e.target.closest('[data-analisar]'); if (a) return analisarLote(+a.dataset.analisar);
       if (e.target.closest('[data-parar]')) { lote.parar = true; lote.texto = 'Parando depois desta posição…'; return pintarErros(); }
@@ -174,6 +177,7 @@ function ligarGrafico(g, lista) {
 }
 
 function conteudo(lista, r) {
+  const temRepertorio = repertorio().length > 0;
   const sans = g => g.sans.split(' ');
   const cartaoPlacar = (titulo, p) => `<div class="numero"><b>${p.n ? pct(p) : '–'}</b><span>${titulo}</span><small>${p.n} partidas, ${vED(p)}</small></div>`;
   const jogos = v => `<details><summary>${v.length === 1 ? 'Ver a partida' : `Ver as ${v.length} partidas`}</summary><ul class="jogos">${v.slice(0, 30).map(linhaJogo).join('')}</ul></details>`;
@@ -213,10 +217,12 @@ function conteudo(lista, r) {
     <section class="bloco"><h2>Onde você sai das aulas</h2>
       <p class="fraco">Posições cobertas pelas aulas ou pelas suas linhas em que você jogou outro lance. Quando as duas cobrem a posição, vale a sua linha. Nem todo desvio é erro, mas os que se repetem e dão resultado ruim merecem revisão.</p>
       ${meus || '<p class="nota">Nas partidas importadas, você seguiu as aulas sempre que elas cobriam a posição.</p>'}</section>
-    <section class="bloco"><h2>Onde os adversários tiram você da teoria</h2>
+    ${temRepertorio ? quadroLacunas(lista, { jogos }) : `<section class="bloco"><h2>Onde os adversários tiram você da teoria</h2>
       <p class="fraco">Lances dos adversários que nem as aulas nem as suas linhas cobrem. Em Preparar uma resposta, ligue a Análise, jogue o seu lance no tabuleiro e salve no repertório: ele entra no treino e sai desta lista.</p>
-      <div class="contra"><p>Treine contra eles: o computador abre com os lances que mais jogaram contra você, na mesma proporção das suas partidas.</p><div class="acoes">${r.brancas.n ? '<button class="bt" data-contra="w">Treinar de Brancas</button>' : ''}${r.negras.n ? '<button class="bt" data-contra="b">Treinar de Negras</button>' : ''}</div></div>
-      ${adv || '<p class="nota">Nenhum adversário saiu das aulas antes de você nessas partidas.</p>'}</section>
+      ${adv || '<p class="nota">Nenhum adversário saiu das aulas antes de você nessas partidas.</p>'}</section>`}
+    <section class="bloco"><h2>Treine contra os seus adversários</h2>
+      <div class="contra"><p>O computador abre com os lances que mais jogaram contra você, na mesma proporção das suas partidas.</p><div class="acoes">${r.brancas.n ? '<button class="bt" data-contra="w">Treinar de Brancas</button>' : ''}${r.negras.n ? '<button class="bt" data-contra="b">Treinar de Negras</button>' : ''}</div></div>
+    </section>
     <section class="bloco"><h2>Suas aberturas</h2>${tabela('Com as Brancas', r.abB)}${tabela('Com as Negras', r.abN)}</section>
     <section class="bloco"><h2>Partidas recentes</h2><ul class="jogos">${lista.slice(0, 20).map(linhaJogo).join('')}</ul></section>`;
 }
