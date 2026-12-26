@@ -49,7 +49,7 @@ function abrir(topo = true) {
   let partes; try { partes = decodeURIComponent(location.hash).split('/'); } catch { partes = []; }
   const [, r = '', ...p] = partes, secao = secaoDe(r, p);
   app.querySelectorAll('[data-r]').forEach(a => { if (a.dataset.r === secao) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current'); });
-  sair = r === 'aula' ? telaAula(main, ...p) : r === 'treino' ? telaTreino(main, ...p) : r === 'explorar' ? telaExplorar(main, p[0])
+  sair = r === 'aula' ? telaAula(main, ...p) : r === 'treino' ? telaTreino(main, ...p) : r === 'explorar' ? telaExplorar(main, p[0], p[1])
     : r === 'partidas' ? listaPartidas(main, p[0]) : r === 'partida' ? telaPartida(main, ...p) : r === 'adivinhe' ? telaAdivinhe(main, p[0], p[1], p[2]) : r === 'meu-jogo' ? telaMeuJogo(main) : r === 'exercicios' ? telaExercicios(main) : r === 'jogar' ? telaJogar(main, p[0], p[1]) : r === 'revisao' ? telaRevisao(main, p[0], p[1], p[2])
       : r === 'repertorio' ? telaRepertorio(main) : r === 'taticas' ? telaTaticas(main, p[0]) : r === 'finais' ? telaFinais(main, p[0]) : catalogo(main);
   conferir(); if (topo) scrollTo(0, 0);

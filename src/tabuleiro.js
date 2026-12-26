@@ -12,6 +12,9 @@ function somDoLance(pecas, fen, de, para) {
   return 'lance';
 }
 const COL = 'abcdefgh';
+const FINA = [.1, .16, .28];
+// Tamanho das setas: [grossura, meia largura da ponta, comprimento da ponta]. As do motor são finas e iguais: o que muda entre elas é a intensidade (no estilo.css).
+const SETA = { '': [.2, .25, .36], motor1: FINA, motor2: FINA, motor3: FINA };
 const NOMES = { p: 'peão', n: 'cavalo', b: 'bispo', r: 'torre', q: 'dama', k: 'rei' };
 export function miniatura(fen, orient = 'w') {
   let h = ''; fen.split(' ')[0].split('/').forEach((f, y) => { let x = 0; for (const c of f) { if (+c) x += +c; else { const cor = c < 'a' ? 'w' : 'b', [X, Y] = orient === 'w' ? [x, y] : [7 - x, 7 - y]; h += `<i class="p-${cor}${c.toUpperCase()}" style="left:${X * 12.5}%;top:${Y * 12.5}%"></i>`; x++; } } });
@@ -66,8 +69,8 @@ export class Tabuleiro {
     this.mk.innerHTML = h;
     const circulo = (c, k) => { const [x, y] = this.xy(c).map(v => v + .5); return `<circle class="${k}" cx="${x}" cy="${y}" r=".45"/>`; };
     this.sv.innerHTML = (this.destaque || []).map(c => circulo(c, '')).join('')
-      + [...(this.setas || []), ...this.meus].map(s => { const [a, b, k = ''] = s; if (a === b) return circulo(a, k); const [x1, y1] = this.xy(a).map(v => v + .5), [x2, y2] = this.xy(b).map(v => v + .5), d = Math.hypot(x2 - x1, y2 - y1), ux = (x2 - x1) / d, uy = (y2 - y1) / d, fx = x2 - ux * .36, fy = y2 - uy * .36;
-        return `<g class="${k}"><line x1="${x1 + ux * .3}" y1="${y1 + uy * .3}" x2="${fx}" y2="${fy}"/><polygon points="${x2 - ux * .04},${y2 - uy * .04} ${fx - uy * .25},${fy + ux * .25} ${fx + uy * .25},${fy - ux * .25}"/></g>`; }).join('');
+      + [...(this.setas || []), ...this.meus].map(s => { const [a, b, k = ''] = s; if (a === b) return circulo(a, k); const [x1, y1] = this.xy(a).map(v => v + .5), [x2, y2] = this.xy(b).map(v => v + .5), d = Math.hypot(x2 - x1, y2 - y1), ux = (x2 - x1) / d, uy = (y2 - y1) / d, [g, w, p] = SETA[k] || SETA[''], fx = x2 - ux * p, fy = y2 - uy * p;
+        return `<g class="${k}"><line x1="${x1 + ux * .3}" y1="${y1 + uy * .3}" x2="${fx}" y2="${fy}" style="stroke-width:${g}"/><polygon points="${x2 - ux * .04},${y2 - uy * .04} ${fx - uy * w},${fy + ux * w} ${fx + uy * w},${fy - ux * w}"/></g>`; }).join('');
   }
   apontar(setas) { this.setas = setas; this.marcar(); }
   // Marca casas (e setas) por um instante, sem mexer na posição: usado quando o texto cita uma casa.

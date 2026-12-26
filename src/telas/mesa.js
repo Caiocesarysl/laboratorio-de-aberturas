@@ -16,6 +16,20 @@ const NAV = `<div class="nav">
   <button data-nav="ini" aria-label="Início" title="Início (Home)">${ic('ini')}</button><button data-nav="ant" aria-label="Lance anterior" title="Lance anterior (←)">${ic('ant')}</button>
   <button data-nav="prox" aria-label="Próximo lance" title="Próximo lance (→)">${ic('prox')}</button><button data-nav="fim" aria-label="Fim da linha" title="Fim (End)">${ic('fim')}</button></div>`;
 
+// As setas dos três melhores lances. O motor muda de ideia enquanto calcula, e redesenhar a cada passo faz as setas pularem:
+// por isso uma ordem só aparece depois de se repetir em profundidades seguidas (duas para a primeira, três para trocar) ou no fim do cálculo.
+const PROF_SETAS = 10;
+function firmar(e, r) {
+  const prof = r.linhas[0].prof, lances = r.linhas.map(l => l.pv[0]), ordem = lances.join(' ');
+  if (!r.final) {
+    if (prof < PROF_SETAS || prof === e.prof || r.linhas.some(l => l.prof !== prof)) return false;
+    e.prof = prof; e.vezes = ordem === e.ultima ? e.vezes + 1 : 1; e.ultima = ordem;
+    if (e.vezes < (e.ordem ? 3 : 2)) return false;
+  }
+  if (ordem === e.ordem) return false;
+  e.ordem = ordem; e.setas = lances.map((u, i) => [u.slice(0, 2), u.slice(2, 4), `motor${i + 1}`]).reverse(); return true; // a do melhor lance por último, para ficar por cima
+}
+
 export class Mesa {
   // assistir: mostra o botão que passa os lances sozinho. tabuleiroPrimeiro: no celular, o tabuleiro vem antes do roteiro.
   constructor(el, { orient, aoJogar, navegar, motor = true, assistir = false, tabuleiroPrimeiro = false }) {
@@ -88,7 +102,7 @@ export class Mesa {
     if (this.usaMotor && prefs.motor) this.avaliar();
   }
   avaliar() {
-    const fen = this.base = this.tab.fen; this.pendente = null;
+    const fen = this.base = this.tab.fen, firme = { setas: [] }; this.pendente = null;
     if (!this.analise.children.length) this.analise.innerHTML = '<p class="fraco">Calculando…</p>';
     analisar(fen, r => {
       if (this.fechada || !prefs.motor) return;
@@ -96,10 +110,10 @@ export class Mesa {
       if (r.fen !== this.base) return;
       if (r.fim) { this.analise.innerHTML = '<p class="fraco">Partida encerrada nesta posição.</p>'; return; }
       this.melhor = r.linhas[0]; this.pintarBarra();
-      const u = r.linhas[0].pv[0], seta = [u.slice(0, 2), u.slice(2, 4), 'motor'];
-      if (this.vendo) { this.pendente = r; this.guardado.setas = [...this.setasBase, seta]; return; }
+      const mudou = firmar(firme, r), setas = [...this.setasBase, ...firme.setas];
+      if (this.vendo) { this.pendente = r; this.guardado.setas = setas; return; }
       this.desenharLinhas(r);
-      this.tab.apontar([...this.setasBase, seta]);
+      if (mudou) this.tab.apontar(setas);
     });
   }
   // Resumo: o melhor lance, a continuação em uma linha e as outras opções. "Mais" abre as três completas.
@@ -125,7 +139,7 @@ export class Mesa {
         + `<span class="pv-diz">${veredito(l)}</span>${i ? '' : troca}</div>`
         + (cont ? `<div class="pv-cont">${cont}</span></div>` : '') + '</div>';
     }).join('')
-      + (tudo ? `<p class="fraco pv-nota">Vantagem em peões: + para as Brancas, − para as Negras. Toque num lance para ver a posição. Profundidade ${r.linhas[0].prof}.</p>`
+      + (tudo ? `<p class="fraco pv-nota">Vantagem em peões: + para as Brancas, − para as Negras. A seta mais forte é o melhor lance; as mais claras, a 2ª e a 3ª opções. Toque num lance para ver a posição. Profundidade ${r.linhas[0].prof}.</p>`
         : outras.length ? `<p class="pv-outras"><span>Outras</span>${outras.map(({ l, sans }, i) => `<button data-uci="${l.pv[0]}" data-k="0" data-id="${i + 1}:0">${lance(sans[0])} <em>${rotulo(l)}</em></button>`).join('')}</p>` : '');
     this.analise.classList.toggle('resumida', !tudo);
   }

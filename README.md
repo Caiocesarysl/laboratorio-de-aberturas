@@ -7,6 +7,7 @@ Use online em https://caiocesarysl.github.io/laboratorio-de-aberturas/ (no celul
 - **Aulas**: 40 aberturas e gambitos, 149 linhas, com plano dos dois lados e explicação lance a lance.
 - **Treino**: você joga um lado de memória e o app responde. Linhas sem erro voltam em 1, 3, 7, 16 e 35 dias; repetir antes do dia marcado não adianta a revisão. A ajuda vem em dois passos (primeiro a peça, depois o lance), e no fim aparecem os lances que pediram ajuda. Dá para avançar sozinho depois do lance certo.
 - **Meu repertório**: você escolhe as linhas que joga de Brancas e de Negras (ou começa por um conjunto pronto), e as revisões do dia mostram só elas. A tela avisa contra quais primeiros lances ainda falta uma resposta, e o treino segue de uma linha para a outra.
+- **Suas próprias linhas**: monte uma linha no laboratório e salve no repertório, ou importe um PGN com variantes (repertório, estudo do Lichess exportado, várias partidas): cada variante vira uma linha e os comentários viram anotações. Elas entram no treino, nas revisões, no Meu Jogo e no código de progresso. No mesmo dia, o começo que você já jogou em outra linha não se repete.
 - **Anotações**: um texto seu em qualquer posição das aulas, das partidas ou do laboratório. A anotação aparece também no treino, e o laboratório lista todas.
 - **Táticas das aberturas**: golpes curtos de partidas reais, separados pela abertura de onde nasceram, com o nome e a ideia de cada golpe. Voltam para revisão no mesmo ritmo do treino.
 - **Finais básicos**: 16 posições (mates, rei e peão, torres e damas, defesas que empatam) jogadas contra o Stockfish. O app desfaz o lance que muda o resultado e explica por quê. Rei e peão contra rei usa uma tabela exata, montada no próprio app; os outros são julgados pelo Stockfish em profundidade 14.
@@ -20,7 +21,7 @@ Use online em https://caiocesarysl.github.io/laboratorio-de-aberturas/ (no celul
 - **Momentos críticos**: todas as partidas do Estudo de Partidas foram analisadas pelo Stockfish (profundidade 14, dois melhores lances por posição; numa amostra de 79 momentos conferida em profundidade 18, 78 se confirmaram; recapturas e fugas óbvias de peças atacadas não contam como decisivas). No lance a lance, a planilha marca com "!" os lances decisivos (o melhor valia 12+ pontos de chance de vitória a mais que o segundo, ou 6+ logo depois de um erro do adversário, e quem joga ainda tinha 30%+ de chance) e com "?" ou "??" os erros (queda de 15 ou 30+ pontos), cada um com a explicação do motor. No Adivinhe, dá para jogar só os momentos críticos de um lado.
 - **Assistir aos lances**: aulas, partidas, laboratório e revisão passam os lances sozinhos, no tempo de ler cada explicação.
 - **Ajustes**: cores do tabuleiro (verde, madeira, azul e grafite), notação, som e o código para levar o progresso, o repertório e as anotações a outro aparelho, que soma os dois lados sem apagar nada.
-- **Atalhos**: setas passam os lances, espaço assiste, F vira o tabuleiro, T abre a tela cheia (Esc sai), A liga a análise, / vai para a busca e o botão direito marca casas e desenha setas.
+- **Atalhos**: setas passam os lances, espaço assiste, F vira o tabuleiro, T abre a tela cheia (Esc sai), A liga a análise (três setas: a mais forte é o melhor lance, a média o segundo e a mais clara o terceiro), / vai para a busca e o botão direito marca casas e desenha setas.
 - **Tela cheia**: o botão no topo da tela, ao lado do som (ou a tecla T), deixa só o tabuleiro e o painel de explicação. Continua ligada ao passar de uma linha para outra, e funciona também no iPhone, onde o tabuleiro ocupa toda a página. No app Android, as barras do sistema somem: deslize da borda para vê-las, e o botão voltar sai da tela cheia.
 - **Busca**: em Aulas, Laboratório, Partidas, Táticas e Repertório, sem depender de acento nem da ordem das palavras, com o trecho encontrado em destaque.
 - **Som das jogadas**: gravações reais de peças de madeira, com pequenas variações para nenhum lance soar igual ao outro, dois toques no roque e notas de marimba no xeque, na promoção, na linha concluída e no fim da partida. O volume fica em Ajustes, e o botão do topo liga e desliga.
@@ -44,6 +45,7 @@ Os lances são escritos em inglês (N, B, R, Q, K); o app converte para portugu�
 
     npm install
     npm test         # confere os lances das aulas, partidas, táticas e finais e as regras de progresso
+                     # a parte lenta pode ser dividida: node scripts/testar-variantes.mjs 1/3, 2/3 e 3/3 ao mesmo tempo
     npm run build    # gera laboratorio.html de novo
 
 `node scripts/conferir-com-stockfish.mjs motor/stockfish-19-lite-single.js` aponta lances ruins sem marcação (leva uns 10 minutos).

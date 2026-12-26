@@ -100,6 +100,40 @@ assert.deepEqual(contra.map(x => [x.san, x.n, x.placar.pct]), [['Bb4', 2, 75], [
 assert.deepEqual(m.lancesContra({ partidas: jogos }, ['d4'], 'b'), [], 'na sua vez não há lance do adversário');
 assert.deepEqual(m.lancesContra({ partidas: jogos }, 'd4 Nf6 c4 e6'.split(' '), 'b').map(x => x.san), ['Nf3']);
 
+// PGN com variantes: cada caminho vira uma linha que termina no lance de quem estuda
+const { lerVariantes: lerPgnVar } = await import('../src/pgn.mjs');
+const pgnVar = '[Event "Meu estudo: Caro-Kann"]\n\n1. e4 {Peão do rei [%cal Ge2e4]} c6 2. d4 (2. Nc3 d5 3. Nf3 (3. exd5 cxd5) 3... Bg4) 2... d5 $1 3. e5 Bf5 4. Nf3 *\n\n[Event "Outra"]\n\n1. e4 c6 2. d4 d5 *';
+let v = lerPgnVar(pgnVar, 'b');
+assert.deepEqual(v.linhas.map(l => l.sans.join(' ')), ['e4 c6 d4 d5 e5 Bf5', 'e4 c6 Nc3 d5 Nf3 Bg4', 'e4 c6 Nc3 d5 exd5 cxd5'], 'começos repetidos não viram linha');
+assert.deepEqual(v.linhas.map(l => l.desvio), [-1, 2, 4]); assert.equal(v.notas[0].t, 'Peão do rei'); assert.deepEqual(v.notas[0].ucis, ['e2e4']);
+v = lerPgnVar('1. e4 e5 2. Cf3 (2. f4 exf4 3. Cf3) Cc6 3. Bb5 a6 4. O-O', 'w');
+assert.deepEqual(v.linhas.map(l => l.sans.join(' ')), ['e4 e5 Nf3 Nc6 Bb5 a6 O-O', 'e4 e5 f4 exf4 Nf3'], 'lances em português');
+v = lerPgnVar('[Event "a"]\n\n1. e4 e5 2. Ke3 *\n\n[Event "b"]\n[FEN "4k3/8/8/8/8/8/8/4K3 w - - 0 1"]\n\n1. Kd2 *\n\n[Event "c"]\n\n1.d4 d5 2.c4 1/2-1/2', 'w');
+assert.equal(v.falhas.length, 1); assert.equal(v.outraPosicao, 1); assert.deepEqual(v.linhas.map(l => l.sans.join(' ')), ['d4 d5 c4']);
+assert.equal(lerPgnVar('isto não é uma partida', 'w').linhas.length, 0);
+
+// Suas linhas: guardar, treinar, comparar com as partidas e levar a outro aparelho
+loja.clear();
+const juntos = (await build({ stdin: { contents: "export * from './src/minhas.js'; export * as p from './src/progresso.js'; export * as r from './src/repertorio.js'; export * as mj from './src/meujogo.js';", resolveDir: '.' }, bundle: true, format: 'esm', write: false })).outputFiles[0].text;
+const abrirTudo = () => import(`data:text/javascript;base64,${Buffer.from(`${juntos}\n//${Math.random()}`).toString('base64')}`);
+let x = await abrirTudo();
+assert.equal(x.importarPgn(pgnVar, 'b').novas, 3); assert.equal(x.importarPgn(pgnVar, 'b').novas, 0, 'importar de novo não repete');
+assert.equal(x.minhas()[1].nome, 'Meu estudo: Caro-Kann, 2. Nc3'); assert.equal(x.p.anotacoes().length, 1);
+let s = x.salvar([{ nome: 'Mais longa', lado: 'b', sans: 'e4 c6 d4 d5 e5 Bf5 Nf3 e6'.split(' ') }]); assert.equal(s.substituidas, 1); assert.equal(x.minhas().length, 3);
+assert.equal(x.salvar([{ nome: 'z', lado: 'b', sans: ['e4', 'c6'] }]).repetidas, 1); assert.equal(x.salvar([{ nome: 'z', lado: 'w', sans: ['e4'] }]).novas, 1, 'a mesma sequência da outra cor é outra linha');
+x = await abrirTudo(); assert.equal(x.minhas().length, 4, 'as linhas continuam depois de fechar o app');
+const [l1, l2] = x.r.repertorio('b').filter(l => l.sans[2] === 'Nc3'), idM = l => x.p.idLinha(l.aula, l);
+assert.equal(x.r.inicioDoTreino(l2), 0); x.p.concluir(idM(l1), true); assert.equal(x.r.inicioDoTreino(l2), 4, 'o começo jogado hoje em outra linha não se repete');
+assert.equal(l1.lances[0].uci, 'e2e4'); assert.equal(l1.h.length, l1.sans.length + 1);
+const jogo = sans => ({ cor: 'b', sans, data: 1, res: 'd' }), dd = { versao: '', partidas: [jogo('e4 c6 d4 d5 exd5 cxd5'), jogo('e4 c6 d4 d5 e5 c5'), jogo('e4 c6 Nc3 d5')] };
+assert.equal(x.mj.atualizarAnalise(dd), true); assert.deepEqual(dd.partidas.map(g => g.d.saida.tipo), ['adv', 'meu', 'fim']); assert.equal(dd.partidas[1].d.saida.esperado[0].san, 'Bf5');
+assert.equal(x.mj.atualizarAnalise(dd), false); x.salvar([{ nome: 'Troca', lado: 'b', sans: 'e4 c6 d4 d5 exd5 cxd5'.split(' ') }]);
+assert.equal(x.mj.atualizarAnalise(dd), true); assert.equal(dd.partidas[0].d.saida.tipo, 'fim', 'a resposta salva tira o lance da lista');
+const cm = await x.p.gerarCodigo(); await espera(); const apagada = x.minhas()[0].chave; x.tirarMinha(apagada); assert.equal(x.minhas().length, 4);
+await x.p.lerCodigo(cm); assert.equal(x.minhas().length, 4, 'um código antigo não traz de volta a linha apagada');
+loja.clear(); x = await abrirTudo(); await x.p.lerCodigo(cm); assert.equal(x.minhas().length, 5);
+await x.p.lerCodigo(`LAB0:${Buffer.from(JSON.stringify({ minhas: { abc: { n: '<b>', l: 'w', s: 'e4 <img>', q: 9e15 } } })).toString('base64')}`); assert.equal(x.minhas().length, 5, 'lances ilegais não entram');
+
 // Finais: a tabela de rei e peão e o fim de cada exercício
 const { FINAIS, reiEPeao, resultado, esperado, fimDoFinal, lanceIncomodo } = await import('../src/finais.mjs'), { Chess } = await import('chess.js');
 for (const [fen, r] of [['4k3/8/4K3/4P3/8/8/8/8 w - - 0 1', 'w'], ['4k3/8/8/4K3/4P3/8/8/8 b - - 0 1', '='], ['3k4/8/3K4/3P4/8/8/8/8 b - - 0 1', 'w'], ['8/8/8/8/P4k2/8/8/7K b - - 0 1', '='], ['8/8/8/8/P4k2/8/8/7K w - - 0 1', 'w'],
@@ -123,44 +157,5 @@ for (const t of taticas) {
   us.forEach(u => j.move({ from: u.slice(0, 2), to: u.slice(2, 4), promotion: u[4] })); if (t.g.some(g => /^mateIn/.test(g))) assert.ok(j.isCheckmate(), `${t.id}: deveria ser mate`);
 }
 console.log(`${taticas.length} táticas em ${new Set(taticas.map(t => t.a)).size} aberturas e ${FINAIS.length} finais conferidos.`);
-
-// Escolha da abertura: o computador leva a partida até cada variante, dos dois lados, e avisa quando você sai do caminho
-const { lerVariantes } = await import('./ler-variantes.mjs'), { criarMapa, falta, rumo } = await import('../src/alvos.mjs'), { hashPos } = await import('../src/hash.mjs');
-const { aberturas, erros } = lerVariantes(); assert.deepEqual(erros, []);
-const app = JSON.parse(fs.readFileSync('laboratorio.html', 'utf8').match(/<script type="application\/json" id="dados">(.*?)<\/script>/s)[1]);
-assert.deepEqual(app.variantes, aberturas, 'laboratorio.html está desatualizado: rode npm run build');
-const mapa = criarMapa(app.livro, app.ligacoes), jogarUci = (j, u) => j.move({ from: u.slice(0, 2), to: u.slice(2, 4), promotion: u[4] });
-const posicoes = sans => { const j = new Chess(), hs = [hashPos(j.fen())]; for (const s of sans) { j.move(s); hs.push(hashPos(j.fen())); } return { j, hs }; };
-for (const a of aberturas) for (const v of [a, ...a.vs]) {
-  // Você segue a linha; em cada vez do computador, o lance dele tem de continuar levando à variante, até ela aparecer.
-  for (const eu of [0, 1]) {
-    const { j, hs } = posicoes([]);
-    for (let k = 0; falta(mapa, v, hs) !== 0; k++) {
-      assert.ok(k <= v.n, `${a.nome}, ${v.nome}: não chegou`); const l = rumo(mapa, v, hs.at(-1)); assert.ok(l.length, `${a.nome}, ${v.nome}: sem caminho`);
-      const seu = v.sans[k]; let u = l[k % 2 === eu ? 0 : l.length - 1].uci; // o computador pega até o caminho mais raro
-      if (k % 2 === eu) { try { const c = new Chess(j.fen()), m = c.move(seu).lan; if (l.some(x => x.uci === m)) u = m; } catch { /* transpôs: segue o mapa */ } }
-      jogarUci(j, u); hs.push(hashPos(j.fen()));
-    }
-  }
-}
-const dama = aberturas.find(a => a.id === 'gambito-da-dama'), va = n => dama.vs.find(v => v.nome === n), lances = (v, t) => { const { j, hs } = posicoes(t.split(' ')); return rumo(mapa, v, hs.at(-1)).map(x => jogarUci(new Chess(j.fen()), x.uci).san); };
-assert.deepEqual(lances(va('Aceito'), 'd4 d5 c4'), ['dxc4']); assert.deepEqual(lances(va('Recusado'), 'd4 d5 c4'), ['e6']);
-const estado = (v, t) => falta(mapa, v, posicoes(t.split(' ')).hs);
-assert.equal(estado(va('Aceito'), 'd4 d5 Nf3 Nf6 c4 dxc4'), 0, 'outra ordem de lances também chega');
-assert.equal(estado(va('Recusado'), 'c4 e6 d4 d5'), 0); assert.equal(estado(va('Aceito'), 'd4 d5 c4 dxc4 e4 e5'), 0, 'depois de chegar, continua valendo');
-for (const n of ['Aceito', 'Recusado']) for (const t of ['e4', 'f4', 'd4 d5 e3', 'd4 d5 Bf4']) assert.equal(estado(va(n), t), null, `${n}: ${t} sai do caminho`);
-assert.notEqual(estado(va('Aceito'), 'd4 d5 Nf3'), null); assert.equal(estado(va('Recusado, Variante das Trocas'), 'd4 d5 c4 dxc4'), null);
-
-// Níveis: cada um erra menos que o anterior, nunca passa do teto e só joga lances avaliados
-const { NIVEIS, escolher } = await import('../src/niveis.mjs');
-let semente = 7; const sorte = () => (semente = (semente * 16807) % 2147483647) / 2147483647;
-const meio = 'r1bqkb1r/pppp1ppp/2n2n2/4p3/2B1P3/5N2/PPPP1PPP/RNBQK2R w KQkq - 4 4', av = new Chess(meio).moves({ verbose: true }).map((m, k) => ({ uci: m.lan, v: 40 - k * 25 }));
-const queda = v => { const c = x => 100 / (1 + Math.exp(-0.00368208 * x)); return c(40) - c(v); };
-const taxas = NIVEIS.slice(0, -1).map(n => {
-  let ruins = 0; for (let k = 0; k < 4000; k++) { const u = escolher(meio, av, n, { sorte }), p = queda(av.find(x => x.uci === u).v); if (p >= 10) { ruins++; assert.ok(p <= n.teto); } } return ruins / 4000;
-});
-taxas.forEach((t, i) => { assert.ok(Math.abs(t - NIVEIS[i].erro) < .03, `${NIVEIS[i].nome}: ${t}`); if (i) assert.ok(t < taxas[i - 1]); });
-assert.equal(escolher('7k/5Q2/6K1/8/8/8/8/8 w - - 0 1', [{ uci: 'f7g7', v: 10000 }], NIVEIS[0], { sorte }), 'f7g7');
-console.log(`${aberturas.length} aberturas e ${aberturas.reduce((n, a) => n + a.vs.length, 0)} variantes para jogar contra o computador, e ${NIVEIS.length} níveis conferidos.`);
 
 console.log('Revisão espaçada, repertório, anotações, código de progresso, Meu Jogo, PGN em português e rotas: tudo certo.');

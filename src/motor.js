@@ -19,7 +19,7 @@ function ligar() {
 }
 function ler(s) {
   if (s === 'readyok') { pronto = true; rodar(); return; }
-  if (s.startsWith('bestmove')) { ocupado = false; rodar(); return; }
+  if (s.startsWith('bestmove')) { ocupado = false; if (!fila && atual && linhas[0]) aviso({ fen: atual, linhas: linhas.filter(Boolean), final: true }); rodar(); return; }
   const m = s.match(/depth (\d+) .*?multipv (\d+) score (cp|mate) (-?\d+).* pv (.+)/);
   if (!m || fila || !atual || /bound/.test(s)) return;
   const vira = atual.split(' ')[1] === 'b' ? -1 : 1;

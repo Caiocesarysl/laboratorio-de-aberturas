@@ -125,15 +125,17 @@ h1{font-size:clamp(2rem,4.2vw,3.25rem);max-width:24ch;letter-spacing:-.01em}
 .coord b{position:absolute;font:700 clamp(.72rem,1.6vmin,1.05rem)/1.1 var(--ui)}
 .coord .c{color:var(--escura)}
 .coord .e{color:var(--clara)}
-.setas{width:100%;height:100%;opacity:.85}
+.setas{width:100%;height:100%;opacity:.95}
 .setas line{stroke:#f0a020;stroke-width:.2}
 .setas polygon{fill:#f0a020}
 .setas circle{fill:none;stroke:#f0a020;stroke-width:.07}
 .setas .meu line{stroke:#d2503c}
 .setas .meu polygon{fill:#d2503c}
 .setas circle.meu{stroke:#d2503c}
-.setas .motor line{stroke:#2f7fb8}
-.setas .motor polygon{fill:#2f7fb8}
+.setas [class^=motor] line{stroke:#1a659c;stroke-linecap:round}
+.setas [class^=motor] polygon{fill:#1a659c;stroke:#1a659c;stroke-width:.04;stroke-linejoin:round}
+.setas .motor2{opacity:.6}
+.setas .motor3{opacity:.32}
 .promo{position:absolute;left:25%;top:43.75%;width:50%;height:12.5%;z-index:5;display:flex;background:#f7f7ee;box-shadow:0 4px 18px rgba(0,0,0,.5)}
 .promo button{flex:1}
 .promo button:hover{background-color:var(--lance)}
@@ -592,3 +594,15 @@ button:disabled{opacity:.45;cursor:default}
   .roteiro h2+p{margin-top:.4rem}
   .treinos a{padding:.55rem .85rem}
 }
+
+/* Suas linhas: importar e salvar */
+.importar-pgn{display:grid;gap:.8rem;max-width:44rem;justify-items:start}
+.importar-pgn textarea{width:100%;resize:vertical}
+.arquivo-pgn{display:grid;gap:.3rem;width:100%;min-width:0}
+.arquivo-pgn input{width:100%;min-width:0}
+.suas-linhas .acoes{margin-bottom:1rem}
+.lado-rep h3 small{font:500 var(--t2) var(--ui);margin-left:.3rem}
+.lado-rep details summary{margin:.6rem 0 0}
+.salvar-linha .lances-salvar{font:400 1.125rem/1.45 var(--texto);max-height:8rem;overflow:auto}
+.salvar-linha .nome-linha{display:grid;gap:.3rem}
+.salvar-linha .nome-linha input{width:100%}

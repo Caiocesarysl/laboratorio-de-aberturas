@@ -9,6 +9,8 @@ import { repertorio } from '../repertorio.js';
 import { tocar } from '../som.js';
 import { caixa, termos, combina } from '../busca.js';
 
+// As táticas são separadas por aula, então só contam as linhas do repertório que vêm de uma.
+const doRepertorio = () => repertorio().filter(l => !l.chave);
 const POR_SESSAO = 10;
 // Cada golpe em uma frase. Os nomes são os da base do Lichess.
 const GOLPES = {
@@ -46,14 +48,14 @@ const plural = (n, um, varios) => `${n} ${n === 1 ? um : varios}`;
 
 export function telaTaticas(el, qual) {
   if (!qual) return lista(el);
-  const a = aulas.find(x => x.id === qual), minhas = new Set(repertorio().map(l => l.aula.id));
+  const a = aulas.find(x => x.id === qual), minhas = new Set(doRepertorio().map(l => l.aula.id));
   const grupo = a ? de(a) : qual === 'repertorio' ? taticas.filter(t => minhas.has(t.a)) : qual === 'hoje' || qual === 'todas' ? taticas : null;
   if (!grupo) { location.hash = '#/taticas'; return; }
   return sessao(el, qual, a, grupo);
 }
 
 function lista(el) {
-  const hoje = paraHoje(taticas).length, feitas = taticas.length - novas(taticas).length, rep = repertorio().length;
+  const hoje = paraHoje(taticas).length, feitas = taticas.length - novas(taticas).length, rep = doRepertorio().length;
   el.innerHTML = `<div class="catalogo"><header class="abre"><div><h1>Táticas das aberturas</h1>
       <p>${taticas.length} golpes curtos de partidas reais, separados pela abertura de onde nasceram. ${feitas ? `Você já fez ${feitas}.` : 'Escolha a abertura que você joga e aprenda a reconhecê-los.'}</p></div>
       <div class="retomar">${hoje ? `<a class="bt forte" href="#/taticas/hoje">Revisar ${hoje} de hoje</a>` : ''}${rep ? `<a class="bt ${hoje ? '' : 'forte'}" href="#/taticas/repertorio">Do meu repertório</a>` : ''}<a class="bt ${hoje || rep ? '' : 'forte'}" href="#/taticas/todas">Misturar todas</a></div></header>

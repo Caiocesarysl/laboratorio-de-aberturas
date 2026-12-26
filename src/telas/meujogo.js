@@ -3,6 +3,7 @@ import { aulas } from '../livro.js';
 import { miniatura } from '../tabuleiro.js';
 import { lance, numero, esc } from '../notacao.js';
 import { carregar, guardar, guardarCabendo, juntar, placar, apagar, importar, atualizarAnalise, resumo, ucisCompletos, procurarErros, exercicios, fase, ANALISE, idRota, REVISAO } from '../meujogo.js';
+import { minhaAula, minhaLinha } from '../minhas.js';
 import { Analista } from '../analista.js';
 import { registro, vencida, dominada, salvarPref } from '../progresso.js';
 
@@ -14,8 +15,9 @@ const lote = { rodando: false, parar: false, texto: '' };
 const pct = p => `${p.pct}%`;
 const vED = p => `${p.v}V ${p.e}E ${p.d}D`;
 const sequencia = (sans, k) => sans.slice(0, k).map((s, i) => `${i % 2 ? '' : `${numero(i)} `}${lance(s)}`).join(' ');
-const linkAula = r => r ? `#/aula/${r.a}/${r.l}/${r.i}` : '';
-const nomeAula = r => { const a = r && aulas.find(x => x.id === r.a); return a ? `${a.nome}: ${a.linhas[r.l]?.nome || ''}` : ''; };
+const sua = r => r?.a === minhaAula.id;
+const linkAula = r => !r ? '' : sua(r) ? `#/explorar/minha:${r.l}/${r.i}` : `#/aula/${r.a}/${r.l}/${r.i}`;
+const nomeAula = r => { if (sua(r)) return minhaLinha(r.l)?.nome || 'Minha linha'; const a = r && aulas.find(x => x.id === r.a); return a ? `${a.nome}: ${a.linhas[r.l]?.nome || ''}` : ''; };
 
 export function telaMeuJogo(el) {
   let dados = carregar();
@@ -179,23 +181,23 @@ function conteudo(lista, r) {
   const meus = r.meus.slice(0, 8).map(x => {
     const s = sans(x.jogos[0]), um = x.esperado.length === 1, ref = x.esperado[0].ref;
     const ensina = um
-      ? `A aula ensina <b>${lance(x.esperado[0].san)}</b> (${esc(nomeAula(ref))}).`
-      : `As aulas cobrem ${ou(x.esperado.map(e => `<a href="${linkAula(e.ref)}"><b>${lance(e.san)}</b></a>`))} nesta posição; o seu lance não tem aula.`;
+      ? `${sua(ref) ? 'No seu repertório o lance é' : 'A aula ensina'} <b>${lance(x.esperado[0].san)}</b> (${esc(nomeAula(ref))}).`
+      : `${sua(ref) ? 'Seu repertório tem' : 'As aulas cobrem'} ${ou(x.esperado.map(e => `<a href="${linkAula(e.ref)}"><b>${lance(e.san)}</b></a>`))} nesta posição; o lance que você jogou ficou de fora.`;
     return `<article class="desvio">${miniatura(x.fen, x.cor)}<div>
       <h3>${numero(x.k)} ${lance(x.san)} <small>em ${x.jogos.length} ${x.jogos.length === 1 ? 'partida' : 'partidas'}</small>${selo(x.placar)}</h3>
       <p>${x.k ? `Depois de <b>${sequencia(s, x.k)}</b>` : 'Na posição inicial'}, você jogou <b>${lance(x.san)}</b>. ${ensina}</p>
       <p class="fraco">Seu resultado nessas partidas: ${pct(x.placar)} dos pontos (${vED(x.placar)}).</p>
-      <div class="acoes">${um ? `<a class="bt" href="${linkAula(ref)}">Ver na aula</a><a class="bt" href="#/treino/${ref.a}/${ref.l}">Treinar a linha</a>` : ''}
-        <a class="bt" href="#/explorar/${x.jogos[0].d.u.split(' ').slice(0, x.k + 1).join('-')}">Analisar seu lance no laboratório</a></div>${jogos(x.jogos)}</div></article>`;
+      <div class="acoes">${um ? `<a class="bt" href="${linkAula(ref)}">${sua(ref) ? 'Ver a linha' : 'Ver na aula'}</a><a class="bt" href="#/treino/${ref.a}/${ref.l}">Treinar a linha</a>` : ''}
+        <a class="bt" href="#/explorar/${x.jogos[0].d.u.split(' ').slice(0, x.k + 1).join('-')}/${x.cor}">Analisar seu lance no laboratório</a></div>${jogos(x.jogos)}</div></article>`;
   }).join('');
 
   const adv = r.adv.slice(0, 6).map(x => {
     const s = sans(x.jogos[0]);
     return `<article class="desvio">${miniatura(x.fen, x.cor)}<div>
       <h3>${numero(x.k)} ${lance(x.san)} <small>em ${x.jogos.length} ${x.jogos.length === 1 ? 'partida' : 'partidas'}</small>${selo(x.placar)}</h3>
-      <p>${x.k ? `Depois de <b>${sequencia(s, x.k)}</b>` : 'Na posição inicial'}, o adversário jogou <b>${lance(x.san)}</b>, um lance que as aulas não cobrem.</p>
+      <p>${x.k ? `Depois de <b>${sequencia(s, x.k)}</b>` : 'Na posição inicial'}, o adversário jogou <b>${lance(x.san)}</b>, um lance que nem as aulas nem as suas linhas cobrem.</p>
       <p class="fraco">Seu resultado depois disso: ${pct(x.placar)} dos pontos (${vED(x.placar)}).</p>
-      <div class="acoes"><a class="bt" href="#/explorar/${x.jogos[0].d.u.split(' ').slice(0, x.k + 1).join('-')}">Descobrir a melhor resposta no laboratório</a><a class="bt" href="#/jogar/${x.jogos[0].d.u.split(' ').slice(0, x.k + 1).join('-')}/${x.cor}">Jogar a partir daqui</a></div>${jogos(x.jogos)}</div></article>`;
+      <div class="acoes"><a class="bt" href="#/explorar/${x.jogos[0].d.u.split(' ').slice(0, x.k + 1).join('-')}/${x.cor}">Preparar uma resposta</a><a class="bt" href="#/jogar/${x.jogos[0].d.u.split(' ').slice(0, x.k + 1).join('-')}/${x.cor}">Jogar a partir daqui</a></div>${jogos(x.jogos)}</div></article>`;
   }).join('');
 
   const tabela = (titulo, v) => v.length ? `<section><h3>${titulo}</h3><table class="tabela"><thead><tr><th>Abertura</th><th>Partidas</th><th>Resultado</th><th>Pontos</th><th>Aula</th></tr></thead><tbody>
@@ -206,10 +208,10 @@ function conteudo(lista, r) {
   return `<div class="numeros">${cartaoPlacar('dos pontos no geral', r.geral)}${cartaoPlacar('de Brancas', r.brancas)}${cartaoPlacar('de Negras', r.negras)}
       <div class="numero"><b>${(r.teoriaMedia / 2).toFixed(1).replace('.', ',')}</b><span>lances seguindo as aulas, em média</span><small>antes de alguém sair da linha</small></div></div>
     <section class="bloco"><h2>Onde você sai das aulas</h2>
-      <p class="fraco">Posições cobertas pelas aulas em que você jogou um lance diferente do ensinado. Nem todo desvio é erro, mas os que se repetem e dão resultado ruim merecem revisão.</p>
+      <p class="fraco">Posições cobertas pelas aulas ou pelas suas linhas em que você jogou outro lance. Quando as duas cobrem a posição, vale a sua linha. Nem todo desvio é erro, mas os que se repetem e dão resultado ruim merecem revisão.</p>
       ${meus || '<p class="nota">Nas partidas importadas, você seguiu as aulas sempre que elas cobriam a posição.</p>'}</section>
     <section class="bloco"><h2>Onde os adversários tiram você da teoria</h2>
-      <p class="fraco">Lances dos adversários que as aulas não cobrem. Preparar uma resposta para os mais frequentes rende pontos rápido.</p>
+      <p class="fraco">Lances dos adversários que nem as aulas nem as suas linhas cobrem. Em Preparar uma resposta, ligue a Análise, jogue o seu lance no tabuleiro e salve no repertório: ele entra no treino e sai desta lista.</p>
       <div class="contra"><p>Treine contra eles: o computador abre com os lances que mais jogaram contra você, na mesma proporção das suas partidas.</p><div class="acoes">${r.brancas.n ? '<button class="bt" data-contra="w">Treinar de Brancas</button>' : ''}${r.negras.n ? '<button class="bt" data-contra="b">Treinar de Negras</button>' : ''}</div></div>
       ${adv || '<p class="nota">Nenhum adversário saiu das aulas antes de você nessas partidas.</p>'}</section>
     <section class="bloco"><h2>Suas aberturas</h2>${tabela('Com as Brancas', r.abB)}${tabela('Com as Negras', r.abN)}</section>

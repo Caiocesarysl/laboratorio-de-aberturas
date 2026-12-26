@@ -1,6 +1,7 @@
 import { aulas, nomes, totalLinhas, partidas, taticas, idTatica } from '../livro.js';
 import { miniatura, animarMiniatura } from '../tabuleiro.js';
 import { idLinha, vencida, dominada, registro, idPartida, situacao, ultimosDias, sequencia, prefs, noRepertorio } from '../progresso.js';
+import { minhas } from '../minhas.js';
 import { repertorio, focado, paraTreinar } from '../repertorio.js';
 import { FINAIS, idFinal } from '../finais.mjs';
 import { carregar, exercicios } from '../meujogo.js';
@@ -8,7 +9,8 @@ import { esc, texto, limpo } from '../notacao.js';
 import { caixa, termos, combina, realcar } from '../busca.js';
 
 const filtro = { lado: '', nivel: '', progresso: '', busca: '' };
-export const rota = (tela, l) => `#/${tela}/${l.aula.id}/${l.aula.linhas.indexOf(l)}`;
+// Uma linha sua não tem aula: o lugar dela é o laboratório.
+export const rota = (tela, l) => l.chave ? (tela === 'aula' ? `#/explorar/minha:${l.chave}` : `#/${tela}/minhas/${l.chave}`) : `#/${tela}/${l.aula.id}/${l.aula.linhas.indexOf(l)}`;
 const plural = (n, um, varios) => `${n} ${n === 1 ? um : varios}`;
 // O que une as aberturas de cada grupo, em uma linha.
 const GRUPOS = {
@@ -19,12 +21,12 @@ const GRUPOS = {
 // adivinhe, exercícios do Meu Jogo, táticas e finais.
 export function pendencias() {
   const dados = carregar(), foco = focado();
-  return { linhas: aulas.flatMap(a => a.linhas).filter(l => vencida(idLinha(l.aula, l)) && (!foco || noRepertorio(idLinha(l.aula, l)))), taticas: taticas.filter(t => vencida(idTatica(t))), finais: FINAIS.filter(f => vencida(idFinal(f))), partidas: partidas.filter(p => vencida(idPartida(p))), exercicios: dados ? exercicios(dados).filter(x => vencida(x.id)) : [] };
+  return { linhas: [...minhas(), ...aulas.flatMap(a => a.linhas)].filter(l => vencida(idLinha(l.aula, l)) && (!foco || noRepertorio(idLinha(l.aula, l)))), taticas: taticas.filter(t => vencida(idTatica(t))), finais: FINAIS.filter(f => vencida(idFinal(f))), partidas: partidas.filter(p => vencida(idPartida(p))), exercicios: dados ? exercicios(dados).filter(x => vencida(x.id)) : [] };
 }
 
 // O estudo de hoje: o que revisar, ou por onde continuar, e a fileira dos últimos oito dias.
 function quadroHoje(todas) {
-  const p = pendencias(), estudou = todas.some(l => registro(idLinha(l.aula, l)));
+  const p = pendencias(), estudou = [...todas, ...minhas()].some(l => registro(idLinha(l.aula, l)));
   const partes = [
     p.linhas.length && `<a href="${rota('treino', p.linhas[0])}">${plural(p.linhas.length, 'linha', 'linhas')}</a>`,
     p.partidas.length && `<a href="#/adivinhe/${p.partidas[0].id}">${plural(p.partidas.length, 'partida', 'partidas')}</a>`,
@@ -35,7 +37,7 @@ function quadroHoje(todas) {
   let titulo, corpo, link, botao, figura;
   if (partes.length) {
     titulo = 'Para revisar hoje'; corpo = partes.length > 1 ? `${partes.slice(0, -1).join(', ')} e ${partes.at(-1)}` : partes[0]; botao = 'Revisar agora';
-    if (p.linhas.length) { const l = p.linhas[0]; link = rota('treino', l); figura = miniatura(l.aula.linhas[0] === l ? l.aula.fen : l.pos.at(-1).fen, l.lado); corpo += `<br><small>Começa por ${esc(l.aula.nome)}: ${texto(l.nome)}</small>`; }
+    if (p.linhas.length) { const l = p.linhas[0]; link = rota('treino', l); figura = miniatura(!l.chave && l.aula.linhas[0] === l ? l.aula.fen : l.pos.at(-1).fen, l.lado); corpo += `<br><small>Começa por ${esc(l.aula.nome)}: ${texto(l.nome)}</small>`; }
     else if (p.exercicios.length) { const e = p.exercicios[0]; link = '#/exercicios'; figura = miniatura(e.fen, e.g.cor); }
     else if (p.taticas.length) { link = '#/taticas/hoje'; figura = miniatura(p.taticas[0].f, p.taticas[0].f.split(' ')[1] === 'w' ? 'b' : 'w'); }
     else if (p.finais.length) { const f = p.finais[0]; link = `#/finais/${f.id}`; figura = miniatura(f.fen, f.lado); corpo += `<br><small>${f.nome}</small>`; }
@@ -46,7 +48,7 @@ function quadroHoje(todas) {
     const a = aulas.find(x => x.id === prefs.ultimo?.a), falta = (focado() && paraTreinar()[0]) || a?.linhas.find(l => !registro(idLinha(a, l))) || (estudou && todas.find(l => !registro(idLinha(l.aula, l)))) || null;
     if (falta) {
       titulo = estudou ? 'Revisões em dia' : 'Continue de onde parou'; corpo = `Próxima linha: <b>${texto(falta.nome)}</b><br><small>${esc(falta.aula.nome)}</small>`;
-      link = rota('aula', falta); botao = 'Continuar'; figura = miniatura(falta.pos.at(-1).fen, falta.lado);
+      link = rota(falta.chave ? 'treino' : 'aula', falta); botao = 'Continuar'; figura = miniatura(falta.pos.at(-1).fen, falta.lado);
     } else if (estudou) { titulo = 'Revisões em dia'; corpo = 'Você já passou por todas as linhas. Jogue uma partida para pôr em prática.'; link = '#/jogar'; botao = 'Jogar'; figura = miniatura(aulas[0].fen, 'w'); }
     else { titulo = 'Primeira vez aqui?'; corpo = 'A Italiana é o melhor começo: poucos lances, ideias claras.'; link = '#/aula/italiana'; botao = 'Começar pela Italiana'; figura = miniatura(aulas.find(x => x.id === 'italiana').fen, 'w'); }
   }
@@ -61,7 +63,7 @@ function quadroHoje(todas) {
 function outrosTreinos() {
   const rep = repertorio(), feitas = taticas.filter(t => registro(idTatica(t))).length, fin = FINAIS.filter(f => registro(idFinal(f))?.etapa).length;
   const it = [
-    ['#/repertorio', 'Meu repertório', rep.length ? `${plural(rep.length, 'linha', 'linhas')}: ${rep.filter(l => l.lado === 'w').length} de Brancas, ${rep.filter(l => l.lado === 'b').length} de Negras` : 'Escolha as linhas que você joga e treine só elas'],
+    ['#/repertorio', 'Meu repertório', rep.length ? `${plural(rep.length, 'linha', 'linhas')}: ${rep.filter(l => l.lado === 'w').length} de Brancas, ${rep.filter(l => l.lado === 'b').length} de Negras` : 'Escolha, monte ou importe as linhas que você joga e treine só elas'],
     ['#/taticas', 'Táticas das aberturas', feitas ? `${feitas} de ${taticas.length} golpes feitos` : `${taticas.length} golpes que nascem destas aberturas`],
     ['#/finais', 'Finais básicos', fin ? `${fin} de ${FINAIS.length} resolvidos` : `${FINAIS.length} posições para ganhar ou salvar`],
   ];

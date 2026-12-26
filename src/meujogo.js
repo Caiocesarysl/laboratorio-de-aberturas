@@ -5,6 +5,7 @@ import { hashPos } from './hash.mjs';
 import { aulas, nomes, nomeAtual, totalLinhas, consultar } from './livro.js';
 import { cp, chance, Analista } from './analista.js';
 import { classificar } from './revisao.mjs';
+import { minhas } from './minhas.js';
 
 const CHAVE = 'laboratorio-meu-jogo';
 const INICIAL = new Chess().fen();
@@ -17,6 +18,15 @@ for (const a of aulas) for (const l of a.linhas) l.lances.forEach((x, i) => {
   const h = l.h[i]; if (!arvore.has(h)) arvore.set(h, new Map());
   const no = arvore.get(h); if (!no.has(x.san)) no.set(x.san, { l, i });
 });
+// O mesmo, com as linhas que você montou, separadas pela cor em que você as joga. Refeito quando elas mudam.
+let suas = null;
+function arvoreSua(cor) {
+  const ls = minhas(); if (suas?.ls === ls) return suas[cor];
+  suas = { ls, w: new Map(), b: new Map() };
+  for (const l of ls) l.lances.forEach((x, i) => { const a = suas[l.lado], h = l.h[i]; if (!a.has(h)) a.set(h, new Map()); if (!a.get(h).has(x.san)) a.get(h).set(x.san, { l, i }); });
+  return suas[cor];
+}
+const versao = () => `${VERSAO}|${hashPos(minhas().map(l => l.chave).join(','))}`;
 
 // ---------- Guardar ----------
 export function carregar() {
@@ -89,7 +99,7 @@ export async function importar(site, usuario, max, aviso = () => {}) {
   const partidas = await (site === 'lichess' ? lichess : chesscom)(usuario, max, aviso);
   if (!partidas.length) throw new Error('Nenhuma partida de xadrez normal encontrada para esse usuário.');
   partidas.sort((a, b) => b.data - a.data);
-  return { site, usuario, quando: Date.now(), max, versao: VERSAO, partidas: partidas.map(g => ({ ...g, d: analisar(g) })) };
+  return { site, usuario, quando: Date.now(), max, versao: versao(), partidas: partidas.map(g => ({ ...g, d: analisar(g) })) };
 }
 
 // Junta uma importação nova com as partidas que já estavam aqui: as antigas continuam (com os exercícios delas) e a
@@ -109,34 +119,43 @@ export function guardarCabendo(d) {
 
 // Refaz a análise guardada se as aulas mudaram desde a importação.
 export function atualizarAnalise(dados) {
-  if (dados.versao === VERSAO) return false;
-  dados.partidas.forEach(g => { g.d = analisar(g); }); dados.versao = VERSAO; return true;
+  const v = versao(); if (dados.versao === v) return false;
+  // Se só as suas linhas mudaram, o nome da abertura e os lances já guardados continuam valendo: falta rever onde cada partida sai.
+  const so = String(dados.versao).split('|')[0] === VERSAO, visto = new Map();
+  dados.partidas.forEach(g => { g.d = (so && g.d && rever(g, visto)) || analisar(g); }); dados.versao = v; return true;
 }
 
 // ---------- Analisar ----------
 // Para cada partida: abertura jogada, até onde seguiu as aulas e quem saiu primeiro.
+function rever(g, visto) {
+  const { fens, saida, aula, n } = seguir(g, true, visto), d = g.d, fim = saida || { tipo: 'fim', k: n };
+  return fens && fim.k < d.u.split(' ').length ? { ...d, saida: fim, aula } : null;
+}
 function analisar(g) {
-  const j = new Chess(), sans = g.sans.split(' '), fens = [j.fen()], ucis = [];
+  const { fens, ucis, saida, aula } = seguir(g), ab = nomeAtual(fens.slice(0, 25));
+  return { ab: ab ? [ab[0], ab[1]] : null, u: ucis.join(' '), saida: saida || { tipo: 'fim', k: ucis.length }, aula };
+}
+// Joga a abertura até alguém sair das linhas. curto: para nesse ponto. visto: lances já calculados em outras partidas.
+function seguir(g, curto = false, visto = new Map()) {
+  const sans = g.sans.split(' '), fens = [INICIAL], ucis = [];
   const minha = k => (k % 2 === 0) === (g.cor === 'w');
-  let saida = null, aula = null;
+  const mover = (fen, s) => { const c = `${fen}|${s}`; let r = visto.get(c); if (!r) { const j = new Chess(fen), m = j.move(s); visto.set(c, r = { san: m.san, lan: m.lan, fen: j.fen(), h: hashPos(fen) }); } return r; };
+  const ref = x => x && { a: x.l.aula.id, l: x.l.chave || x.l.aula.linhas.indexOf(x.l), i: x.i };
+  let saida = null, aula = null; const sua = arvoreSua(g.cor);
   for (let k = 0; k < Math.min(sans.length, 40); k++) {
-    let m; try { m = j.move(sans[k]); } catch { break; }
+    let m; try { m = mover(fens[k], sans[k]); } catch { break; }
     if (!saida) {
-      const h = hashPos(fens[k]), no = arvore.get(h);
+      const h = m.h, meu = sua.get(h), daAula = arvore.get(h);
+      // Na sua vez, vale primeiro o que você decidiu jogar; os lances do adversário contam se estiverem em qualquer das duas.
+      const no = meu && (minha(k) || !daAula) ? meu : meu ? new Map([...daAula, ...meu]) : daAula;
       if (!no) saida = { tipo: 'fim', k };
-      else if (!no.has(m.san)) saida = { tipo: minha(k) ? 'meu' : 'adv', k, h, fen: fens[k], san: m.san, esperado: [...no.keys()] };
-      else aula = no.get(m.san);
+      else if (!no.has(m.san)) saida = { tipo: minha(k) ? 'meu' : 'adv', k, h, fen: fens[k], san: m.san, esperado: [...no].map(([san, x]) => ({ san, ref: ref(x) })) };
+      else aula = daAula?.get(m.san) || aula;
     }
-    ucis.push(m.lan); fens.push(j.fen());
-    if (saida && k >= 24) break;
+    ucis.push(m.lan); fens.push(m.fen);
+    if (saida && (curto || k >= 24)) break;
   }
-  const ab = nomeAtual(fens.slice(0, 25));
-  const ref = x => x && { a: x.l.aula.id, l: x.l.aula.linhas.indexOf(x.l), i: x.i };
-  return {
-    ab: ab ? [ab[0], ab[1]] : null, u: ucis.join(' '),
-    saida: saida ? { ...saida, esperado: saida.esperado?.map(san => ({ san, ref: ref(arvore.get(saida.h).get(san)) })) } : { tipo: 'fim', k: ucis.length },
-    aula: ref(aula),
-  };
+  return { fens, ucis, saida, aula: ref(aula), n: ucis.length };
 }
 
 // Lances em UCI da partida inteira, para abrir no laboratório.
