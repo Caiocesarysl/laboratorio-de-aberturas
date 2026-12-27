@@ -1,3 +1,4 @@
 node_modules/
 programa/webview2/
 .cache/
+.wrangler/

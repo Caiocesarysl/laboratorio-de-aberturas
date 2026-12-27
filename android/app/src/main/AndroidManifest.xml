@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <manifest xmlns:android="http://schemas.android.com/apk/res/android">
-    <!-- Internet só é usada para importar partidas do Lichess e do Chess.com. -->
+    <!-- Internet só é usada para importar partidas do Lichess e do Chess.com e para a sincronização opcional. -->
     <uses-permission android:name="android.permission.INTERNET" />
     <application android:label="Aberturas" android:icon="@mipmap/ic_launcher" android:allowBackup="true"
         android:theme="@android:style/Theme.Material.NoActionBar">

@@ -90,7 +90,10 @@ const fonte = (fam, pac, peso) => `@font-face{font-family:'${fam}';font-weight:$
 const pecas = fs.readdirSync('dados/pecas').map(f => `.p-${f.slice(0, 2)}{background-image:url(data:image/svg+xml;base64,${b64(`dados/pecas/${f}`)})}`).join('\n');
 const css = [fonte('Alegreya', 'alegreya', 400), fonte('Alegreya', 'alegreya', 700), fonte('Alegreya Sans', 'alegreya-sans', 400), fonte('Alegreya Sans', 'alegreya-sans', 500), fonte('Alegreya Sans', 'alegreya-sans', 700), pecas, fs.readFileSync('src/estilo.css', 'utf8')].join('\n');
 
-const js = (await build({ entryPoints: ['src/main.js'], bundle: true, minify: true, write: false, format: 'iife', target: 'es2021', charset: 'utf8', loader: { '.wav': 'base64' } })).outputFiles[0].text;
+// Endereço da sincronização. Sem servidor/endereco.txt o app sai sem ela. Para testar: SINCRONIA e SAIDA no ambiente.
+const servidor = process.env.SINCRONIA || (fs.existsSync('servidor/endereco.txt') ? fs.readFileSync('servidor/endereco.txt', 'utf8').trim() : '');
+const saida = process.env.SAIDA || 'laboratorio.html';
+const js = (await build({ entryPoints: ['src/main.js'], bundle: true, minify: true, write: false, format: 'iife', target: 'es2021', define: { __SERVIDOR__: JSON.stringify(servidor) }, charset: 'utf8', loader: { '.wav': 'base64' } })).outputFiles[0].text;
 const seguro = s => s.replace(/<\/(script)/gi, '<\\/$1').replace(/<!--/g, '<\\!--');
 const html = `<!DOCTYPE html>
 <html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
@@ -103,5 +106,5 @@ const html = `<!DOCTYPE html>
 <script type="text/plain" id="motor-wasm">${b64('motor/stockfish-19-lite-single.wasm')}</script>
 <script>${seguro(js)}</script>
 <script>if ('serviceWorker' in navigator && location.protocol === 'https:' && location.hostname.endsWith('github.io')) navigator.serviceWorker.register('sw.js').catch(() => {});</script></body></html>`;
-fs.writeFileSync('laboratorio.html', html);
-console.log(`laboratorio.html: ${(html.length / 1e6).toFixed(1)} MB. ${aulas.length} aulas, ${partidas.length} partidas, ${dados.taticas.length} táticas, ${linhas} linhas na base, ${nomes.length} nomes, ${dados.livro.split('\n').length} posições.`);
+fs.writeFileSync(saida, html);
+console.log(`${saida}: ${(html.length / 1e6).toFixed(1)} MB. ${aulas.length} aulas, ${partidas.length} partidas, ${dados.taticas.length} táticas, ${linhas} linhas na base, ${nomes.length} nomes, ${dados.livro.split('\n').length} posições.`);

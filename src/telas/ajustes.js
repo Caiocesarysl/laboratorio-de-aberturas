@@ -2,6 +2,8 @@
 import { prefs, salvarPref, gerarCodigo, lerCodigo } from '../progresso.js';
 import { tocar, volume } from '../som.js';
 import { esc } from '../notacao.js';
+import { disponivel } from '../sincronia.js';
+import { secaoSincronizar } from './sincronizar.js';
 
 export const TEMAS = [['verde', 'Verde'], ['madeira', 'Madeira'], ['azul', 'Azul'], ['grafite', 'Grafite']];
 export const aplicarTema = () => { document.documentElement.dataset.tabuleiro = prefs.tema; };
@@ -23,13 +25,14 @@ export function abrirAjustes({ aoMudar }) {
       <label class="linha volume">Volume <input type="range" name="volume" min="10" max="100" step="5" value="${Math.round(volume() * 100)}" ${prefs.som === false ? 'disabled' : ''}></label>
       <label class="linha chave"><input type="checkbox" name="rapido" ${prefs.rapido ? 'checked' : ''}> No treino, avançar sozinho depois do lance certo</label>
       <label class="linha chave"><input type="checkbox" name="buscar" ${prefs.buscar !== false ? 'checked' : ''}> Ao abrir, buscar minhas partidas novas no Lichess ou no Chess.com</label></section>
-    <section><h3>Progresso em outro aparelho</h3>
+    ${disponivel ? '<section class="sincronizar"></section>' : ''}
+    <section class="manual"><h3>${disponivel ? 'Levar o progresso sem internet' : 'Progresso em outro aparelho'}</h3>
       <p class="fraco">O progresso, o repertório e as anotações ficam guardados em cada aparelho. Para levar daqui para outro, copie o código e cole lá. Os dois lados são somados: nada do que você treinou se perde.</p>
       <div class="acoes"><button class="bt" data-gerar>Copiar meu código</button><button class="bt" data-colar aria-expanded="false">Colar um código</button></div>
       <textarea class="codigo" rows="4" spellcheck="false" aria-label="Código de progresso" hidden></textarea>
       <div class="acoes"><button class="bt forte" data-juntar hidden>Juntar ao progresso daqui</button></div><p class="recado" role="status"></p></section>
     <section class="atalhos"><h3>Atalhos do teclado</h3><dl><dt>← →</dt><dd>lance anterior e próximo</dd><dt>Espaço</dt><dd>assistir aos lances ou pausar</dd><dt>F</dt><dd>virar o tabuleiro</dd><dt>T</dt><dd>tela cheia (Esc também sai)</dd><dt>A</dt><dd>ligar a análise do Stockfish</dd><dt>/</dt><dd>ir para a busca</dd><dt>Botão direito</dt><dd>marcar casas e desenhar setas</dd></dl></section>`;
-  const q = s => d.querySelector(s), campo = q('.codigo'), aviso = q('.recado'), juntar = q('[data-juntar]'), colar = q('[data-colar]');
+  const q = s => d.querySelector(s), campo = q('.codigo'), aviso = q('.manual .recado'), juntar = q('[data-juntar]'), colar = q('[data-colar]');
   q('[name=notacao]').value = prefs.notacao;
   d.onchange = e => {
     const x = e.target;
@@ -53,6 +56,7 @@ export function abrirAjustes({ aoMudar }) {
       catch (x) { aviso.innerHTML = `<span class="erro-texto">${esc(x.message)}</span>`; }
     }
   };
-  d.onclose = () => d.remove();
+  const largar = disponivel ? secaoSincronizar(q('.sincronizar'), { copiar, aoMudar }) : null;
+  d.onclose = () => { largar?.(); d.remove(); };
   document.body.append(d); d.showModal();
 }

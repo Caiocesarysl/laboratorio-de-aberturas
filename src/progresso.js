@@ -3,6 +3,9 @@ const CHAVE = 'laboratorio-aberturas';
 let d; try { d = JSON.parse(localStorage.getItem(CHAVE)); } catch { /* armazenamento indisponível */ }
 d = { linhas: {}, prefs: {}, dias: {}, rep: {}, notas: {}, minhas: {}, ...d };
 export const prefs = { notacao: 'pt', motor: false, tema: 'verde', ...d.prefs };
+// A sincronização pede para saber quando algo de estudo muda (as preferências ficam em cada aparelho).
+let avisar = () => {}; export const aoEstudar = f => { avisar = f; };
+const mudou = () => { const ok = gravar(); avisar(); return ok; };
 const gravar = () => { try { localStorage.setItem(CHAVE, JSON.stringify({ linhas: d.linhas, dias: d.dias, rep: d.rep, notas: d.notas, minhas: d.minhas, prefs })); return true; } catch { return false; /* segue sem gravar */ } };
 export const salvarPref = (k, v) => { prefs[k] = v; gravar(); };
 const INTERVALOS = [1, 3, 7, 16, 35]; // dias até a próxima revisão
@@ -22,7 +25,7 @@ export function concluir(id, limpa) {
   }
   r.ult = Date.now(); d.linhas[id] = r;
   const k = chaveDia(Date.now()); d.dias[k] = (d.dias[k] || 0) + 1;
-  gravar(); return faltam(id);
+  mudou(); return faltam(id);
 }
 export const faltam = id => Math.round((d.linhas[id].prox - hoje()) / DIA);
 export const vencida = id => d.linhas[id] && d.linhas[id].prox < hoje() + DIA;
@@ -36,7 +39,7 @@ export function situacao(id) {
 // Partidas históricas: guarda o melhor aproveitamento no "adivinhe o lance" (0 a 100).
 export const idPartida = p => `partida/${p.id}`;
 export function marcarPartida(id, pct) {
-  const r = d.linhas[id] || { etapa: 0 }; r.melhor = Math.max(r.melhor || 0, pct); d.linhas[id] = r; gravar();
+  const r = d.linhas[id] || { etapa: 0 }; r.melhor = Math.max(r.melhor || 0, pct); d.linhas[id] = r; mudou();
 }
 
 // ---------- Dias de estudo ----------
@@ -54,7 +57,7 @@ export function sequencia() {
 export const noRepertorio = id => id.startsWith('minha/') ? !!d.minhas[id.slice(6)]?.s : !!d.rep[id]?.s;
 export function mudarRepertorio(ids, on) {
   const q = Date.now(); for (const id of [ids].flat()) if (noRepertorio(id) !== on) d.rep[id] = { s: on ? 1 : 0, q };
-  gravar();
+  mudou();
 }
 
 // ---------- Suas linhas ----------
@@ -66,7 +69,7 @@ export function guardarLinhas(novas, tirar = []) {
   const q = Date.now(), antes = d.minhas; d.minhas = { ...antes };
   for (const k of tirar) d.minhas[k] = { q };
   for (const [k, r] of novas) d.minhas[k] = { ...r, q };
-  listaMinhas = null; if (gravar()) return true;
+  listaMinhas = null; if (mudou()) return true;
   d.minhas = antes; listaMinhas = null; return false; // sem espaço: não finge que guardou
 }
 export const apagarLinha = k => guardarLinhas([], [k]);
@@ -81,7 +84,7 @@ function linhaValida(r) {
 const MAX_NOTA = 2000;
 export const anotacao = h => d.notas[h]?.t || '';
 // juntar: guarda só na memória, para gravar muitas de uma vez; anotar(null) grava.
-export function anotar(h, t, c, juntar) { if (h === null) return gravar(); if (t.trim() || d.notas[h]) d.notas[h] = { t: t.trim() ? t.slice(0, MAX_NOTA) : '', q: Date.now(), c }; if (!juntar) gravar(); }
+export function anotar(h, t, c, juntar) { if (h === null) return mudou(); if (t.trim() || d.notas[h]) d.notas[h] = { t: t.trim() ? t.slice(0, MAX_NOTA) : '', q: Date.now(), c }; if (!juntar) mudou(); }
 export const anotacoes = () => Object.entries(d.notas).filter(([, x]) => x.t).map(([h, x]) => ({ h, ...x })).sort((a, b) => b.q - a.q);
 
 // ---------- Levar o progresso para outro aparelho ----------
@@ -89,16 +92,22 @@ export const anotacoes = () => Object.entries(d.notas).filter(([, x]) => x.t).ma
 const deBase64 = s => Uint8Array.from(atob(s), c => c.charCodeAt(0));
 const paraBase64 = b => { let s = ''; for (const x of b) s += String.fromCharCode(x); return btoa(s); };
 const passar = async (bytes, fluxo) => new Uint8Array(await new Response(new Blob([bytes]).stream().pipeThrough(fluxo)).arrayBuffer());
+export const exportar = () => ({ linhas: d.linhas, dias: d.dias, rep: d.rep, notas: d.notas, minhas: d.minhas });
+// O mesmo progresso dá sempre o mesmo texto, seja qual for a ordem em que foi estudado: serve para comparar dois.
+export const estavel = x => x && typeof x === 'object' ? `{${Object.keys(x).sort().map(k => `${JSON.stringify(k)}:${estavel(x[k])}`).join(',')}}` : JSON.stringify(x);
 export async function gerarCodigo() {
-  const bytes = new TextEncoder().encode(JSON.stringify({ linhas: d.linhas, dias: d.dias, rep: d.rep, notas: d.notas, minhas: d.minhas }));
+  const bytes = new TextEncoder().encode(JSON.stringify(exportar()));
   try { return `LAB1:${paraBase64(await passar(bytes, new CompressionStream('deflate-raw')))}`; } catch { return `LAB0:${paraBase64(bytes)}`; } // navegador antigo: vai sem compactar
 }
 const recente = (a, b) => (a.ult || 0) - (b.ult || 0) || (a.prox || 0) - (b.prox || 0);
-// Junta com o que já existe aqui: em cada item vale o estudo mais recente, e nada é apagado.
-export async function lerCodigo(texto) {
+export async function decodificar(texto) {
   const m = texto.replace(/\s+/g, '').match(/LAB([01]):([A-Za-z0-9+/=]+)/); if (!m) throw new Error('Isso não parece um código de progresso. Ele começa com LAB1: e precisa ser colado inteiro.');
-  let x; try { let b = deBase64(m[2]); if (m[1] === '1') b = await passar(b, new DecompressionStream('deflate-raw')); x = JSON.parse(new TextDecoder().decode(b)); }
+  try { let b = deBase64(m[2]); if (m[1] === '1') b = await passar(b, new DecompressionStream('deflate-raw')); return JSON.parse(new TextDecoder().decode(b)); }
   catch { throw new Error('O código está incompleto ou foi alterado. Copie de novo no outro aparelho.'); }
+}
+export async function lerCodigo(texto) { const r = juntarDados(await decodificar(texto)); avisar(); return r; }
+// Junta com o que já existe aqui: em cada item vale o estudo mais recente, e nada é apagado.
+export function juntarDados(x) {
   let novos = 0;
   for (const [id, r] of Object.entries(x.linhas || {})) {
     if (!r || typeof r !== 'object' || !Number.isFinite(r.etapa)) continue;

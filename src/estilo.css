@@ -617,3 +617,12 @@ button:disabled{opacity:.45;cursor:default}
 @media(max-width:480px){.ultima{grid-template-columns:5.5rem minmax(0,1fr)}}
 .ultimas>header .bt,.ultima p b{white-space:nowrap}
 .ultimas>header .bt{flex:none}
+
+/* Ajustes: sincronização */
+.sincronizar{min-width:0}
+.sincronizar .acoes{flex-wrap:wrap}
+.codigo-sinc{font:700 var(--t4) ui-monospace,Consolas,monospace;letter-spacing:.04em;overflow-wrap:anywhere;user-select:all}
+.entrar-sinc{display:grid;gap:.7rem;justify-items:start}
+.entrar-sinc label{display:grid;gap:.3rem;width:100%}
+.entrar-sinc input{width:100%;min-width:0;text-transform:uppercase}
+.entrar-sinc input::placeholder{opacity:.5}

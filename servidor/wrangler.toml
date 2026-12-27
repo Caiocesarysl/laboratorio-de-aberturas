@@ -1,0 +1,18 @@
+# Publicação no Cloudflare. Os passos estão em servidor/LEIAME.md.
+name = "laboratorio-sincronia"
+main = "worker.mjs"
+compatibility_date = "2026-09-01"
+
+[observability]
+enabled = false            # não guarda registro dos acessos
+
+[[d1_databases]]
+binding = "DB"
+database_name = "laboratorio-sincronia"
+database_id = "b3e1dc0d-e493-484d-9e32-796863ca0453"
+
+# No máximo 60 pedidos por minuto de cada endereço.
+[[ratelimits]]
+name = "LIMITE"
+namespace_id = "1001"
+simple = { limit = 60, period = 60 }

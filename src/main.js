@@ -13,6 +13,7 @@ import { telaFinais } from './telas/finais.js';
 import { abrirAjustes, aplicarTema } from './telas/ajustes.js';
 import { prefs, salvarPref } from './progresso.js';
 import { procurarNovas } from './ultimas.js';
+import { iniciar } from './sincronia.js';
 import { tocar } from './som.js';
 import { alternar, conferir } from './telacheia.js';
 
@@ -69,3 +70,6 @@ abrir();
 // Partidas novas do Meu Jogo: ao abrir o app e ao voltar para ele.
 setTimeout(procurarNovas, 300);
 document.addEventListener('visibilitychange', () => { if (!document.hidden) procurarNovas(); });
+// Progresso que chegou de outro aparelho: atualiza as telas que o mostram, sem interromper uma busca ou um treino.
+iniciar();
+addEventListener('progresso-novo', () => { if (/^#?\/?(repertorio)?$/.test(location.hash) && !/^(INPUT|TEXTAREA|SELECT)$/.test(document.activeElement?.tagName) && !main.querySelector('form :is(input,textarea):not(:placeholder-shown):not([type=checkbox]):not([type=file])')) abrir(false); });
